@@ -3,7 +3,7 @@
 -- is in the Vercel dashboard under Analytics; these cover what players do.
 --
 -- Sources: guesses (one row per player per stage of today's launch; replays
--- are not recorded) and events (one row per player per launch per event,
+-- are not recorded), client_errors (query 8), and events (one row per player per launch per event,
 -- since 2026-11-03). Launch N plays on 2026-10-24 + (N - 1) days, Eastern.
 -- Rows with a band were scored the old way (a confidence band, 0 for a
 -- miss), so fuel is only compared on rows where band is null.

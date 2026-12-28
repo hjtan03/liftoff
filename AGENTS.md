@@ -3,7 +3,8 @@
 A daily estimation game: five questions, each answered by reasoning from
 sourced constants; the closer each guess, the more fuel for a rocket, and how
 far into the solar system it flies is the score. A Vite + React + TypeScript
-single-page app with a small crowd-stats API. Commands and layout are in README.md. Direction is in
+single-page app with a small crowd-stats API. Commands and layout are in README.md, and
+how a launch flows through the code is in docs/architecture.md. Direction is in
 docs/roadmap.md and how a question is defined in docs/questions.md;
 documentation lands in docs/, and a superseded document goes to
 docs/archive/.
@@ -46,8 +47,9 @@ docs/archive/.
   the pad scene at dusk with the name; regenerate it if the scene changes.
 - Pixel art is drawn in code: `src/pixel/sprites.ts` holds sprites as rows
   of palette characters and generates the spectators, planets and clouds;
-  `src/pixel/Sprite.tsx` renders them as crisp SVG, and `src/pixel/sky.ts`
-  paints the dithered sky onto a canvas. Sprite colors and the stylesheet
+  `src/pixel/Sprite.tsx` renders them as crisp SVG, `src/pixel/images.ts`
+  paints the big ones once as images, and `src/pixel/sky.ts` paints the
+  dithered sky onto a canvas. Sprite colors and the stylesheet
   tokens use the same values.
 - One art pixel is a whole number of screen pixels: on the pad, the
   `--art-pixel-size` set in `src/app.css` (3 where the window is tall
@@ -96,6 +98,9 @@ docs/archive/.
   it. The rocket is derived from the run, never stored, so a refresh shows
   it where it was. Spectators come from `spectator(look, pose, frame)`.
   Reduced motion skips the burns and the pull-back.
+  `src/pixel/burn.ts` says where everything is at each moment of a burn and
+  `src/pixel/camera.ts` where the camera stands; both only compute, and
+  `MissionScene.tsx` draws.
 - Scoring is by closeness alone (`src/game/scoring.ts`): fuel falls off
   smoothly with |ln(guess ÷ answer)|, so every guess earns some, and an exact
   answer earns the whole 1,250. Tiers name how close it was, for the verdict
