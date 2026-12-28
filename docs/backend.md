@@ -97,7 +97,7 @@ Response `200`:
 - `percentile`: the share of players whose guess was further off than this one.
 - `crowd` includes this guess.
 
-Errors: `400` for an invalid body or missing `X-Player-Id`; `403` for a launch outside the ±1 window; `404` when no set exists for the launch; `409` when this player already submitted this stage, with the stored result and current crowd in the body so the client can recover.
+Errors: `400` for an invalid body or missing `X-Player-Id`; `403` for a launch outside the ±1 window; `404` when no set exists for the launch; `409` when this player already submitted this stage, with the stored result and current crowd in the body so the client can recover. The crowd’s `percentile` there is for the guess just sent, which is the one the reveal shows, not the stored one.
 
 ### `GET /api/crowd?launch=1`
 

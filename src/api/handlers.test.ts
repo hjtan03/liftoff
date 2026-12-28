@@ -208,6 +208,14 @@ describe("POST /api/guess", () => {
     expect(store.rows).toHaveLength(1);
   });
 
+  it("ranks a second submission by the guess just made, not the one recorded", async () => {
+    await guess({ guess: 300 }, OTHER_PLAYER);
+    await guess({ guess: 506 });
+    const wayOff = await guess({ guess: 5 });
+    expect(wayOff.status).toBe(409);
+    expect(wayOff.body).toMatchObject({ crowd: { players: 2, percentile: 0 } });
+  });
+
   it("needs a UUID player id", async () => {
     expect((await guess({ guess: 1 }, null)).status).toBe(400);
     expect((await guess({ guess: 1 }, "me")).status).toBe(400);

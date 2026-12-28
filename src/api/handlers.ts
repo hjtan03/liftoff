@@ -188,7 +188,8 @@ export async function handleGuess(
         crowd: await dependencies.store.crowdStats(
           request.launch,
           request.stage,
-          existing.logError,
+          // The reveal shows it about the guess just made, not the one recorded.
+          stored.logError,
         ),
       },
     };
