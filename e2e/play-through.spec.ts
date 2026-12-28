@@ -261,7 +261,8 @@ test("the game reports opening the launch, the tools and the share, once each", 
   });
   await page.goto("./");
   await page.getByRole("button", { name: "Calculator", exact: true }).click();
-  await page.getByRole("button", { name: "Calculator", exact: true }).click();
+  // On a phone the open calculator covers its own button, so it closes by its cross.
+  await page.getByRole("button", { name: "Close calculator" }).click();
   await page.getByRole("button", { name: "Calculator", exact: true }).click();
   await page.getByRole("button", { name: "Scratch pad" }).click();
   await page.getByRole("textbox", { name: "Scratch pad" }).fill("42 km");
@@ -289,6 +290,7 @@ test("the game reports opening the launch, the tools and the share, once each", 
 
 test("Enter moves on to the next stage once the result is up", async ({
   page,
+  isMobile,
 }) => {
   await page.goto("./");
   await page.getByLabel("Your answer").fill(EXACT_ANSWERS[0]);
@@ -298,8 +300,23 @@ test("Enter moves on to the next stage once the result is up", async ({
   );
   await page.keyboard.press("Enter");
   await expect(page.getByText("Stage 2", { exact: true })).toBeVisible();
-  // The answer field is ready for the next guess without a click.
+  // With a mouse the answer field is ready for the next guess without a click; on a touch screen that would throw the keyboard up over the question.
+  if (isMobile) {
+    await expect(page.getByLabel("Your answer")).not.toBeFocused();
+    await page.getByLabel("Your answer").tap();
+  }
   await expect(page.getByLabel("Your answer")).toBeFocused();
   await page.keyboard.type("328");
   await expect(page.getByLabel("Your answer")).toHaveValue("328");
+});
+
+test("a slow font server does not stop the scene from being drawn", async ({
+  page,
+}) => {
+  // Never answered: Safari's engine applies no styles while a stylesheet is pending.
+  await page.route("**/fonts.googleapis.com/**", () => {});
+  await page.goto("./", { waitUntil: "commit" });
+  await expect(page.locator("#answer")).toBeVisible();
+  await expect(page.locator(".mission-sky")).toBeVisible();
+  await expect(page.locator(".crash")).toHaveCount(0);
 });

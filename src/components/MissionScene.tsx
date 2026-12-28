@@ -223,7 +223,9 @@ function rectsCanvas(
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
-  const context = canvas.getContext("2d")!;
+  const context = canvas.getContext("2d");
+  // A phone short of memory can refuse a canvas; the game plays on without the picture.
+  if (!context) return canvas;
   for (const rect of rects) {
     context.fillStyle = rect.fill;
     context.fillRect(rect.x, rect.y - top, rect.w, rect.h);
@@ -687,7 +689,12 @@ export function MissionScene({
   // React's ids carry punctuation that an SVG url() reference can't hold.
   const glowId = `nozzle-glow-${useId().replace(/\W/g, "")}`;
 
-  // Measured before the first paint, so the scene never shows a frame of bare sky as it mounts.
+  // Measured before the first paint, so the scene never shows a frame of bare
+  // sky as it mounts. The first measure can come too early: Safari applies no
+  // styles at all while a stylesheet in the head is still loading, and an art
+  // pixel then measures 0, which the scene would divide by. Until there is a
+  // size to draw at, the scene waits, and measures again as its box changes
+  // and when the page finishes loading.
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -695,10 +702,12 @@ export function MissionScene({
       const style = getComputedStyle(root);
       const length = (name: string) =>
         parseFloat(style.getPropertyValue(name)) || 0;
+      const artPixelSize = length("--art-pixel-size");
+      if (artPixelSize <= 0 || !root.clientWidth || !root.clientHeight) return;
       setView({
         width: root.clientWidth,
         height: root.clientHeight,
-        artPixelSize: length("--art-pixel-size"),
+        artPixelSize,
         groundHeight: length("--ground-height"),
         overviewInsets: {
           top: length("--overview-inset-top"),
@@ -711,7 +720,11 @@ export function MissionScene({
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(root);
-    return () => observer.disconnect();
+    window.addEventListener("load", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("load", measure);
+    };
   }, []);
 
   // A launch in play will fly past the planets, so they are painted once the first screen is up rather than in the middle of liftoff.
