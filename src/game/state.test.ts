@@ -117,6 +117,17 @@ describe("gameReducer", () => {
     expect(afterSecond.phase).toBe("done");
     expect(afterSecond.stageResults).toHaveLength(2);
   });
+  it("a stage already fired can't be fired again", () => {
+    const fired = playToReveal(START, 4011);
+    expect(playToReveal(fired, 1)).toBe(fired);
+  });
+  it("there is no going on from a stage that hasn't been fired, or past the last", () => {
+    expect(gameReducer(START, { type: "next-stage" })).toBe(START);
+    let state = START;
+    for (let stage = 0; stage < 2; stage += 1)
+      state = gameReducer(playToReveal(state, 1), { type: "next-stage" });
+    expect(gameReducer(state, { type: "next-stage" })).toBe(state);
+  });
   it("restarting returns to the start of the same set", () => {
     const played = playToReveal(START, 4011);
     expect(gameReducer(played, { type: "game-restarted" })).toEqual(START);

@@ -47,6 +47,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case "notes-changed":
       return { ...state, notes: action.text };
     case "stage-fired": {
+      // A stage fires once: its first guess is the one that counts.
+      if (state.phase !== "ask") return state;
       const answer = state.questions[state.stageIndex].answer;
       const stageResults = [...state.stageResults];
       stageResults[state.stageIndex] = {
@@ -64,6 +66,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case "reveal-animation-finished":
       return { ...state, animatingStageIndex: null };
     case "next-stage": {
+      if (state.phase !== "reveal") return state;
       const isLastStage = state.stageIndex === state.questions.length - 1;
       if (isLastStage) return { ...state, phase: "done" };
       return {
