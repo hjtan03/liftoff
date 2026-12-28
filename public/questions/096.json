@@ -1,0 +1,102 @@
+{
+  "id": "096",
+  "questions": [
+    {
+      "id": "a-crowd-packed-shoulder-to-shoulder",
+      "category": "Everyday",
+      "prompt": "A packed concert crowd stands about 4 people to a square meter. How many people fit on a field 120 m by 60 m?",
+      "unit": "people",
+      "rounding": "round",
+      "roundingNote": "Exact, by area.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Packed crowd",
+          "unit": "people/m²",
+          "value": 4,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "120 * 60 * d"
+    },
+    {
+      "id": "caffeine-left-at-bedtime",
+      "category": "Food",
+      "prompt": "Half the caffeine in your body is gone every 5 hours or so. After 200 mg at 3 p.m., how many milligrams are left at 11 p.m.?",
+      "unit": "mg",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest milligram.",
+      "factors": [
+        {
+          "key": "h",
+          "label": "Caffeine half-life",
+          "unit": "hours",
+          "value": 5,
+          "source": "NCBI Bookshelf, StatPearls"
+        }
+      ],
+      "formula": "200 * 0.5 ^ (8 / h)"
+    },
+    {
+      "id": "soccer-players-average-speed",
+      "category": "Sport",
+      "prompt": "A midfielder covers 11 km in a 90-minute soccer match. What average speed is that in km/h?",
+      "unit": "km/h",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest km/h.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Distance covered",
+          "unit": "km",
+          "value": 11,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "d / (90 / 60)"
+    },
+    {
+      "id": "a-day-on-the-trans-siberian",
+      "category": "Travel",
+      "prompt": "The Trans-Siberian Railway runs 9,289 km from Moscow to Vladivostok, a trip of about seven days. How many kilometers does the train cover each day?",
+      "unit": "km",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest kilometer.",
+      "factors": [
+        {
+          "key": "l",
+          "label": "Moscow to Vladivostok by rail",
+          "unit": "km",
+          "value": 9289,
+          "source": "The Man in Seat Sixty-One"
+        }
+      ],
+      "formula": "l / 7"
+    },
+    {
+      "id": "orbits-in-the-longest-spaceflight",
+      "category": "Space",
+      "prompt": "Valeri Polyakov spent 437 days in a row on the Mir space station, which circled Earth 16 times a day. How many laps of Earth is that?",
+      "unit": "laps",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Longest single spaceflight",
+          "unit": "days",
+          "value": 437,
+          "source": "NASA, Shuttle-Mir history"
+        },
+        {
+          "key": "l",
+          "label": "Laps per day",
+          "unit": "laps",
+          "value": 16,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "d * l"
+    }
+  ]
+}

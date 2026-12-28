@@ -1,0 +1,102 @@
+{
+  "id": "087",
+  "questions": [
+    {
+      "id": "hours-of-school-in-a-year",
+      "category": "Everyday",
+      "prompt": "Most US states set a school year of 180 days. At 6.5 hours a day, how many hours is that?",
+      "unit": "hours",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "School days in a year",
+          "unit": "days",
+          "value": 180,
+          "source": "Education Commission of the States"
+        }
+      ],
+      "formula": "d * 6.5"
+    },
+    {
+      "id": "hours-spent-brushing-teeth",
+      "category": "Body",
+      "prompt": "Dentists recommend brushing for 2 minutes, twice a day. How many hours is that in a common year?",
+      "unit": "hours",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest hour.",
+      "factors": [
+        {
+          "key": "m",
+          "label": "Minutes per brushing",
+          "unit": "min",
+          "value": 2,
+          "source": "American Dental Association"
+        },
+        {
+          "key": "n",
+          "label": "Brushings per day",
+          "unit": "times",
+          "value": 2,
+          "source": "American Dental Association"
+        }
+      ],
+      "formula": "m * n * 365 / 60"
+    },
+    {
+      "id": "bouncing-basketball",
+      "category": "Sport",
+      "prompt": "A basketball dropped from 180 cm comes back up to 75% of its height on every bounce. How many centimeters high is it after the fourth bounce?",
+      "unit": "cm",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest centimeter.",
+      "factors": [
+        {
+          "key": "r",
+          "label": "Height kept per bounce",
+          "unit": "",
+          "value": 0.75,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "180 * r ^ 4"
+    },
+    {
+      "id": "route-66-by-the-hour",
+      "category": "Travel",
+      "prompt": "Route 66 ran about 2,400 miles from Chicago to Los Angeles. At a steady 50 mph, how many hours of driving is that?",
+      "unit": "hours",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "l",
+          "label": "Route 66 length",
+          "unit": "miles",
+          "value": 2400,
+          "source": "US National Park Service"
+        }
+      ],
+      "formula": "l / 50"
+    },
+    {
+      "id": "time-lost-on-mars",
+      "category": "Space",
+      "prompt": "A day on Mars is 39 minutes 35 seconds longer than one on Earth. After 30 Martian days, how many hours has a Mars clock fallen behind?",
+      "unit": "hours",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest hour.",
+      "factors": [
+        {
+          "key": "m",
+          "label": "Extra time in a Mars day",
+          "unit": "s",
+          "value": 2375,
+          "source": "NASA Mars Fact Sheet"
+        }
+      ],
+      "formula": "30 * m / 3600"
+    }
+  ]
+}

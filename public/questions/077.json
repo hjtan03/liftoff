@@ -1,0 +1,109 @@
+{
+  "id": "077",
+  "questions": [
+    {
+      "id": "hour-strikes-in-a-day",
+      "category": "Everyday",
+      "prompt": "A clock strikes once at one o’clock, twice at two, and so on up to twelve. How many strikes does it make in a full day?",
+      "unit": "strikes",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "h",
+          "label": "Hours on the dial",
+          "unit": "hours",
+          "value": 12,
+          "source": "Standard 12-hour clock"
+        }
+      ],
+      "formula": "2 * h * (h + 1) / 2"
+    },
+    {
+      "id": "video-uploaded-every-minute",
+      "category": "Tech",
+      "prompt": "People upload about 500 hours of video to YouTube every minute. How many days would it take to watch one minute’s uploads nonstop?",
+      "unit": "days",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest day.",
+      "factors": [
+        {
+          "key": "h",
+          "label": "Video uploaded per minute",
+          "unit": "hours",
+          "value": 500,
+          "source": "YouTube press figures"
+        }
+      ],
+      "formula": "h / 24"
+    },
+    {
+      "id": "pickleball-courts-on-a-tennis-court",
+      "category": "Sport",
+      "prompt": "A tennis court and the space around it take up 60 × 120 ft. By area, how many complete 20 × 44 ft pickleball courts fit in it?",
+      "unit": "courts",
+      "rounding": "floor",
+      "roundingNote": "Complete courts only (round down).",
+      "factors": [
+        {
+          "key": "w",
+          "label": "Pickleball court width",
+          "unit": "ft",
+          "value": 20,
+          "source": "USA Pickleball rulebook"
+        },
+        {
+          "key": "l",
+          "label": "Pickleball court length",
+          "unit": "ft",
+          "value": 44,
+          "source": "USA Pickleball rulebook"
+        }
+      ],
+      "formula": "60 * 120 / (w * l)"
+    },
+    {
+      "id": "tree-height-from-its-shadow",
+      "category": "Science",
+      "prompt": "A person 1.8 m tall casts a shadow 2.4 m long. At the same moment a tree’s shadow is 20 m long. How many meters tall is the tree?",
+      "unit": "m",
+      "rounding": "round",
+      "roundingNote": "Exact, by matching triangles.",
+      "factors": [
+        {
+          "key": "p",
+          "label": "Person’s height",
+          "unit": "m",
+          "value": 1.8,
+          "source": "Given in the question"
+        },
+        {
+          "key": "s",
+          "label": "Person’s shadow",
+          "unit": "m",
+          "value": 2.4,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "20 * p / s"
+    },
+    {
+      "id": "halleys-comet-since-1066",
+      "category": "Space",
+      "prompt": "Halley’s Comet appeared in 1066, as the Bayeux Tapestry shows, and comes back about every 76 years. How many times had it returned by its 1986 visit?",
+      "unit": "times",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest visit.",
+      "factors": [
+        {
+          "key": "p",
+          "label": "Time between visits",
+          "unit": "years",
+          "value": 76,
+          "source": "NASA, 1P/Halley"
+        }
+      ],
+      "formula": "(1986 - 1066) / p"
+    }
+  ]
+}

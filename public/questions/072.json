@@ -1,0 +1,109 @@
+{
+  "id": "072",
+  "questions": [
+    {
+      "id": "a-years-worth-of-showers",
+      "category": "Everyday",
+      "prompt": "A 10-minute shower every day, with the shower head at the US legal maximum flow: how many gallons of water is that in a common year?",
+      "unit": "gallons",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "f",
+          "label": "Maximum shower head flow",
+          "unit": "gal/min",
+          "value": 2.5,
+          "source": "US Energy Policy Act of 1992"
+        }
+      ],
+      "formula": "10 * f * 365"
+    },
+    {
+      "id": "rgb-colors",
+      "category": "Tech",
+      "prompt": "A screen mixes each color from 256 levels of red, 256 of green and 256 of blue. How many different colors can it show?",
+      "unit": "colors",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "l",
+          "label": "Levels per channel",
+          "unit": "levels",
+          "value": 256,
+          "source": "24-bit color, 8 bits per channel"
+        }
+      ],
+      "formula": "l ^ 3"
+    },
+    {
+      "id": "height-of-a-step-in-the-empire-state",
+      "category": "Sport",
+      "prompt": "Runners in the Empire State Building Run-Up climb 1,576 steps to a height of 320 m. How many millimeters high is each step?",
+      "unit": "mm",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest millimeter.",
+      "factors": [
+        {
+          "key": "n",
+          "label": "Steps to the 86th floor",
+          "unit": "steps",
+          "value": 1576,
+          "source": "Empire State Building Run-Up"
+        },
+        {
+          "key": "h",
+          "label": "Height climbed",
+          "unit": "m",
+          "value": 320,
+          "source": "Empire State Building Run-Up"
+        }
+      ],
+      "formula": "h * 1000 / n"
+    },
+    {
+      "id": "gas-money-coast-to-coast",
+      "category": "Travel",
+      "prompt": "New York to Los Angeles is about 2,800 miles by road. At 30 miles a gallon and $3.50 a gallon, how many dollars of gas does the drive take?",
+      "unit": "dollars",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest dollar.",
+      "factors": [
+        {
+          "key": "m",
+          "label": "Fuel economy",
+          "unit": "mi/gal",
+          "value": 30,
+          "source": "Given in the question"
+        },
+        {
+          "key": "p",
+          "label": "Price of gas",
+          "unit": "$/gal",
+          "value": 3.5,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "2800 / m * p"
+    },
+    {
+      "id": "hours-between-sunrises-on-venus",
+      "category": "Space",
+      "prompt": "On Venus the Sun rises only once every 116.75 Earth days. How many hours is it from one sunrise to the next?",
+      "unit": "hours",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "v",
+          "label": "Sunrise to sunrise on Venus",
+          "unit": "Earth days",
+          "value": 116.75,
+          "source": "NASA Venus Fact Sheet"
+        }
+      ],
+      "formula": "v * 24"
+    }
+  ]
+}

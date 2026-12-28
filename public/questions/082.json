@@ -1,0 +1,109 @@
+{
+  "id": "082",
+  "questions": [
+    {
+      "id": "trash-in-a-year",
+      "category": "Everyday",
+      "prompt": "The average American throws away 4.9 pounds of trash a day. How many kilograms is that in a common year?",
+      "unit": "kg",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest kilogram.",
+      "factors": [
+        {
+          "key": "t",
+          "label": "Trash per person per day",
+          "unit": "lb",
+          "value": 4.9,
+          "source": "US EPA, Facts and Figures, 2018"
+        }
+      ],
+      "formula": "t * 0.45359237 * 365"
+    },
+    {
+      "id": "sos-in-morse-code",
+      "category": "Tech",
+      "prompt": "In Morse code a dash lasts as long as three dots, with one dot of silence inside a letter and three between letters. How many dots long is SOS (three dots, three dashes, three dots)?",
+      "unit": "dots",
+      "rounding": "round",
+      "roundingNote": "Exact count: each S lasts 5, the O lasts 11, and the gaps add 6.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Length of a dash",
+          "unit": "dots",
+          "value": 3,
+          "source": "ITU-R M.1677-1"
+        },
+        {
+          "key": "g",
+          "label": "Gap between letters",
+          "unit": "dots",
+          "value": 3,
+          "source": "ITU-R M.1677-1"
+        }
+      ],
+      "formula": "2 * (3 + 2) + (3 * d + 2) + 2 * g"
+    },
+    {
+      "id": "size-of-a-sumo-ring",
+      "category": "Sport",
+      "prompt": "Sumo wrestlers fight inside a circle 4.55 m across. How many square meters is that?",
+      "unit": "m²",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest square meter.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Ring diameter",
+          "unit": "m",
+          "value": 4.55,
+          "source": "Japan Sumo Association"
+        }
+      ],
+      "formula": "3.14159265 * (d / 2) ^ 2"
+    },
+    {
+      "id": "carving-the-grand-canyon",
+      "category": "Earth",
+      "prompt": "The Colorado River cut the Grand Canyon about 1,600 m deep in about 6 million years. How many centimeters is that per century?",
+      "unit": "cm",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest centimeter.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Canyon depth",
+          "unit": "m",
+          "value": 1600,
+          "source": "US National Park Service"
+        },
+        {
+          "key": "t",
+          "label": "Time taken",
+          "unit": "million years",
+          "value": 6,
+          "source": "US National Park Service"
+        }
+      ],
+      "formula": "d * 100 / (t * 1000000) * 100"
+    },
+    {
+      "id": "spins-of-saturn-in-a-week",
+      "category": "Space",
+      "prompt": "Saturn spins once every 10.7 hours. How many complete spins does it make in one Earth week?",
+      "unit": "spins",
+      "rounding": "floor",
+      "roundingNote": "Complete spins only (round down).",
+      "factors": [
+        {
+          "key": "s",
+          "label": "One day on Saturn",
+          "unit": "hours",
+          "value": 10.7,
+          "source": "NASA Saturn Facts"
+        }
+      ],
+      "formula": "7 * 24 / s"
+    }
+  ]
+}

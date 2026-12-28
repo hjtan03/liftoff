@@ -1,0 +1,109 @@
+{
+  "id": "073",
+  "questions": [
+    {
+      "id": "birthday-candles-by-eighty",
+      "category": "Calendar",
+      "prompt": "One candle on your first birthday cake, two on your second, and so on. How many candles is that in all by your 80th birthday?",
+      "unit": "candles",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "n",
+          "label": "Birthdays",
+          "unit": "birthdays",
+          "value": 80,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "n * (n + 1) / 2"
+    },
+    {
+      "id": "white-keys-across-a-piano",
+      "category": "Music",
+      "prompt": "A full piano has 52 white keys, each 23.5 mm wide. How many millimeters wide is the keyboard?",
+      "unit": "mm",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "n",
+          "label": "White keys",
+          "unit": "keys",
+          "value": 52,
+          "source": "Standard 88-key piano"
+        },
+        {
+          "key": "w",
+          "label": "White key width",
+          "unit": "mm",
+          "value": 23.5,
+          "source": "Standard modern piano keyboard"
+        }
+      ],
+      "formula": "n * w"
+    },
+    {
+      "id": "ten-free-throws-in-a-row",
+      "category": "Sport",
+      "prompt": "A basketball player makes 90% of their free throws. What percentage of the time do they make 10 in a row?",
+      "unit": "%",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest percent.",
+      "factors": [
+        {
+          "key": "p",
+          "label": "Chance of making one",
+          "unit": "",
+          "value": 0.9,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "100 * p ^ 10"
+    },
+    {
+      "id": "balloons-to-lift-a-cat",
+      "category": "Science",
+      "prompt": "A party balloon full of helium can lift about 14 grams. How many does it take to lift a 4 kg cat?",
+      "unit": "balloons",
+      "rounding": "ceil",
+      "roundingNote": "Enough to get the cat off the ground (round up).",
+      "factors": [
+        {
+          "key": "b",
+          "label": "Lift per balloon",
+          "unit": "g",
+          "value": 14,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "4000 / b"
+    },
+    {
+      "id": "saturn-v-first-stage",
+      "category": "Space",
+      "prompt": "The Saturn V Moon rocket’s first stage carried 2,077 tonnes of propellant and burned 12.9 of them every second. How many seconds did it last?",
+      "unit": "seconds",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest second.",
+      "factors": [
+        {
+          "key": "p",
+          "label": "First-stage propellant",
+          "unit": "tonnes",
+          "value": 2077,
+          "source": "NASA, S-IC stage"
+        },
+        {
+          "key": "b",
+          "label": "Burned per second",
+          "unit": "tonnes",
+          "value": 12.9,
+          "source": "Rocketdyne F-1, five engines"
+        }
+      ],
+      "formula": "p / b"
+    }
+  ]
+}

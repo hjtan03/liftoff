@@ -1,0 +1,123 @@
+{
+  "id": "098",
+  "questions": [
+    {
+      "id": "bathroom-floor-tiles",
+      "category": "Everyday",
+      "prompt": "How many 6-inch square tiles cover a bathroom floor 5 ft by 8 ft?",
+      "unit": "tiles",
+      "rounding": "round",
+      "roundingNote": "Exact, by area.",
+      "factors": [
+        {
+          "key": "t",
+          "label": "Tile side",
+          "unit": "in",
+          "value": 6,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "5 * 8 * 144 / t ^ 2"
+    },
+    {
+      "id": "dna-in-one-cell",
+      "category": "Body",
+      "prompt": "The DNA in one human cell is a ladder of about 6 billion rungs, 0.34 nanometers apart. Uncoiled and laid end to end, how many centimeters long is it?",
+      "unit": "cm",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "n",
+          "label": "Rungs in one cell",
+          "unit": "billion",
+          "value": 6,
+          "source": "National Human Genome Research Institute"
+        },
+        {
+          "key": "s",
+          "label": "Space between rungs",
+          "unit": "nm",
+          "value": 0.34,
+          "source": "Watson and Crick, 1953"
+        }
+      ],
+      "formula": "n * 1000000000 * s / 10000000"
+    },
+    {
+      "id": "footsteps-along-a-balance-beam",
+      "category": "Sport",
+      "prompt": "Walking heel to toe in 26 cm shoes, how many full footsteps fit along a gymnast’s 5 m balance beam?",
+      "unit": "footsteps",
+      "rounding": "floor",
+      "roundingNote": "Full footsteps only (round down).",
+      "factors": [
+        {
+          "key": "b",
+          "label": "Balance beam length",
+          "unit": "m",
+          "value": 5,
+          "source": "FIG Apparatus Norms"
+        },
+        {
+          "key": "s",
+          "label": "Shoe length",
+          "unit": "cm",
+          "value": 26,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "b * 100 / s"
+    },
+    {
+      "id": "grams-in-the-biggest-diamond",
+      "category": "Science",
+      "prompt": "The Cullinan, the largest gem diamond ever found, weighed 3,106 carats. How many grams is that?",
+      "unit": "g",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest gram.",
+      "factors": [
+        {
+          "key": "c",
+          "label": "The Cullinan, uncut",
+          "unit": "carats",
+          "value": 3106,
+          "source": "Royal Collection Trust"
+        },
+        {
+          "key": "g",
+          "label": "One carat",
+          "unit": "g",
+          "value": 0.2,
+          "source": "Metric carat, 1907"
+        }
+      ],
+      "formula": "c * g"
+    },
+    {
+      "id": "opportunitys-daily-drive",
+      "category": "Space",
+      "prompt": "NASA’s Opportunity rover drove 45,160 m across Mars over 5,111 Martian days. How many meters a day did it average?",
+      "unit": "m",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest meter.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Distance driven",
+          "unit": "m",
+          "value": 45160,
+          "source": "NASA Mars Exploration Rovers"
+        },
+        {
+          "key": "s",
+          "label": "Days on Mars",
+          "unit": "Martian days",
+          "value": 5111,
+          "source": "NASA Mars Exploration Rovers"
+        }
+      ],
+      "formula": "d / s"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "074",
+  "questions": [
+    {
+      "id": "bricks-in-a-garden-wall",
+      "category": "Everyday",
+      "prompt": "Bricks laid with mortar take up 8 inches of length each, and three rows of them stand 8 inches high. How many bricks face a wall 10 ft long and 8 ft high?",
+      "unit": "bricks",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "l",
+          "label": "Brick length, mortar included",
+          "unit": "in",
+          "value": 8,
+          "source": "Brick Industry Association, modular brick"
+        },
+        {
+          "key": "r",
+          "label": "Height of three rows, mortar included",
+          "unit": "in",
+          "value": 8,
+          "source": "Brick Industry Association, modular brick"
+        }
+      ],
+      "formula": "(10 * 12 / l) * (8 * 12 / r * 3)"
+    },
+    {
+      "id": "bones-outside-hands-and-feet",
+      "category": "Body",
+      "prompt": "An adult has 206 bones, with 27 in each hand and 26 in each foot. How many bones are not in the hands or feet?",
+      "unit": "bones",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "b",
+          "label": "Bones in an adult",
+          "unit": "bones",
+          "value": 206,
+          "source": "Gray’s Anatomy"
+        },
+        {
+          "key": "h",
+          "label": "Bones in a hand",
+          "unit": "bones",
+          "value": 27,
+          "source": "Gray’s Anatomy"
+        },
+        {
+          "key": "f",
+          "label": "Bones in a foot",
+          "unit": "bones",
+          "value": 26,
+          "source": "Gray’s Anatomy"
+        }
+      ],
+      "formula": "b - 2 * h - 2 * f"
+    },
+    {
+      "id": "a-wave-around-the-stadium",
+      "category": "Sport",
+      "prompt": "A stadium wave rolls through the crowd at about 12 meters a second. How many seconds does it take to go once round a 600 m ring of seats?",
+      "unit": "seconds",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "v",
+          "label": "Speed of a stadium wave",
+          "unit": "m/s",
+          "value": 12,
+          "source": "Farkas et al., Nature, 2002"
+        }
+      ],
+      "formula": "600 / v"
+    },
+    {
+      "id": "weight-of-a-cloud",
+      "category": "Earth",
+      "prompt": "A fluffy white cloud holds about half a gram of water in every cubic meter. How many tonnes of water float in a cloud 1 km long, wide and tall?",
+      "unit": "tonnes",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "w",
+          "label": "Water in a cloud",
+          "unit": "g/m³",
+          "value": 0.5,
+          "source": "US Geological Survey Water Science School"
+        }
+      ],
+      "formula": "1000 ^ 3 * w / 1000000"
+    },
+    {
+      "id": "skyscrapers-up-olympus-mons",
+      "category": "Space",
+      "prompt": "Olympus Mons on Mars rises 22 km. How many Empire State Buildings, 443 m to the tip, would you stack to reach its top?",
+      "unit": "buildings",
+      "rounding": "ceil",
+      "roundingNote": "You need to reach the top (round up).",
+      "factors": [
+        {
+          "key": "o",
+          "label": "Height of Olympus Mons",
+          "unit": "km",
+          "value": 22,
+          "source": "NASA Mars Global Surveyor altimetry"
+        },
+        {
+          "key": "e",
+          "label": "Empire State Building, to the tip",
+          "unit": "m",
+          "value": 443,
+          "source": "Empire State Building fact sheet"
+        }
+      ],
+      "formula": "o * 1000 / e"
+    }
+  ]
+}

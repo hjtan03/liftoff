@@ -1,0 +1,116 @@
+{
+  "id": "085",
+  "questions": [
+    {
+      "id": "tv-electricity-for-a-year",
+      "category": "Everyday",
+      "prompt": "A 100 W television is on 4 hours a day. At 18 cents a kilowatt-hour, how many dollars does it cost to run for a common year?",
+      "unit": "dollars",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest dollar.",
+      "factors": [
+        {
+          "key": "w",
+          "label": "Television power",
+          "unit": "W",
+          "value": 100,
+          "source": "Given in the question"
+        },
+        {
+          "key": "c",
+          "label": "Price of electricity",
+          "unit": "$/kWh",
+          "value": 0.18,
+          "source": "US EIA, average residential price, 2026"
+        }
+      ],
+      "formula": "w / 1000 * 4 * 365 * c"
+    },
+    {
+      "id": "performances-of-four-minutes-thirty-three",
+      "category": "Music",
+      "prompt": "John Cage’s silent piece 4′33″ lasts 4 minutes 33 seconds. Played back to back, how many complete performances fit in a day?",
+      "unit": "performances",
+      "rounding": "floor",
+      "roundingNote": "Complete performances only (round down).",
+      "factors": [
+        {
+          "key": "s",
+          "label": "Length of the piece",
+          "unit": "s",
+          "value": 273,
+          "source": "John Cage, 4′33″"
+        }
+      ],
+      "formula": "24 * 3600 / s"
+    },
+    {
+      "id": "a-loaded-barbell-in-pounds",
+      "category": "Sport",
+      "prompt": "A 20 kg barbell has three 20 kg plates on each end. How many pounds is that in all?",
+      "unit": "lb",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest pound.",
+      "factors": [
+        {
+          "key": "b",
+          "label": "Bar",
+          "unit": "kg",
+          "value": 20,
+          "source": "International Weightlifting Federation"
+        },
+        {
+          "key": "p",
+          "label": "Plate",
+          "unit": "kg",
+          "value": 20,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "(b + 6 * p) / 0.45359237"
+    },
+    {
+      "id": "salt-from-the-sea",
+      "category": "Earth",
+      "prompt": "A liter of seawater holds about 35 g of salt. How many liters must you boil dry to get at least 1 kg of salt?",
+      "unit": "L",
+      "rounding": "ceil",
+      "roundingNote": "Enough for the full kilogram (round up).",
+      "factors": [
+        {
+          "key": "s",
+          "label": "Salt in seawater",
+          "unit": "g/L",
+          "value": 35,
+          "source": "NOAA National Ocean Service"
+        }
+      ],
+      "formula": "1000 / s"
+    },
+    {
+      "id": "saturns-rings-as-paper",
+      "category": "Space",
+      "prompt": "Saturn’s rings reach 282,000 km out but are only about 10 m thick. Shrunk until they are as thin as a 0.1 mm sheet of paper, how many meters out would they reach?",
+      "unit": "m",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "w",
+          "label": "Reach of the rings",
+          "unit": "km",
+          "value": 282000,
+          "source": "NASA Cassini mission"
+        },
+        {
+          "key": "t",
+          "label": "Thickness of the rings",
+          "unit": "m",
+          "value": 10,
+          "source": "NASA Cassini mission"
+        }
+      ],
+      "formula": "w * 1000 / t * 0.1 / 1000"
+    }
+  ]
+}

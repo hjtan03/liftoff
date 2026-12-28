@@ -1,0 +1,109 @@
+{
+  "id": "078",
+  "questions": [
+    {
+      "id": "commuting-hours-in-a-year",
+      "category": "Everyday",
+      "prompt": "The average American commute is about 27 minutes each way. Over 230 workdays, how many hours a year is that?",
+      "unit": "hours",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "m",
+          "label": "One-way commute",
+          "unit": "min",
+          "value": 27,
+          "source": "US Census Bureau, American Community Survey"
+        }
+      ],
+      "formula": "2 * m * 230 / 60"
+    },
+    {
+      "id": "lines-of-four-in-connect-four",
+      "category": "Games",
+      "prompt": "A Connect Four board is 7 columns by 6 rows. Counting across, up and down, and both diagonals, how many different lines of four are there?",
+      "unit": "lines",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "w",
+          "label": "Columns",
+          "unit": "columns",
+          "value": 7,
+          "source": "Connect Four rules"
+        },
+        {
+          "key": "h",
+          "label": "Rows",
+          "unit": "rows",
+          "value": 6,
+          "source": "Connect Four rules"
+        }
+      ],
+      "formula": "(w - 3) * h + w * (h - 3) + 2 * (w - 3) * (h - 3)"
+    },
+    {
+      "id": "last-hurdle-to-the-line",
+      "category": "Sport",
+      "prompt": "In the 110 m hurdles the first hurdle is 13.72 m from the start, and the 10 hurdles stand 9.14 m apart. How many meters is it from the last hurdle to the finish?",
+      "unit": "m",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest meter.",
+      "factors": [
+        {
+          "key": "a",
+          "label": "Start to the first hurdle",
+          "unit": "m",
+          "value": 13.72,
+          "source": "World Athletics Technical Rules"
+        },
+        {
+          "key": "b",
+          "label": "Between hurdles",
+          "unit": "m",
+          "value": 9.14,
+          "source": "World Athletics Technical Rules"
+        }
+      ],
+      "formula": "110 - a - 9 * b"
+    },
+    {
+      "id": "lightning-flashes-in-a-day",
+      "category": "Earth",
+      "prompt": "Around the world, lightning flashes about 44 times a second. How many million flashes is that in a day?",
+      "unit": "million",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest million.",
+      "factors": [
+        {
+          "key": "f",
+          "label": "Lightning flashes worldwide",
+          "unit": "per second",
+          "value": 44,
+          "source": "NASA satellite lightning surveys"
+        }
+      ],
+      "formula": "f * 86400 / 1000000"
+    },
+    {
+      "id": "suns-surface-in-fahrenheit",
+      "category": "Space",
+      "prompt": "The Sun’s surface is about 5,500 °C. How many degrees Fahrenheit is that?",
+      "unit": "°F",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "c",
+          "label": "Temperature of the Sun’s surface",
+          "unit": "°C",
+          "value": 5500,
+          "source": "NASA Sun Facts"
+        }
+      ],
+      "formula": "c * 9 / 5 + 32"
+    }
+  ]
+}

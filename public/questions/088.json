@@ -1,0 +1,116 @@
+{
+  "id": "088",
+  "questions": [
+    {
+      "id": "square-feet-of-king-bed",
+      "category": "Everyday",
+      "prompt": "A US king mattress is 76 inches wide and 80 inches long. How many square feet of bed is that?",
+      "unit": "ft²",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest square foot.",
+      "factors": [
+        {
+          "key": "w",
+          "label": "King mattress width",
+          "unit": "in",
+          "value": 76,
+          "source": "International Sleep Products Association"
+        },
+        {
+          "key": "l",
+          "label": "King mattress length",
+          "unit": "in",
+          "value": 80,
+          "source": "International Sleep Products Association"
+        }
+      ],
+      "formula": "w * l / 144"
+    },
+    {
+      "id": "filling-a-bingo-column",
+      "category": "Games",
+      "prompt": "The B column of a bingo card has 5 squares, filled from the numbers 1 to 15 with no repeats. Counting the order, how many ways can it be filled?",
+      "unit": "ways",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "n",
+          "label": "Numbers to choose from",
+          "unit": "numbers",
+          "value": 15,
+          "source": "75-ball bingo"
+        }
+      ],
+      "formula": "n * (n - 1) * (n - 2) * (n - 3) * (n - 4)"
+    },
+    {
+      "id": "perfect-brackets",
+      "category": "Sport",
+      "prompt": "A basketball bracket of 64 teams has 63 games, each with two possible winners. How many ways can you fill it in? Answer in quintillions (10¹⁸).",
+      "unit": "quintillion",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest quintillion.",
+      "factors": [
+        {
+          "key": "g",
+          "label": "Games in the bracket",
+          "unit": "games",
+          "value": 63,
+          "source": "NCAA tournament, first round on"
+        }
+      ],
+      "formula": "2 ^ g / 10 ^ 18"
+    },
+    {
+      "id": "greenland-melting",
+      "category": "Earth",
+      "prompt": "Greenland holds 2.9 million km³ of ice, and ice melts down to 91.7% of its volume. Spread over 361 million km² of ocean, how many meters would the sea rise?",
+      "unit": "m",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest meter.",
+      "factors": [
+        {
+          "key": "i",
+          "label": "Ice on Greenland",
+          "unit": "million km³",
+          "value": 2.9,
+          "source": "US Geological Survey"
+        },
+        {
+          "key": "w",
+          "label": "Water from a volume of ice",
+          "unit": "",
+          "value": 0.917,
+          "source": "CRC Handbook, ice at 0 °C"
+        },
+        {
+          "key": "o",
+          "label": "Area of the ocean",
+          "unit": "million km²",
+          "value": 361,
+          "source": "NOAA"
+        }
+      ],
+      "formula": "i * w / o * 1000"
+    },
+    {
+      "id": "space-station-in-cars",
+      "category": "Space",
+      "prompt": "The International Space Station has a mass of about 420 tonnes. How many 1.5-tonne cars is that?",
+      "unit": "cars",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "i",
+          "label": "Mass of the space station",
+          "unit": "tonnes",
+          "value": 420,
+          "source": "NASA, station facts and figures"
+        }
+      ],
+      "formula": "i / 1.5"
+    }
+  ]
+}

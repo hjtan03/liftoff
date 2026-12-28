@@ -1,0 +1,123 @@
+{
+  "id": "071",
+  "questions": [
+    {
+      "id": "teaspoons-in-a-gallon",
+      "category": "Everyday",
+      "prompt": "How many teaspoons does it take to fill a one-gallon jug?",
+      "unit": "teaspoons",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "c",
+          "label": "Cups in a gallon",
+          "unit": "cups",
+          "value": 16,
+          "source": "NIST Handbook 44"
+        },
+        {
+          "key": "t",
+          "label": "Teaspoons in a cup",
+          "unit": "teaspoons",
+          "value": 48,
+          "source": "NIST Handbook 44"
+        }
+      ],
+      "formula": "c * t"
+    },
+    {
+      "id": "cans-of-cola-to-the-caffeine-limit",
+      "category": "Food",
+      "prompt": "A 12 oz can of Coke has 34 mg of caffeine. How many whole cans can you drink without passing the 400 mg a day the FDA calls safe for most adults?",
+      "unit": "cans",
+      "rounding": "floor",
+      "roundingNote": "Stay under the limit (round down).",
+      "factors": [
+        {
+          "key": "c",
+          "label": "Caffeine in a can",
+          "unit": "mg",
+          "value": 34,
+          "source": "The Coca-Cola Company"
+        },
+        {
+          "key": "l",
+          "label": "Daily caffeine for most adults",
+          "unit": "mg",
+          "value": 400,
+          "source": "US FDA consumer guidance"
+        }
+      ],
+      "formula": "l / c"
+    },
+    {
+      "id": "left-turns-at-the-daytona-500",
+      "category": "Sport",
+      "prompt": "The Daytona 500 is 200 laps, and every lap has four left turns. How many left turns is that?",
+      "unit": "turns",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "l",
+          "label": "Race length",
+          "unit": "laps",
+          "value": 200,
+          "source": "NASCAR, Daytona 500"
+        },
+        {
+          "key": "t",
+          "label": "Turns per lap",
+          "unit": "turns",
+          "value": 4,
+          "source": "Daytona International Speedway"
+        }
+      ],
+      "formula": "l * t"
+    },
+    {
+      "id": "humans-in-earths-last-day",
+      "category": "Earth",
+      "prompt": "Squeeze Earth’s 4.54 billion years into a single day. How many seconds before midnight do humans turn up, 300,000 years ago?",
+      "unit": "seconds",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest second.",
+      "factors": [
+        {
+          "key": "e",
+          "label": "Age of Earth",
+          "unit": "billion years",
+          "value": 4.54,
+          "source": "US Geological Survey"
+        },
+        {
+          "key": "h",
+          "label": "Age of our species",
+          "unit": "years",
+          "value": 300000,
+          "source": "Smithsonian Human Origins Program"
+        }
+      ],
+      "formula": "h / (e * 1000000000) * 86400"
+    },
+    {
+      "id": "counting-the-milky-way",
+      "category": "Space",
+      "prompt": "The Milky Way has at least 100 billion stars. Counting one every second without a break, how many years would it take?",
+      "unit": "years",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest year.",
+      "factors": [
+        {
+          "key": "s",
+          "label": "Stars in the Milky Way",
+          "unit": "billion",
+          "value": 100,
+          "source": "NASA, low estimate"
+        }
+      ],
+      "formula": "s * 1000000000 / 86400 / 365.25"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "079",
+  "questions": [
+    {
+      "id": "toilet-roll-unrolled",
+      "category": "Everyday",
+      "prompt": "A toilet roll has 200 sheets, each 4 inches long. Unrolled, how many meters long is it?",
+      "unit": "m",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest meter.",
+      "factors": [
+        {
+          "key": "n",
+          "label": "Sheets on the roll",
+          "unit": "sheets",
+          "value": 200,
+          "source": "Given in the question"
+        },
+        {
+          "key": "l",
+          "label": "Sheet length",
+          "unit": "in",
+          "value": 4,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "n * l * 25.4 / 1000"
+    },
+    {
+      "id": "days-in-the-longest-concert",
+      "category": "Music",
+      "prompt": "An organ in Halberstadt, Germany, began a John Cage piece in 2001 that will end in 2640. How many days long is the performance?",
+      "unit": "days",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest day.",
+      "factors": [
+        {
+          "key": "y",
+          "label": "Length of the performance",
+          "unit": "years",
+          "value": 639,
+          "source": "John Cage Organ Project, Halberstadt"
+        },
+        {
+          "key": "d",
+          "label": "Average Gregorian year",
+          "unit": "days",
+          "value": 365.2425,
+          "source": "Gregorian calendar"
+        }
+      ],
+      "formula": "y * d"
+    },
+    {
+      "id": "minutes-in-a-title-fight",
+      "category": "Sport",
+      "prompt": "A championship boxing match has 12 three-minute rounds with a minute’s rest between them. How many minutes does it last if it goes the distance?",
+      "unit": "minutes",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "r",
+          "label": "Rounds",
+          "unit": "rounds",
+          "value": 12,
+          "source": "WBC championship rules"
+        },
+        {
+          "key": "m",
+          "label": "Round length",
+          "unit": "min",
+          "value": 3,
+          "source": "WBC championship rules"
+        }
+      ],
+      "formula": "r * m + (r - 1)"
+    },
+    {
+      "id": "under-the-english-channel",
+      "category": "Travel",
+      "prompt": "The Channel Tunnel is 50.45 km long, and Eurostar trains run through it at 160 km/h. How many minutes does the crossing take?",
+      "unit": "minutes",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest minute.",
+      "factors": [
+        {
+          "key": "l",
+          "label": "Channel Tunnel length",
+          "unit": "km",
+          "value": 50.45,
+          "source": "Eurostar"
+        },
+        {
+          "key": "v",
+          "label": "Train speed in the tunnel",
+          "unit": "km/h",
+          "value": 160,
+          "source": "Eurostar"
+        }
+      ],
+      "formula": "l / v * 60"
+    },
+    {
+      "id": "crossing-to-the-webb-telescope",
+      "category": "Space",
+      "prompt": "The James Webb Space Telescope sits 1.5 million km from Earth. How many weeks would a 900 km/h airliner take to fly that far?",
+      "unit": "weeks",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest week.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Distance to Webb",
+          "unit": "million km",
+          "value": 1.5,
+          "source": "NASA Webb Mission"
+        }
+      ],
+      "formula": "d * 1000000 / 900 / 24 / 7"
+    }
+  ]
+}

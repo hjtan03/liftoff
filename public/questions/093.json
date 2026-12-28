@@ -1,0 +1,109 @@
+{
+  "id": "093",
+  "questions": [
+    {
+      "id": "flushes-in-a-month",
+      "category": "Everyday",
+      "prompt": "Four people each flush 5 times a day, at the US legal maximum for a toilet. How many gallons is that in a 30-day month?",
+      "unit": "gallons",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "f",
+          "label": "Maximum water per flush",
+          "unit": "gal",
+          "value": 1.6,
+          "source": "US Energy Policy Act of 1992"
+        }
+      ],
+      "formula": "4 * 5 * f * 30"
+    },
+    {
+      "id": "pairs-of-ice-cream-flavors",
+      "category": "Food",
+      "prompt": "An ice cream shop has 31 flavors. How many different two-scoop cups can you order with two different flavors, whichever goes in first?",
+      "unit": "cups",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "n",
+          "label": "Flavors",
+          "unit": "flavors",
+          "value": 31,
+          "source": "Baskin-Robbins"
+        }
+      ],
+      "formula": "n * (n - 1) / 2"
+    },
+    {
+      "id": "secretariats-speed",
+      "category": "Sport",
+      "prompt": "Secretariat won the 1973 Kentucky Derby, 1.25 miles, in 1 minute 59.4 seconds. What average speed is that in meters a second?",
+      "unit": "m/s",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest meter a second.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Kentucky Derby distance",
+          "unit": "miles",
+          "value": 1.25,
+          "source": "Churchill Downs"
+        },
+        {
+          "key": "t",
+          "label": "Secretariat’s time",
+          "unit": "s",
+          "value": 119.4,
+          "source": "Churchill Downs, 1973"
+        }
+      ],
+      "formula": "d * 1609.344 / t"
+    },
+    {
+      "id": "balancing-a-seesaw",
+      "category": "Science",
+      "prompt": "A 30 kg child sits 2 m from the middle of a seesaw. How many centimeters from the middle must a 75 kg adult sit to balance it?",
+      "unit": "cm",
+      "rounding": "round",
+      "roundingNote": "Exact, by the law of the lever.",
+      "factors": [
+        {
+          "key": "c",
+          "label": "Child’s weight",
+          "unit": "kg",
+          "value": 30,
+          "source": "Given in the question"
+        },
+        {
+          "key": "a",
+          "label": "Adult’s weight",
+          "unit": "kg",
+          "value": 75,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "c * 2 / a * 100"
+    },
+    {
+      "id": "phobos-in-a-week",
+      "category": "Space",
+      "prompt": "Mars’s moon Phobos circles the planet every 7.65 hours. How many times does it go round in one Earth week?",
+      "unit": "times",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest lap.",
+      "factors": [
+        {
+          "key": "p",
+          "label": "One lap of Phobos",
+          "unit": "hours",
+          "value": 7.65,
+          "source": "NASA Mars Fact Sheet"
+        }
+      ],
+      "formula": "7 * 24 / p"
+    }
+  ]
+}

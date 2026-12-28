@@ -1,0 +1,109 @@
+{
+  "id": "076",
+  "questions": [
+    {
+      "id": "tire-turns-in-a-kilometer",
+      "category": "Everyday",
+      "prompt": "A car tire is 63 cm across. How many times does it turn in one kilometer?",
+      "unit": "turns",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest turn.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Tire diameter",
+          "unit": "cm",
+          "value": 63,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "1000 / (3.14159265 * d / 100)"
+    },
+    {
+      "id": "oven-in-celsius",
+      "category": "Food",
+      "prompt": "An American recipe says to bake at 350 °F. How many degrees Celsius is that?",
+      "unit": "°C",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest degree.",
+      "factors": [
+        {
+          "key": "f",
+          "label": "Oven temperature",
+          "unit": "°F",
+          "value": 350,
+          "source": "Given in the question"
+        },
+        {
+          "key": "z",
+          "label": "Freezing point of water",
+          "unit": "°F",
+          "value": 32,
+          "source": "Fahrenheit scale"
+        }
+      ],
+      "formula": "(f - z) * 5 / 9"
+    },
+    {
+      "id": "speed-down-the-lauberhorn",
+      "category": "Sport",
+      "prompt": "In 2025 Marco Odermatt skied the 4,480 m Lauberhorn downhill in 2 minutes 22.58 seconds. What average speed is that in km/h?",
+      "unit": "km/h",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest km/h.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Course length",
+          "unit": "m",
+          "value": 4480,
+          "source": "Lauberhorn downhill, Wengen"
+        },
+        {
+          "key": "t",
+          "label": "Winning time",
+          "unit": "s",
+          "value": 142.58,
+          "source": "Lauberhorn Races, January 2025"
+        }
+      ],
+      "formula": "d / t * 3.6"
+    },
+    {
+      "id": "walking-the-great-wall",
+      "category": "Travel",
+      "prompt": "China’s survey put all the walls of the Great Wall at 21,196 km. Walking 25 km a day, how many days would it take to cover them?",
+      "unit": "days",
+      "rounding": "ceil",
+      "roundingNote": "The last part of a day counts (round up).",
+      "factors": [
+        {
+          "key": "w",
+          "label": "Length of the Great Wall",
+          "unit": "km",
+          "value": 21196,
+          "source": "China’s National Cultural Heritage Administration, 2012"
+        }
+      ],
+      "formula": "w / 25"
+    },
+    {
+      "id": "parker-solar-probe-in-a-second",
+      "category": "Space",
+      "prompt": "At its fastest, NASA’s Parker Solar Probe moves at 692,000 km/h. How many kilometers does it cover in one second?",
+      "unit": "km",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest kilometer.",
+      "factors": [
+        {
+          "key": "v",
+          "label": "Top speed of Parker Solar Probe",
+          "unit": "km/h",
+          "value": 692000,
+          "source": "NASA, December 2024"
+        }
+      ],
+      "formula": "v / 3600"
+    }
+  ]
+}

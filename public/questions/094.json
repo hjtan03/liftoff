@@ -1,0 +1,116 @@
+{
+  "id": "094",
+  "questions": [
+    {
+      "id": "books-at-twenty-pages-a-day",
+      "category": "Everyday",
+      "prompt": "Reading 20 pages every day of a common year, how many 300-page books do you finish?",
+      "unit": "books",
+      "rounding": "floor",
+      "roundingNote": "Finished books only (round down).",
+      "factors": [
+        {
+          "key": "p",
+          "label": "Pages per day",
+          "unit": "pages",
+          "value": 20,
+          "source": "Given in the question"
+        },
+        {
+          "key": "b",
+          "label": "Pages in a book",
+          "unit": "pages",
+          "value": 300,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "p * 365 / b"
+    },
+    {
+      "id": "pixels-in-a-photo-print",
+      "category": "Tech",
+      "prompt": "A sharp photo print packs in about 300 pixels per inch. How many pixels does an 8 × 10 inch print need?",
+      "unit": "pixels",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Print resolution",
+          "unit": "pixels/in",
+          "value": 300,
+          "source": "Common photo-printing standard"
+        }
+      ],
+      "formula": "8 * d * 10 * d"
+    },
+    {
+      "id": "three-point-lines-compared",
+      "category": "Sport",
+      "prompt": "At the top of the arc, the NBA three-point line is 23.75 ft from the basket, and the international one is 6.75 m. How many centimeters farther is the NBA’s?",
+      "unit": "cm",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest centimeter.",
+      "factors": [
+        {
+          "key": "n",
+          "label": "NBA three-point distance",
+          "unit": "ft",
+          "value": 23.75,
+          "source": "NBA rulebook"
+        },
+        {
+          "key": "f",
+          "label": "International three-point distance",
+          "unit": "m",
+          "value": 6.75,
+          "source": "FIBA Official Basketball Rules"
+        }
+      ],
+      "formula": "n * 30.48 - f * 100"
+    },
+    {
+      "id": "eruptions-of-old-faithful",
+      "category": "Earth",
+      "prompt": "The Old Faithful geyser erupts about every 102 minutes, day and night. How many eruptions is that in a common year?",
+      "unit": "eruptions",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest eruption.",
+      "factors": [
+        {
+          "key": "m",
+          "label": "Time between eruptions",
+          "unit": "min",
+          "value": 102,
+          "source": "US National Park Service, 2025 median"
+        }
+      ],
+      "formula": "365 * 24 * 60 / m"
+    },
+    {
+      "id": "speed-of-the-pluto-probe",
+      "category": "Space",
+      "prompt": "New Horizons flew 3 billion miles to Pluto in 3,463 days. What average speed is that in miles an hour?",
+      "unit": "mph",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest mph.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Distance flown",
+          "unit": "billion miles",
+          "value": 3,
+          "source": "NASA New Horizons"
+        },
+        {
+          "key": "t",
+          "label": "Launch to flyby",
+          "unit": "days",
+          "value": 3463,
+          "source": "NASA, January 2006 to July 2015"
+        }
+      ],
+      "formula": "d * 1000000000 / (t * 24)"
+    }
+  ]
+}

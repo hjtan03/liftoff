@@ -1,0 +1,109 @@
+{
+  "id": "095",
+  "questions": [
+    {
+      "id": "space-heater-in-a-cold-month",
+      "category": "Everyday",
+      "prompt": "A 1,500 W space heater runs 8 hours a day for 30 days. How many kilowatt-hours does it use?",
+      "unit": "kWh",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "w",
+          "label": "Heater power",
+          "unit": "W",
+          "value": 1500,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "w * 8 * 30 / 1000"
+    },
+    {
+      "id": "opening-moves-in-go",
+      "category": "Games",
+      "prompt": "A Go board has 19 × 19 points, and each player opens by placing a stone on an empty one. How many ways can the first two stones go down, one after the other?",
+      "unit": "ways",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "n",
+          "label": "Points along each side",
+          "unit": "points",
+          "value": 19,
+          "source": "Standard Go board"
+        }
+      ],
+      "formula": "n ^ 2 * (n ^ 2 - 1)"
+    },
+    {
+      "id": "running-in-a-decathlon",
+      "category": "Sport",
+      "prompt": "A decathlon’s running events are the 100 m, 400 m, 1,500 m and 110 m hurdles. How many meters of racing is that?",
+      "unit": "m",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "a",
+          "label": "Longest race",
+          "unit": "m",
+          "value": 1500,
+          "source": "World Athletics, decathlon"
+        },
+        {
+          "key": "b",
+          "label": "Second-longest race",
+          "unit": "m",
+          "value": 400,
+          "source": "World Athletics, decathlon"
+        }
+      ],
+      "formula": "a + b + 100 + 110"
+    },
+    {
+      "id": "flights-of-the-arctic-tern",
+      "category": "Science",
+      "prompt": "The Arctic tern flies about 70,900 km a year between the ends of the Earth. How many kilometers a day is that, averaged over 365 days?",
+      "unit": "km",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest kilometer.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Distance flown in a year",
+          "unit": "km",
+          "value": 70900,
+          "source": "Egevang et al., PNAS, 2010"
+        }
+      ],
+      "formula": "d / 365"
+    },
+    {
+      "id": "darkness-in-an-eclipse",
+      "category": "Space",
+      "prompt": "In a total solar eclipse, the Moon’s shadow is 185 km wide and sweeps over you at 2,600 km/h. How many seconds are you in the dark?",
+      "unit": "seconds",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest second.",
+      "factors": [
+        {
+          "key": "w",
+          "label": "Width of the shadow",
+          "unit": "km",
+          "value": 185,
+          "source": "Given in the question"
+        },
+        {
+          "key": "v",
+          "label": "Speed of the shadow",
+          "unit": "km/h",
+          "value": 2600,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "w / v * 3600"
+    }
+  ]
+}

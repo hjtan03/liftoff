@@ -1,0 +1,123 @@
+{
+  "id": "086",
+  "questions": [
+    {
+      "id": "sticky-notes-on-a-door",
+      "category": "Everyday",
+      "prompt": "How many 3-inch square sticky notes would cover one side of a door 36 inches wide and 80 inches tall?",
+      "unit": "notes",
+      "rounding": "round",
+      "roundingNote": "Exact, by area.",
+      "factors": [
+        {
+          "key": "n",
+          "label": "Sticky note side",
+          "unit": "in",
+          "value": 3,
+          "source": "Post-it standard size"
+        },
+        {
+          "key": "w",
+          "label": "Door width",
+          "unit": "in",
+          "value": 36,
+          "source": "Given in the question"
+        },
+        {
+          "key": "h",
+          "label": "Door height",
+          "unit": "in",
+          "value": 80,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "w * h / n ^ 2"
+    },
+    {
+      "id": "floppy-disks-for-a-movie",
+      "category": "Tech",
+      "prompt": "How many 1.44 MB floppy disks would it take to hold a 4 GB movie?",
+      "unit": "disks",
+      "rounding": "ceil",
+      "roundingNote": "Enough disks to hold it all (round up).",
+      "factors": [
+        {
+          "key": "f",
+          "label": "Floppy disk capacity",
+          "unit": "MB",
+          "value": 1.44,
+          "source": "3.5-inch high-density disk, as labeled"
+        }
+      ],
+      "formula": "4000 / f"
+    },
+    {
+      "id": "gold-on-an-archery-target",
+      "category": "Sport",
+      "prompt": "An Olympic archery target is 122 cm across, and its gold center is 24.4 cm across. What percentage of the target is gold?",
+      "unit": "%",
+      "rounding": "round",
+      "roundingNote": "Exact, by area.",
+      "factors": [
+        {
+          "key": "g",
+          "label": "Gold center diameter",
+          "unit": "cm",
+          "value": 24.4,
+          "source": "World Archery Rule Book"
+        },
+        {
+          "key": "t",
+          "label": "Target diameter",
+          "unit": "cm",
+          "value": 122,
+          "source": "World Archery Rule Book"
+        }
+      ],
+      "formula": "100 * (g / t) ^ 2"
+    },
+    {
+      "id": "tire-touching-the-road",
+      "category": "Science",
+      "prompt": "A 3,360 lb car rests on four tires pumped to 35 pounds per square inch. How many square inches of rubber hold it up in all?",
+      "unit": "in²",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "p",
+          "label": "Tire pressure",
+          "unit": "lb/in²",
+          "value": 35,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "3360 / p"
+    },
+    {
+      "id": "sun-trips-around-the-galaxy",
+      "category": "Space",
+      "prompt": "The Sun is 4.6 billion years old and circles the Milky Way about once every 230 million years. How many laps has it made?",
+      "unit": "laps",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest lap.",
+      "factors": [
+        {
+          "key": "a",
+          "label": "Age of the Sun",
+          "unit": "million years",
+          "value": 4600,
+          "source": "NASA Sun Facts"
+        },
+        {
+          "key": "g",
+          "label": "One lap of the galaxy",
+          "unit": "million years",
+          "value": 230,
+          "source": "NASA Sun Facts"
+        }
+      ],
+      "formula": "a / g"
+    }
+  ]
+}

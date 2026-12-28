@@ -1,0 +1,95 @@
+{
+  "id": "092",
+  "questions": [
+    {
+      "id": "walls-to-paint-in-a-room",
+      "category": "Everyday",
+      "prompt": "A room is 12 ft by 15 ft with 8 ft walls. Ignoring doors and windows, how many square feet of wall are there to paint?",
+      "unit": "ft²",
+      "rounding": "round",
+      "roundingNote": "Exact area.",
+      "factors": [
+        {
+          "key": "h",
+          "label": "Wall height",
+          "unit": "ft",
+          "value": 8,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "2 * (12 + 15) * h"
+    },
+    {
+      "id": "toe-to-brain",
+      "category": "Body",
+      "prompt": "The body’s fastest nerves carry signals at about 120 m/s. How many milliseconds does one take to go 1.8 m from toe to brain?",
+      "unit": "ms",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "v",
+          "label": "Fastest nerve signal",
+          "unit": "m/s",
+          "value": 120,
+          "source": "Nature Scitable, myelinated axons"
+        }
+      ],
+      "formula": "1.8 / v * 1000"
+    },
+    {
+      "id": "treadmill-mountain",
+      "category": "Sport",
+      "prompt": "You walk on a treadmill at 3 mph for 30 minutes with the slope set to 12%, so you rise 12 ft for every 100 ft you walk. How many feet do you climb?",
+      "unit": "ft",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest foot.",
+      "factors": [
+        {
+          "key": "s",
+          "label": "Slope",
+          "unit": "",
+          "value": 0.12,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "3 * 0.5 * 5280 * s"
+    },
+    {
+      "id": "a-tsunami-crossing-the-pacific",
+      "category": "Earth",
+      "prompt": "In the deep ocean a tsunami travels about 800 km/h, as fast as a jet. How many hours after leaving Japan does it reach Hawaii, 6,200 km away?",
+      "unit": "hours",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest hour.",
+      "factors": [
+        {
+          "key": "v",
+          "label": "Tsunami speed in deep water",
+          "unit": "km/h",
+          "value": 800,
+          "source": "NOAA Tsunami Program"
+        }
+      ],
+      "formula": "6200 / v"
+    },
+    {
+      "id": "fastest-spinning-star",
+      "category": "Space",
+      "prompt": "The fastest-spinning star known, a pulsar, turns 716 times a second. How many turns is that in a minute?",
+      "unit": "turns",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "s",
+          "label": "Spin of pulsar J1748−2446ad",
+          "unit": "per second",
+          "value": 716,
+          "source": "Hessels et al., Science, 2006"
+        }
+      ],
+      "formula": "s * 60"
+    }
+  ]
+}

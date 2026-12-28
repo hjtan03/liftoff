@@ -1,0 +1,109 @@
+{
+  "id": "097",
+  "questions": [
+    {
+      "id": "ten-years-of-a-subscription",
+      "category": "Everyday",
+      "prompt": "A streaming subscription costs $15.49 a month. How many dollars does it cost over ten years?",
+      "unit": "dollars",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest dollar.",
+      "factors": [
+        {
+          "key": "p",
+          "label": "Price per month",
+          "unit": "$",
+          "value": 15.49,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "p * 12 * 10"
+    },
+    {
+      "id": "losing-slowly-at-roulette",
+      "category": "Games",
+      "prompt": "An American roulette wheel has 38 pockets, 18 of them red. Betting $1 on red pays $1 when it hits. How many dollars should you expect to lose over 500 bets?",
+      "unit": "dollars",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest dollar.",
+      "factors": [
+        {
+          "key": "p",
+          "label": "Pockets",
+          "unit": "pockets",
+          "value": 38,
+          "source": "American double-zero roulette"
+        },
+        {
+          "key": "r",
+          "label": "Red pockets",
+          "unit": "pockets",
+          "value": 18,
+          "source": "American double-zero roulette"
+        }
+      ],
+      "formula": "500 * ((p - r) - r) / p"
+    },
+    {
+      "id": "tennis-balls-at-wimbledon",
+      "category": "Sport",
+      "prompt": "Wimbledon goes through about 53,000 tennis balls in 14 days. How many is that a day?",
+      "unit": "balls",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest ball.",
+      "factors": [
+        {
+          "key": "b",
+          "label": "Balls used",
+          "unit": "balls",
+          "value": 53000,
+          "source": "Wimbledon by the numbers, 2019"
+        },
+        {
+          "key": "d",
+          "label": "Length of the tournament",
+          "unit": "days",
+          "value": 14,
+          "source": "The Championships, Wimbledon"
+        }
+      ],
+      "formula": "b / d"
+    },
+    {
+      "id": "growing-a-stalactite",
+      "category": "Earth",
+      "prompt": "A stalactite grows 0.13 mm a year. How many years does it take to hang down one meter?",
+      "unit": "years",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest year.",
+      "factors": [
+        {
+          "key": "g",
+          "label": "Growth in a year",
+          "unit": "mm",
+          "value": 0.13,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "1000 / g"
+    },
+    {
+      "id": "hydrogen-burned-by-the-sun",
+      "category": "Space",
+      "prompt": "The Sun fuses about 600 million tonnes of hydrogen every second. How many trillion tonnes is that in a day?",
+      "unit": "trillion tonnes",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest trillion tonnes.",
+      "factors": [
+        {
+          "key": "h",
+          "label": "Hydrogen fused each second",
+          "unit": "million tonnes",
+          "value": 600,
+          "source": "NASA Sun-Earth Day"
+        }
+      ],
+      "formula": "h * 86400 / 1000000"
+    }
+  ]
+}

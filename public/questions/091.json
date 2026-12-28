@@ -1,0 +1,116 @@
+{
+  "id": "091",
+  "questions": [
+    {
+      "id": "a-working-life-in-hours",
+      "category": "Everyday",
+      "prompt": "Working 40 hours a week, 50 weeks a year, for 40 years: how many hours is a career?",
+      "unit": "hours",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "w",
+          "label": "Work week",
+          "unit": "hours",
+          "value": 40,
+          "source": "US Fair Labor Standards Act, hours before overtime"
+        }
+      ],
+      "formula": "w * 50 * 40"
+    },
+    {
+      "id": "mastermind-codes",
+      "category": "Games",
+      "prompt": "In Mastermind the secret code is 4 pegs, each one of 6 colors, and colors can repeat. How many different codes are there?",
+      "unit": "codes",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "c",
+          "label": "Peg colors",
+          "unit": "colors",
+          "value": 6,
+          "source": "Mastermind, original rules"
+        },
+        {
+          "key": "p",
+          "label": "Pegs in the code",
+          "unit": "pegs",
+          "value": 4,
+          "source": "Mastermind, original rules"
+        }
+      ],
+      "formula": "c ^ p"
+    },
+    {
+      "id": "outs-in-a-baseball-game",
+      "category": "Sport",
+      "prompt": "A full baseball game is nine innings, and each team gets three outs in each. How many outs is that in all?",
+      "unit": "outs",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "i",
+          "label": "Innings",
+          "unit": "innings",
+          "value": 9,
+          "source": "Official Baseball Rules"
+        },
+        {
+          "key": "o",
+          "label": "Outs per team per inning",
+          "unit": "outs",
+          "value": 3,
+          "source": "Official Baseball Rules"
+        }
+      ],
+      "formula": "i * 2 * o"
+    },
+    {
+      "id": "ice-above-the-water",
+      "category": "Science",
+      "prompt": "Ice weighs 0.917 g per cubic centimeter and fresh water 1 g. What percentage of an ice cube floats above the water in your glass?",
+      "unit": "%",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest percent.",
+      "factors": [
+        {
+          "key": "i",
+          "label": "Density of ice",
+          "unit": "g/cm³",
+          "value": 0.917,
+          "source": "CRC Handbook, ice at 0 °C"
+        }
+      ],
+      "formula": "100 * (1 - i / 1)"
+    },
+    {
+      "id": "speeding-up-to-orbit",
+      "category": "Space",
+      "prompt": "The Space Shuttle went from standing still to 28,000 km/h in 8.5 minutes. How many km/h did it gain each second, on average?",
+      "unit": "km/h",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest km/h.",
+      "factors": [
+        {
+          "key": "v",
+          "label": "Speed in orbit",
+          "unit": "km/h",
+          "value": 28000,
+          "source": "NASA Space Shuttle facts"
+        },
+        {
+          "key": "t",
+          "label": "Launch to orbit",
+          "unit": "min",
+          "value": 8.5,
+          "source": "NASA Space Shuttle facts"
+        }
+      ],
+      "formula": "v / (t * 60)"
+    }
+  ]
+}
