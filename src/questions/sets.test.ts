@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { formatQuestionSetId } from "./schedule";
-import { QuestionSetSchema } from "./schema";
+import { evaluateExpression } from "../expression/evaluate";
+import { canonicalFactorValues } from "./factors";
+import { formatQuestionSetId, launchNumberAt } from "./schedule";
+import { type Question, QuestionSetSchema } from "./schema";
+
+/** How many days of sets must be left after today; fewer fails CI while there is still time to write more. */
+const DAYS_OF_SETS_KEPT_READY = 14;
+/** Sets from this launch on were written with a margin around the rounding, so an answer never turns on a constant's last digit. */
+const FIRST_LAUNCH_WITH_ROUNDING_MARGIN = 70;
 
 const publishedSets = import.meta.glob("/public/questions/*.json", {
   eager: true,
@@ -22,6 +29,33 @@ describe("published question sets", () => {
       new Set(setIdsOfEveryLaunchUpToTheLast),
     );
   });
+  it(`reach at least ${DAYS_OF_SETS_KEPT_READY} days past today`, () => {
+    const lastLaunch = Math.max(
+      ...Object.keys(publishedSets).map(parseSetIdFromFileName).map(Number),
+    );
+    const daysLeft = lastLaunch - launchNumberAt(new Date());
+    expect(
+      daysLeft,
+      `the last question set is ${formatQuestionSetId(lastLaunch)}, ${daysLeft} days from today: write more in public/questions/`,
+    ).toBeGreaterThanOrEqual(DAYS_OF_SETS_KEPT_READY);
+  });
+  it("never reuse a question id", () => {
+    const ids = Object.values(publishedSets).flatMap((document) =>
+      QuestionSetSchema.parse(document).questions.map(({ id }) => id),
+    );
+    expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([]);
+  });
+  it(`keep answers clear of a rounding boundary from ${formatQuestionSetId(FIRST_LAUNCH_WITH_ROUNDING_MARGIN)} on`, () => {
+    const tooClose = Object.values(publishedSets)
+      .map((document) => QuestionSetSchema.parse(document))
+      .filter((set) => Number(set.id) >= FIRST_LAUNCH_WITH_ROUNDING_MARGIN)
+      .flatMap((set) =>
+        set.questions
+          .filter((question) => !isClearOfRoundingBoundary(question))
+          .map((question) => `${set.id} ${question.id}`),
+      );
+    expect(tooClose).toEqual([]);
+  });
   for (const [path, document] of Object.entries(publishedSets)) {
     it(`${path} matches the schema and carries the id its file name promises`, () => {
       const set = QuestionSetSchema.parse(document);
@@ -32,4 +66,24 @@ describe("published question sets", () => {
 
 function parseSetIdFromFileName(publishedFilePath: string): string {
   return publishedFilePath.replace(/^.*\//, "").replace(/\.json$/, "");
+}
+
+/**
+ * Whether the unrounded result is at least 0.5% of its value from where the
+ * rounding would tip to the next whole number. Above 100 whole numbers are
+ * closer together than that, so there the margin is a twentieth of a unit.
+ */
+function isClearOfRoundingBoundary(question: Question): boolean {
+  const result = Number(
+    evaluateExpression(
+      question.formula,
+      canonicalFactorValues(question.factors),
+    ).toFixed(6),
+  );
+  const fraction = result - Math.floor(result);
+  const distance =
+    question.rounding === "round"
+      ? Math.abs(fraction - 0.5)
+      : Math.min(fraction, 1 - fraction);
+  return distance >= (result < 100 ? result * 0.005 : 0.05);
 }
