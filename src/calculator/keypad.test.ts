@@ -1,4 +1,6 @@
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
+import { parseNumberInput, plainDigits } from "../game/numbers";
 import {
   calculatorDisplayText,
   calculatorHistoryText,
@@ -99,5 +101,34 @@ describe("the edges of the keypad", () => {
   });
   it("goes on calculating from a negative result", () => {
     expect(press("+10=", press("2−5=")).expression).toBe("7");
+  });
+});
+
+describe("any run of keys", () => {
+  const presses = fc.array(fc.constantFrom(..."0123456789.()+−×÷=⌫C"), {
+    maxLength: 80,
+  });
+  const after = (keys: string[]) =>
+    keys.reduce(pressCalculatorKey, INITIAL_CALCULATOR_STATE);
+  it("never throws, and never leaves two operators where only one can go", () => {
+    fc.assert(
+      fc.property(presses, (keys) => {
+        const state = after(keys);
+        expect(state.expression).not.toMatch(/[+×÷−][+×÷]/);
+        expect(state.expression.length).toBeLessThanOrEqual(64);
+        expect(() => calculatorHistoryText(state)).not.toThrow();
+        expect(calculatorDisplayText(state)).not.toBe("");
+      }),
+    );
+  });
+  it("offers an answer only when the answer field would take it, and the same one", () => {
+    fc.assert(
+      fc.property(presses, (keys) => {
+        const value = calculatorValue(after(keys));
+        if (value === null) return;
+        expect(value).toBeGreaterThan(0);
+        expect(parseNumberInput(plainDigits(value))).toBeCloseTo(value, 9);
+      }),
+    );
   });
 });

@@ -27,6 +27,7 @@ Safari and iOS 15.4, Chrome and Edge 111, Firefox 114, and anything newer. `buil
 npm run lint          # ESLint
 npm run format:check  # Prettier; `npm run format` rewrites
 npm test              # Vitest: the unit tests
+npm run test:coverage # the unit tests, with how much of each file they run
 npm run build         # type-check with tsc, then bundle to dist/
 npm run test:e2e      # Playwright: plays the built game in Chromium, and in WebKit as an iPhone (build first)
 ```

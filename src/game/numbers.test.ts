@@ -1,3 +1,4 @@
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { formatNumber, parseNumberInput, plainDigits } from "./numbers";
 
@@ -76,5 +77,30 @@ describe("plainDigits", () => {
   it("is read back as an answer, however large or small", () => {
     for (const value of [1e21, 1e100, 2.5e-7, 1 / 3])
       expect(parseNumberInput(plainDigits(value))).toBeCloseTo(value, 12);
+  });
+});
+
+describe("numbers shown and typed back", () => {
+  it("read back as themselves with their separators, and with a k, m or b", () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 1, max: 1e12 }), (value) => {
+        expect(parseNumberInput(formatNumber(value))).toBe(value);
+        expect(parseNumberInput(`${value}k`)).toBe(value * 1e3);
+        expect(parseNumberInput(`${value} M`)).toBe(value * 1e6);
+      }),
+    );
+  });
+  it("whatever is typed reads as a positive number, zero or not a number", () => {
+    fc.assert(
+      fc.property(
+        fc.string({ unit: fc.constantFrom(..."0123456789.,-+ekmb _") }),
+        (text) => {
+          const value = parseNumberInput(text);
+          expect(Number.isNaN(value) || (value >= 0 && value < Infinity)).toBe(
+            true,
+          );
+        },
+      ),
+    );
   });
 });

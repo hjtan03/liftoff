@@ -17,6 +17,18 @@ export default defineConfig({
     target: ["chrome111", "edge111", "firefox114", "safari15.4", "ios15.4"],
   },
   test: {
-    include: ["src/**/*.test.ts"],
+    // api/ holds its tests in _lib/: Vercel would deploy one beside the functions as a function.
+    include: ["{src,api}/**/*.test.{ts,tsx}"],
+    coverage: {
+      include: ["src/**", "api/**"],
+      exclude: [
+        "**/*.test.*",
+        "src/testing/**",
+        "**/*.d.ts",
+        "**/*.json",
+        "**/*.css",
+      ],
+      reporter: ["text"],
+    },
   },
 });

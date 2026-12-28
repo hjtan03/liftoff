@@ -247,7 +247,7 @@ const SMOKE_PUFFS = Array.from({ length: SMOKE.puffCount }, (_, index) => {
 });
 
 /** The smoke bank on this frame of liftoff: each puff rolling out, rising and swelling, and the whole bank thinning away at the end. */
-function smokeBankAt(
+export function smokeBankAt(
   elapsed: number,
 ): { x: number; altitude: number; radius: number; opacity: number }[] {
   const opacity = Math.min(
