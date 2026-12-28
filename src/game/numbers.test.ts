@@ -32,6 +32,24 @@ describe("parseNumberInput", () => {
     expect(parseNumberInput("4_000")).toBe(4000);
     expect(parseNumberInput(" 12 ")).toBe(12);
   });
+  it("reads a comma as the decimal point where it can't be separating thousands", () => {
+    expect(parseNumberInput("4,2")).toBe(4.2);
+    expect(parseNumberInput("12,75")).toBe(12.75);
+    expect(parseNumberInput("3,1416")).toBe(3.1416);
+    expect(parseNumberInput("0,125")).toBe(0.125);
+    expect(parseNumberInput(",5")).toBe(0.5);
+    expect(parseNumberInput("4,2k")).toBe(4200);
+  });
+  it("still reads commas between groups of three as separators", () => {
+    expect(parseNumberInput("21,196")).toBe(21196);
+    expect(parseNumberInput("1,234,567")).toBe(1_234_567);
+    expect(parseNumberInput("12,34,567")).toBe(1_234_567);
+    expect(parseNumberInput("1,234.5")).toBe(1234.5);
+    expect(parseNumberInput("4,200k")).toBe(4_200_000);
+  });
+  it("refuses a number too long to hold", () => {
+    expect(parseNumberInput("9".repeat(400))).toBeNaN();
+  });
   it("reads a leading decimal point", () => {
     expect(parseNumberInput(".5")).toBe(0.5);
   });

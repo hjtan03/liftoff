@@ -15,21 +15,31 @@ function defaultFractionDigits(value: number): number {
 }
 
 const POSITIVE_NUMBER_WITH_SUFFIX = /^(\d*\.?\d+)(k|m|b)?$/;
+/**
+ * One comma that can't be separating thousands, because three digits don't
+ * follow it or only a zero comes before it: a decimal comma. In much of the
+ * world it is the only decimal key on a phone's number pad.
+ */
+const DECIMAL_COMMA = /^(?:0?,\d+|\d+,(?:\d{1,2}|\d{4,}))(?=[kmb]?$)/;
 const SUFFIX_MULTIPLIERS: Record<string, number> = { k: 1e3, m: 1e6, b: 1e9 };
 
 /**
  * Reads a positive number typed by the player: digits, an optional decimal
- * point, an optional k/m/b suffix. Separators and whitespace are ignored.
- * Returns NaN for anything else, including negatives and exponent notation.
+ * point, an optional k/m/b suffix. Whitespace and thousands separators are
+ * ignored, and 4,2 is read as 4.2. Returns NaN for anything else, including
+ * negatives, exponent notation and a number too long to hold.
  */
 export function parseNumberInput(text: string): number {
   const compact = text
     .trim()
     .toLowerCase()
-    .replace(/[,\s_]/g, "");
+    .replace(/[\s_]/g, "")
+    .replace(DECIMAL_COMMA, (found) => found.replace(",", "."))
+    .replace(/,/g, "");
   const match = POSITIVE_NUMBER_WITH_SUFFIX.exec(compact);
   if (!match) return NaN;
   const [, digits, suffix] = match;
   const multiplier = suffix ? SUFFIX_MULTIPLIERS[suffix] : 1;
-  return parseFloat(digits) * multiplier;
+  const value = parseFloat(digits) * multiplier;
+  return Number.isFinite(value) ? value : NaN;
 }
