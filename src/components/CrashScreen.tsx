@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { pageStorage } from "../browserStorage";
+import { reportError } from "../errorReporting";
 import { RUN_STORAGE_KEY } from "../game/progress";
 
 /** Archive replays are kept under keys starting with this; see archiveRunKey. */
@@ -40,6 +41,7 @@ export class CrashScreen extends Component<{ children: ReactNode }, State> {
 
   componentDidCatch(error: unknown, info: ErrorInfo) {
     console.error(error, info.componentStack);
+    reportError(error);
   }
 
   render() {

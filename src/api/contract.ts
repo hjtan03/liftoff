@@ -54,6 +54,29 @@ export type EventRequest = { launch: number; name: EventName };
 
 export type EventResponse = { recorded: true };
 
+/**
+ * An error the page hit, sent so it can be fixed. It carries no player id:
+ * the page's address and browser are enough to reproduce one.
+ */
+export type ClientErrorReport = {
+  message: string;
+  stack: string;
+  /** The path and query the player was on. */
+  route: string;
+  userAgent: string;
+  /** The commit the page was built from. */
+  appVersion: string;
+};
+
+/** The longest each field is kept, in characters; the page and the server both cut to it, and client_errors checks it. */
+export const CLIENT_ERROR_LIMITS: Record<keyof ClientErrorReport, number> = {
+  message: 500,
+  stack: 4000,
+  route: 200,
+  userAgent: 400,
+  appVersion: 40,
+};
+
 /** 409: this player already submitted the stage. Carries what was stored so the client can recover. */
 export type GuessConflict = {
   error: "already-submitted";
