@@ -41,9 +41,12 @@
     <title>Liftoff</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Loaded as a print stylesheet and switched on once it arrives, so a slow font server never holds up the game: Safari applies none of the page's styles while a stylesheet is still loading. -->
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+15&display=swap"
+      media="print"
+      onload="this.media = 'all'"
     />
   </head>
   <body>
