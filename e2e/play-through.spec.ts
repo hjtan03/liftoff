@@ -1,10 +1,21 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { FIRST_LAUNCH_DATE } from "../src/questions/schedule.ts";
 
 // The five answers follow from the questions' own constants; see public/questions/001.json.
 const EXACT_ANSWERS = ["506", "328", "2343", "4011", "448"];
 // A stage's result comes up once its burn has played, up to a few seconds for liftoff.
 const AFTER_THE_BURN = { timeout: 10_000 };
+
+/** Plays all five stages with the same guess and opens the flight report; quick with motion reduced. */
+async function flyWholeLaunch(page: Page, guess: string) {
+  for (let stage = 1; stage <= 5; stage += 1) {
+    await page.getByLabel("Your answer").fill(guess);
+    await page.getByRole("button", { name: `Fire stage ${stage}` }).click();
+    await page
+      .getByRole("button", { name: /^(Next stage|Flight report)$/ })
+      .click();
+  }
+}
 
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date(`${FIRST_LAUNCH_DATE}T12:00:00`));
@@ -392,20 +403,11 @@ test("flying today's launch again keeps the first result, and what another tab f
   // Nothing burns with motion reduced, so two whole launches take a moment.
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
-  const flyWith = async (guess: string) => {
-    for (let stage = 1; stage <= 5; stage += 1) {
-      await page.getByLabel("Your answer").fill(guess);
-      await page.getByRole("button", { name: `Fire stage ${stage}` }).click();
-      await page
-        .getByRole("button", { name: /^(Next stage|Flight report)$/ })
-        .click();
-    }
-  };
   const history = () =>
     page.evaluate(() =>
       JSON.parse(localStorage.getItem("liftoff.history") ?? "{}"),
     );
-  await flyWith("400");
+  await flyWholeLaunch(page, "400");
   await expect(page.locator(".report")).toBeVisible();
   const first = (await history())["001"];
 
@@ -415,7 +417,7 @@ test("flying today's launch again keeps the first result, and what another tab f
     localStorage.setItem("liftoff.history", JSON.stringify(saved));
   });
   await page.getByRole("button", { name: "Fly it again" }).click();
-  await flyWith("1000");
+  await flyWholeLaunch(page, "1000");
   await expect(page.locator(".report")).toBeVisible();
   expect(await history()).toEqual({
     "001": first,
@@ -433,4 +435,17 @@ test("coming back to a page left open overnight brings up the new day's launch",
   await page.clock.setFixedTime(nextDay);
   await page.evaluate('document.dispatchEvent(new Event("visibilitychange"))');
   await expect(page.locator(".meta")).toContainText("Launch #002");
+});
+
+test("the result can be copied in a browser with no clipboard", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(
+    'Object.defineProperty(navigator, "clipboard", { value: undefined })',
+  );
+  await page.goto("./");
+  await flyWholeLaunch(page, "400");
+  await page.getByRole("button", { name: "Copy result" }).click();
+  await expect(page.getByRole("status")).toHaveText(/^(Copied|Selected)/);
 });
