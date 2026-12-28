@@ -59,7 +59,7 @@ docs/                      architecture, roadmap, how questions work, backend, a
 .github/workflows/ci.yml   checks on every PR and on main
 ```
 
-Unit tests sit beside the module they test, as `*.test.ts`.
+Unit and component tests sit beside the module they test, as `*.test.ts` and `*.test.tsx`; what they share is in `src/testing/`.
 
 ## Deployment
 

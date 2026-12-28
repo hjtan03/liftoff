@@ -21,6 +21,10 @@ docs/archive/.
   on the producer's side. The game fetches a set through
   `src/questions/source.ts`, trusts it, and computes every answer; an
   answer is never written down.
+- Tests sit beside what they test. A component's test starts with
+  `// @vitest-environment jsdom` and sets the page up with
+  `src/testing/page.ts`. The API functions are tested from `api/_lib/`,
+  because Vercel would deploy a test beside them as a function.
 - Animations run through `src/animation.ts` on requestAnimationFrame and
   honour `prefers-reduced-motion`.
 - One global stylesheet, `src/app.css`.

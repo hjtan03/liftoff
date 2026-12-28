@@ -167,6 +167,31 @@ describe("a launch with the server down", () => {
     expect(screen.getByText(PUBLISHED_SET.questions[1].prompt)).toBeTruthy();
   });
 
+  it("takes an answer from the calculator", async () => {
+    await open();
+    await click("Calculator");
+    for (const key of ["4", "2", "×", "1", "2"]) await click(key);
+    await click("Use as answer");
+    expect(screen.getByLabelText<HTMLInputElement>("Your answer").value).toBe(
+      "504",
+    );
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("flies again from the first question, with the first result kept", async () => {
+    await open();
+    for (let stage = 1; stage <= 5; stage += 1) {
+      await flyStage(stage, "400");
+      await click(/Next stage|Flight report/);
+    }
+    // The report comes up on the next animation frame, which runs in real time.
+    await act(() => vi.waitFor(() => screen.getByText("Fly it again")));
+    const kept = localStorage.getItem(HISTORY_STORAGE_KEY);
+    await click("Fly it again");
+    expect(screen.getByText(PUBLISHED_SET.questions[0].prompt)).toBeTruthy();
+    expect(localStorage.getItem(HISTORY_STORAGE_KEY)).toBe(kept);
+  });
+
   it("keeps a replay out of the history, and its guesses off the server", async () => {
     vi.setSystemTime(noonOfLaunch(3));
     await open("?launch=1");
