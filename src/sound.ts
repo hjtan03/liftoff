@@ -169,6 +169,7 @@ function isMuted(): boolean {
   return muted;
 }
 
+/** Turns the sound off or on and remembers it; muting also stops whatever is playing. */
 export function setMuted(next: boolean): void {
   muted = next;
   writeStorage(SOUND_STORAGE_KEY, next ? "off" : "on");

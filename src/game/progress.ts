@@ -37,6 +37,7 @@ export type LaunchHistory = Record<string, FinishedLaunch>;
 
 export type Streak = { current: number; best: number; played: number };
 
+/** The run as text for localStorage; the questions are left out, since they are fetched again. */
 export function serializeRun(state: GameState): string {
   const saved: SavedRun = {
     version: RUN_FORMAT_VERSION,
@@ -166,6 +167,7 @@ function isStageResult(value: unknown): value is StageResult {
   );
 }
 
+/** The saved history, with anything that isn't a finished launch dropped, so one damaged entry doesn't cost the streak. */
 export function parseHistory(saved: string | null): LaunchHistory {
   if (!saved) return {};
   try {

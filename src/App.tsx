@@ -23,6 +23,7 @@ type QuestionSetLoad =
   | { status: "failed" }
   | { status: "loaded"; questionSet: LoadedQuestionSet };
 
+/** Picks the screen from the address, loads its question set, and says so plainly when there is none or it can't be reached. */
 export function App() {
   const [route] = useState(() => routeFor(window.location.search, new Date()));
   const launch =

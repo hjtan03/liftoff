@@ -20,6 +20,7 @@ const PREVIEW_DECIMALS = 6;
 /** The keypad has no way to type a name, so it evaluates with no variables. */
 const NO_VARIABLES = {};
 
+/** What the calculator's main line shows. */
 export function calculatorDisplayText(state: CalculatorState): string {
   return state.expression || "0";
 }
@@ -41,6 +42,7 @@ export function calculatorValue(state: CalculatorState): number | null {
   }
 }
 
+/** The small line above it: what was worked out, or what = would give so far. */
 export function calculatorHistoryText(state: CalculatorState): string {
   if (state.status === "result") return `${state.evaluatedExpression} =`;
   if (state.status === "error") return "Check the expression";

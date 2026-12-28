@@ -38,6 +38,7 @@ const MOONSHOT_SHARE = 0.1;
 const ORBIT_SHARE = 0.5;
 const SUBORBITAL_RATIO = 3;
 
+/** The fuel of a perfect launch, which is what it takes to reach Neptune. */
 export function maxTotalPoints(questionCount: number): number {
   return questionCount * MAX_POINTS_PER_STAGE;
 }

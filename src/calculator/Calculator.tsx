@@ -58,6 +58,7 @@ type Props = {
   onUseResult: (text: string) => void;
 };
 
+/** The pop-up calculator. Its keys only work while focus is inside it, so typing an answer never types into it as well. */
 export function Calculator({
   isOpen,
   onClose,

@@ -41,6 +41,7 @@ type Props = {
   isToday: boolean;
 };
 
+/** One launch from its first question to the flight report: holds the run, saves it, records it with the server, and hands each part of the screen its share. */
 export function Game({ questionSet, isToday }: Props) {
   const runKey = isToday ? RUN_STORAGE_KEY : archiveRunKey(questionSet.id);
   /** The run as the browser left it, or a fresh one. */

@@ -13,6 +13,7 @@ const HARMLESS_MESSAGE = /^ResizeObserver loop/;
 let reportsSent = 0;
 const messagesSent = new Set<string>();
 
+/** Sends one error to the server; the same message only once a page load, since a page that breaks tends to break the same way again and again. */
 export function reportError(
   error: unknown,
   fetchImpl: typeof fetch = fetch,
