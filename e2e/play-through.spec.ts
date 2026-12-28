@@ -287,7 +287,8 @@ test.describe("the archive", () => {
 test("the game reports opening the launch, the tools and the share, once each", async ({
   page,
 }) => {
-  test.setTimeout(60_000);
+  // What is reported doesn't depend on the burns, so they are skipped.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const events: unknown[] = [];
   await page.route("**/api/event", async (route) => {
     events.push(route.request().postDataJSON());
@@ -466,4 +467,156 @@ test("Enter presses the calculator's Use as answer and Close, and is equals on t
   await openCalculator();
   await page.getByRole("button", { name: "Close calculator" }).press("Enter");
   await expect(page.locator(".calc")).toBeHidden();
+});
+
+test.describe("a reload", () => {
+  test("in the middle of a burn brings the result up settled", async ({
+    page,
+  }) => {
+    await page.goto("./");
+    await page.getByLabel("Your answer").fill(EXACT_ANSWERS[0]);
+    await page.getByRole("button", { name: "Fire stage 1" }).click();
+    await expect(page.locator(".mission-smoke")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Docked." })).toHaveCount(0);
+    await page.reload();
+    // Sooner than the burn could have played.
+    await expect(page.getByRole("heading", { name: "Docked." })).toBeVisible({
+      timeout: 2500,
+    });
+    await expect(page.locator(".hud-number")).toHaveText("1,250");
+  });
+
+  test("on a result keeps it, and after the last one keeps the report", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const guesses: unknown[] = [];
+    await page.route("**/api/guess", async (route) => {
+      guesses.push(route.request().postDataJSON());
+      await route.fulfill({ status: 500 });
+    });
+    await page.goto("./");
+    await page.getByLabel("Your answer").fill("400");
+    await page.getByRole("button", { name: "Fire stage 1" }).click();
+    await page.reload();
+    await expect(
+      page.getByRole("heading", { name: "In orbit." }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Next stage" }).click();
+    for (const stage of [2, 3, 4, 5]) {
+      await page.getByLabel("Your answer").fill(EXACT_ANSWERS[stage - 1]);
+      await page.getByRole("button", { name: `Fire stage ${stage}` }).click();
+      await page
+        .getByRole("button", { name: /^(Next stage|Flight report)$/ })
+        .click();
+    }
+    const share = await page.locator(".share").textContent();
+    expect(share).toContain("🟡🎯🎯🎯🎯");
+    await page.reload();
+    await expect(page.locator(".share")).toHaveText(share ?? "");
+    await expect(page.locator(".streak")).toContainText("Streak 1");
+    // Neither reload sent a guess again.
+    expect(guesses).toHaveLength(5);
+  });
+});
+
+test("a launch plays to the end with the connection gone", async ({
+  page,
+  context,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await expect(page.getByLabel("Your answer")).toBeVisible();
+  await context.setOffline(true);
+  await flyWholeLaunch(page, "400");
+  await expect(page.locator(".dest")).toHaveText(/^Reached /);
+  await expect(page.locator(".streak")).toContainText("Launches flown 1");
+});
+
+test("a launch plays from the keyboard alone, through to the copied result", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "a phone has no keyboard until the field is tapped");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(recordCopiedText);
+  await page.goto("./");
+  for (const [stage, answer] of EXACT_ANSWERS.entries()) {
+    await expect(page.getByLabel("Your answer")).toBeFocused();
+    await expect(
+      page.getByText(`Stage ${stage + 1}`, { exact: true }),
+    ).toBeVisible();
+    await page.keyboard.type(answer);
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("heading", { name: "Docked." })).toBeFocused();
+    await page.keyboard.press("Enter");
+  }
+  await expect(page.locator(".dest")).toBeFocused();
+  await expect(page.getByRole("button", { name: "Copy result" })).toBeVisible();
+  for (let presses = 0; presses < 10; presses += 1) {
+    await page.keyboard.press("Tab");
+    if (await page.locator("button:focus", { hasText: "Copy result" }).count())
+      break;
+  }
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("status")).toHaveText("Copied.");
+});
+
+test("with motion reduced, a result comes up at once and nothing burns", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await page.getByLabel("Your answer").fill(EXACT_ANSWERS[0]);
+  await page.getByRole("button", { name: "Fire stage 1" }).click();
+  await expect(page.getByRole("heading", { name: "Docked." })).toBeVisible({
+    timeout: 1500,
+  });
+  await expect(page.locator(".mission-smoke")).toHaveCount(0);
+});
+
+/** Stands in for the clipboard, which each browser guards in its own way, and keeps what was copied. */
+const recordCopiedText = `
+  globalThis.copiedText = [];
+  Object.defineProperty(navigator, "clipboard", {
+    value: { writeText: async (text) => void globalThis.copiedText.push(text) },
+  });
+`;
+
+test("the share button copies exactly the text on the card", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(recordCopiedText);
+  await page.goto("./");
+  await flyWholeLaunch(page, "400");
+  await page.getByRole("button", { name: "Copy result" }).click();
+  await expect(page.getByRole("status")).toHaveText("Copied.");
+  const shown = await page.locator(".share").textContent();
+  expect(await page.evaluate("globalThis.copiedText")).toEqual([shown]);
+  expect(shown).toMatch(
+    /^🚀 Liftoff #001 .+\nReached .+\nhttps:\/\/dailyliftoff\.app$/u,
+  );
+});
+
+test("a past launch replays to its own report, outside the streak", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const launch3 = new Date(`${FIRST_LAUNCH_DATE}T12:00:00`);
+  launch3.setDate(launch3.getDate() + 2);
+  await page.clock.setFixedTime(launch3);
+  await page.goto("./?launch=1");
+  await flyWholeLaunch(page, "400");
+  await expect(page.locator(".streak")).toContainText("A replay");
+  await page.getByRole("link", { name: "Back to the archive" }).click();
+  await expect(page.getByRole("link", { name: /^#001/ })).toContainText(
+    "Replayed",
+  );
+  await expect(page.getByRole("link", { name: /^#002/ })).toContainText(
+    "Not flown yet",
+  );
+  expect(
+    await page.evaluate(() => localStorage.getItem("liftoff.history")),
+  ).toBeNull();
 });
