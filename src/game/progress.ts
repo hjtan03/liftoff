@@ -153,7 +153,7 @@ function isStageResult(value: unknown): value is StageResult {
     isNumber("shareOff") &&
     isNumber("ratio") &&
     typeof result.tier === "string" &&
-    Object.hasOwn(TIERS, result.tier) &&
+    Object.keys(TIERS).includes(result.tier) &&
     typeof result.emoji === "string" &&
     typeof result.notes === "string" &&
     typeof result.hit === "boolean" &&
