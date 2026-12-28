@@ -66,15 +66,25 @@ export function withComputedAnswers(set: QuestionSet): LoadedQuestionSet {
   };
 }
 
+/** The server has no such question set: none was published for that launch, so trying again won't help. */
+export class QuestionSetNotFoundError extends Error {
+  constructor(url: string) {
+    super(`there is no question set at ${url}`);
+    this.name = "QuestionSetNotFoundError";
+  }
+}
+
 /**
  * Fetches the question set at url and computes its answers. The document is
  * trusted as it arrives; its producer checked it against the schema. Throws
- * naming the url when the server does not return it.
+ * QuestionSetNotFoundError when there is none, and an error naming the url
+ * when the server does not return it.
  */
 export async function fetchQuestionSet(
   url: string,
 ): Promise<LoadedQuestionSet> {
   const response = await fetch(url);
+  if (response.status === 404) throw new QuestionSetNotFoundError(url);
   if (!response.ok)
     throw new Error(`cannot load question set ${url}: HTTP ${response.status}`);
   const document = (await response.json()) as QuestionSet;

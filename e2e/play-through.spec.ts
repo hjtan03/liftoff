@@ -121,6 +121,24 @@ test("a question set the server cannot return shows the error instead of a game"
   await expect(page.getByLabel("Your answer")).toHaveCount(0);
 });
 
+test("a day with no question set says so and points to the archive", async ({
+  page,
+}) => {
+  // Noon Eastern on launch 3's day, so the archive has something in it.
+  const launch3 = new Date(`${FIRST_LAUNCH_DATE}T12:00:00`);
+  launch3.setDate(launch3.getDate() + 2);
+  await page.clock.setFixedTime(launch3);
+  await page.route("**/questions/003.json", (route) =>
+    route.fulfill({ status: 404 }),
+  );
+  await page.goto("./");
+  await expect(page.getByText("No launch today.")).toBeVisible();
+  await expect(page.locator(".card")).toContainText("Check back tomorrow");
+  await expect(page.locator(".card")).not.toContainText("404");
+  await page.getByRole("link", { name: "fly a past launch" }).click();
+  await expect(page.locator(".archive-id")).toHaveText(["#002", "#001"]);
+});
+
 test("a revealed stage is recorded and shows the crowd the server returns", async ({
   page,
 }) => {

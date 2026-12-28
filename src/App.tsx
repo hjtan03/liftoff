@@ -3,7 +3,11 @@ import { Archive } from "./components/Archive";
 import { Game } from "./components/Game";
 import { BrandLink, IdlePadScreen, Shell } from "./components/Shell";
 import { formatQuestionSetId } from "./questions/schedule";
-import { fetchQuestionSet, type LoadedQuestionSet } from "./questions/source";
+import {
+  fetchQuestionSet,
+  type LoadedQuestionSet,
+  QuestionSetNotFoundError,
+} from "./questions/source";
 import { hrefFor, routeFor } from "./route";
 
 /** Where the question sets are served, one file per launch. */
@@ -11,6 +15,8 @@ const QUESTION_SETS_URL = `${import.meta.env.BASE_URL}questions/`;
 
 type QuestionSetLoad =
   | { status: "loading" }
+  /** No set was published for this launch. */
+  | { status: "missing" }
   | { status: "failed"; message: string }
   | { status: "loaded"; questionSet: LoadedQuestionSet };
 
@@ -28,8 +34,13 @@ export function App() {
         if (!isStale) setLoad({ status: "loaded", questionSet });
       })
       .catch((error: unknown) => {
+        if (isStale) return;
+        if (error instanceof QuestionSetNotFoundError) {
+          setLoad({ status: "missing" });
+          return;
+        }
         const message = error instanceof Error ? error.message : String(error);
-        if (!isStale) setLoad({ status: "failed", message });
+        setLoad({ status: "failed", message });
       });
     return () => {
       isStale = true;
@@ -80,6 +91,34 @@ export function App() {
       <Shell readout={<BrandLink />} status="Loading" screen={screen}>
         <IdlePadScreen>
           <p className="card countdown note">Loading the day’s questions…</p>
+        </IdlePadScreen>
+      </Shell>
+    );
+  }
+  if (load.status === "missing") {
+    return (
+      <Shell readout={<BrandLink />} status="No launch" screen={screen}>
+        <IdlePadScreen>
+          <div className="card countdown">
+            {screen === "today" ? (
+              <>
+                <p className="countdown-days num">No launch today.</p>
+                <p className="note">
+                  Check back tomorrow, or{" "}
+                  <a href={hrefFor.archive()}>fly a past launch</a> from the
+                  archive.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="countdown-days num">No such launch.</p>
+                <p className="note">
+                  That one never made it to the pad.{" "}
+                  <a href={hrefFor.archive()}>Pick another</a> from the archive.
+                </p>
+              </>
+            )}
+          </div>
         </IdlePadScreen>
       </Shell>
     );
