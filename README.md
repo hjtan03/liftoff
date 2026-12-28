@@ -17,6 +17,10 @@ npm run dev
 
 Vite serves the game at `http://localhost:5173/`.
 
+## Supported browsers
+
+Safari and iOS 15.4, Chrome and Edge 111, Firefox 114, and anything newer. `build.target` in `vite.config.ts` lowers the syntax to match; a newer browser API or CSS feature needs a check, or a fallback, by hand.
+
 ## Development
 
 ```bash
@@ -24,7 +28,7 @@ npm run lint          # ESLint
 npm run format:check  # Prettier; `npm run format` rewrites
 npm test              # Vitest: the game logic
 npm run build         # type-check with tsc, then bundle to dist/
-npm run test:e2e      # Playwright: plays the built game in Chromium (build first)
+npm run test:e2e      # Playwright: plays the built game in Chromium, and in WebKit as an iPhone (build first)
 ```
 
 ```
@@ -32,6 +36,7 @@ index.html                 page shell: metadata and fonts
 src/main.tsx               mounts the app
 src/App.tsx                the game phases and the calculator toggle
 src/app.css                the stylesheet
+src/errorReporting.ts      sends what breaks in the page to /api/error
 src/animation.ts           frame tween and reduced-motion check
 src/game/                  the rules: scoring, the journey, state, progress
 src/questions/             the question-set contract: schema, schedule, source, producer check
@@ -40,7 +45,7 @@ src/calculator/            the pop-up calculator
 src/components/            one component per screen piece
 public/questions/          the published question sets, one JSON document each
 src/api/                   the API contract and its rules as pure functions
-api/                       Vercel functions: POST /api/guess, GET /api/crowd
+api/                       Vercel functions: guess, crowd, event, error
 supabase/migrations/       the database schema
 e2e/                       Playwright play-through
 docs/                      roadmap, how questions work, backend, analytics, tips and ads

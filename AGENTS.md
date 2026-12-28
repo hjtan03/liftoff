@@ -25,7 +25,8 @@ docs/archive/.
 - One global stylesheet, `src/app.css`.
 - ESLint (flat config with typescript-eslint, react-hooks, react-refresh)
   and Prettier with default settings are both gates.
-- Playwright runs against the production build, so `npm run build` comes
+- Playwright runs in Chromium and, as an iPhone, in WebKit, against the
+  production build, so `npm run build` comes
   before `npm run test:e2e`.
 - Vercel hosts the site from the domain root, so Vite `base` is `/`. Vercel
   builds every pull request as a preview and deploys `main` to production;
@@ -113,6 +114,13 @@ docs/archive/.
 - `CrashScreen` (`src/main.tsx`) catches anything that throws while
   drawing and offers Reload or Start the run over, which forgets only runs
   in progress, never history or streaks.
+- What breaks in a player's page is sent to `POST /api/error`
+  (`src/errorReporting.ts`): uncaught errors, unhandled rejections, the
+  crash screen's errors, and a question set that never loaded.
+- The scene draws nothing until its styles have arrived: Safari applies none
+  while any stylesheet in the head is still loading, and reads the art pixel
+  as 0. Nothing in the head may hold up the page's styles, which is why
+  `index.html` loads the fonts as it does.
 - Everything read back from localStorage is checked before use (saved runs
   stage by stage, the history, the player id); what fails the check is
   dropped, not trusted.

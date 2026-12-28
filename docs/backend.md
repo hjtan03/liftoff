@@ -120,6 +120,10 @@ Crowd stats for every stage of a launch, without a player's percentile. The clie
 
 One thing the game saw a player do, for the analytics: `{ "launch": 11, "name": "result_shared" }` with the same `X-Player-Id` header. `name` is one of `launch_opened`, `replay_opened`, `launch_finished`, `replay_finished`, `result_shared`, `calculator_used`, `notes_used` (`EVENT_NAMES` in `src/api/contract.ts`). Each is kept once per player per launch, so a refresh or a second share doesn't count twice. Answers `{ "recorded": true }`; `400` for a bad body or player id, `403` for a launch that hasn't started. The game sends these fire-and-forget (`trackEvent` in `src/api/client.ts`) and never waits on them.
 
+### `POST /api/error`
+
+An error a player's page hit: `{ "message", "stack", "route", "userAgent", "appVersion" }`, all text (`ClientErrorReport` in `src/api/contract.ts`). Only `message` has to say something. Every field is cut to its limit in `CLIENT_ERROR_LIMITS` and stored in `client_errors`. There is no player id, so a report can't be tied to anyone's guesses. Answers `{ "recorded": true }`, or `400` for a bad body. The game sends these fire-and-forget (`src/errorReporting.ts`), at most five a page load. Query 8 in `docs/analytics.sql` reads them.
+
 ## Rate limiting
 
 The API has no rate limit of its own, and anyone can make up player ids. A
@@ -137,7 +141,7 @@ What players do is in Supabase: `guesses` for every stage of today's launch, and
 
 ## Database
 
-The schema is `supabase/migrations/20261015000000_init.sql`, changed by `20261103000000_scoring_by_closeness.sql` (`band` optional, `crowd_stats` reporting `closeShare`) and `20261103010000_events.sql` (the `events` table):
+The schema is `supabase/migrations/20261015000000_init.sql`, changed by `20261103000000_scoring_by_closeness.sql` (`band` optional, `crowd_stats` reporting `closeShare`) `20261103010000_events.sql` (the `events` table) and `20261228000000_client_errors.sql` (the `client_errors` table):
 
 - `players`: one row per anonymous player ID.
 - `guesses`: one row per player per launch per stage, with the primary key `(player_id, launch, stage)` enforcing one submission. `hit`, `exact` and `points` are whatever the API computed.
