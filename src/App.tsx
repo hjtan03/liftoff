@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Archive } from "./components/Archive";
 import { Game } from "./components/Game";
 import { BrandLink, IdlePadScreen, Shell } from "./components/Shell";
+import { reportError } from "./errorReporting";
 import { formatQuestionSetId } from "./questions/schedule";
 import {
   fetchQuestionSet,
@@ -17,7 +18,7 @@ type QuestionSetLoad =
   | { status: "loading" }
   /** No set was published for this launch. */
   | { status: "missing" }
-  | { status: "failed"; message: string }
+  | { status: "failed" }
   | { status: "loaded"; questionSet: LoadedQuestionSet };
 
 export function App() {
@@ -25,6 +26,8 @@ export function App() {
   const launch =
     route.screen === "today" || route.screen === "replay" ? route.launch : null;
   const [load, setLoad] = useState<QuestionSetLoad>({ status: "loading" });
+  /** How many times the player has asked for another try; each one loads the set again. */
+  const [retries, setRetries] = useState(0);
 
   useEffect(() => {
     if (launch === null) return;
@@ -39,13 +42,13 @@ export function App() {
           setLoad({ status: "missing" });
           return;
         }
-        const message = error instanceof Error ? error.message : String(error);
-        setLoad({ status: "failed", message });
+        reportError(error);
+        setLoad({ status: "failed" });
       });
     return () => {
       isStale = true;
     };
-  }, [launch]);
+  }, [launch, retries]);
 
   if (route.screen === "countdown") {
     return (
@@ -127,7 +130,23 @@ export function App() {
     return (
       <Shell readout={<BrandLink />} status="Could not load" screen={screen}>
         <IdlePadScreen>
-          <p className="card countdown err">{load.message}</p>
+          <div className="card countdown" role="alert">
+            <p className="countdown-days num">Lost the signal.</p>
+            <p className="note">
+              The day’s questions didn’t arrive. Check your connection, then try
+              again.
+            </p>
+            <button
+              className="fire"
+              type="button"
+              onClick={() => {
+                setLoad({ status: "loading" });
+                setRetries((count) => count + 1);
+              }}
+            >
+              Try again
+            </button>
+          </div>
         </IdlePadScreen>
       </Shell>
     );

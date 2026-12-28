@@ -110,15 +110,38 @@ test("the scratch pad's notes come back beside the real numbers", async ({
   );
 });
 
-test("a question set the server cannot return shows the error instead of a game", async ({
+test("a question set the server cannot return offers another try, which loads the game", async ({
   page,
 }) => {
+  let isServerUp = false;
   await page.route("**/questions/001.json", (route) =>
-    route.fulfill({ status: 503 }),
+    isServerUp ? route.continue() : route.fulfill({ status: 503 }),
   );
   await page.goto("./");
-  await expect(page.locator(".err")).toContainText("HTTP 503");
+  await expect(page.getByText("Lost the signal.")).toBeVisible({
+    timeout: 10_000,
+  });
+  // The technical reason is for the error reports, not the player.
+  await expect(page.locator(".card")).not.toContainText("503");
   await expect(page.getByLabel("Your answer")).toHaveCount(0);
+
+  isServerUp = true;
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByLabel("Your answer")).toBeVisible();
+});
+
+test("a first request that fails is tried again, and the game loads with no refresh", async ({
+  page,
+}) => {
+  let requests = 0;
+  await page.route("**/questions/001.json", (route) => {
+    requests += 1;
+    return requests === 1 ? route.abort() : route.continue();
+  });
+  await page.goto("./");
+  await expect(page.getByLabel("Your answer")).toBeVisible();
+  await expect(page.getByText("Lost the signal.")).toHaveCount(0);
+  expect(requests).toBe(2);
 });
 
 test("a day with no question set says so and points to the archive", async ({
@@ -264,6 +287,7 @@ test("the game reports opening the launch, the tools and the share, once each", 
   // On a phone the open calculator covers its own button, so it closes by its cross.
   await page.getByRole("button", { name: "Close calculator" }).click();
   await page.getByRole("button", { name: "Calculator", exact: true }).click();
+  await page.getByRole("button", { name: "Close calculator" }).click();
   await page.getByRole("button", { name: "Scratch pad" }).click();
   await page.getByRole("textbox", { name: "Scratch pad" }).fill("42 km");
   for (const [stage, answer] of EXACT_ANSWERS.entries()) {
@@ -319,4 +343,45 @@ test("a slow font server does not stop the scene from being drawn", async ({
   await expect(page.locator("#answer")).toBeVisible();
   await expect(page.locator(".mission-sky")).toBeVisible();
   await expect(page.locator(".crash")).toHaveCount(0);
+});
+
+test("the game's script failing to load once is recovered from", async ({
+  page,
+}) => {
+  let requests = 0;
+  await page.route("**/assets/*.js", (route) => {
+    requests += 1;
+    return requests === 1 ? route.abort() : route.continue();
+  });
+  await page.goto("./").catch(() => {
+    // The page reloads itself while it is still loading.
+  });
+  await expect(page.getByLabel("Your answer")).toBeVisible();
+});
+
+test("the game's script never loading says so instead of leaving a blank page", async ({
+  page,
+}) => {
+  await page.route("**/assets/*.js", (route) => route.abort());
+  await page.goto("./").catch(() => {
+    // The page reloads itself while it is still loading.
+  });
+  await expect(page.getByText("Liftoff couldn’t load.")).toBeVisible();
+});
+
+test("a crash shows the way out and is reported", async ({ page }) => {
+  const reports: Record<string, string>[] = [];
+  await page.route("**/api/error", async (route) => {
+    reports.push(route.request().postDataJSON());
+    await route.fulfill({ json: { recorded: true } });
+  });
+  // A set with no questions in it is one the game cannot draw.
+  await page.route("**/questions/001.json", (route) =>
+    route.fulfill({ json: { id: "001", questions: [] } }),
+  );
+  await page.goto("./");
+  await expect(page.getByText("Houston, we have a problem.")).toBeVisible();
+  await expect.poll(() => reports.length).toBe(1);
+  expect(reports[0].message).toContain("Error");
+  expect(reports[0].route).toBe("/");
 });
