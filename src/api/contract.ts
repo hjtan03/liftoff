@@ -10,7 +10,7 @@ export type GuessRequest = {
   guess: number;
 };
 
-export type GuessResult = {
+type GuessResult = {
   hit: boolean;
   exact: boolean;
   points: number;
@@ -85,7 +85,7 @@ export type GuessConflict = {
   crowd: Crowd;
 };
 
-export type StageCrowd = { stage: number } & Omit<Crowd, "percentile">;
+type StageCrowd = { stage: number } & Omit<Crowd, "percentile">;
 
 export type CrowdResponse = { launch: number; stages: StageCrowd[] };
 

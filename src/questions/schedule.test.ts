@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  daysUntilFirstLaunch,
   launchDateLabel,
   launchNumberAt,
   launchNumberFromAddress,
@@ -27,14 +26,6 @@ describe("launchNumberAt", () => {
 describe("the same moment everywhere", () => {
   it("is already launch 1 at 9 p.m. on the 23rd in Los Angeles", () => {
     expect(launchNumberAt(new Date("2026-10-24T04:00:00Z"))).toBe(1);
-  });
-});
-
-describe("daysUntilFirstLaunch", () => {
-  it("counts Eastern days down to the first launch", () => {
-    expect(daysUntilFirstLaunch(new Date("2026-10-22T22:00:00Z"))).toBe(2);
-    expect(daysUntilFirstLaunch(new Date("2026-10-24T03:59:59Z"))).toBe(1);
-    expect(daysUntilFirstLaunch(new Date("2026-10-24T04:00:00Z"))).toBe(0);
   });
 });
 

@@ -34,6 +34,7 @@ function unroundedResult(question: Question): number {
   return Number(value.toFixed(UNROUNDED_RESULT_DECIMALS));
 }
 
+/** A question's answer, worked out from its formula and factors every time, so it can never disagree with them. */
 export function computeAnswer(question: Question): number {
   return ROUNDING_FUNCTIONS[question.rounding](unroundedResult(question));
 }
@@ -56,6 +57,7 @@ export function workedSolution(question: Question): string {
   return `${substituted} = ${formatNumber(unroundedResult(question), SHOWN_RESULT_DECIMALS)}`;
 }
 
+/** A published set with every answer worked out, as the game plays it. */
 export function withComputedAnswers(set: QuestionSet): LoadedQuestionSet {
   return {
     id: set.id,
