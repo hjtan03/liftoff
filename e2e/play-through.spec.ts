@@ -449,3 +449,21 @@ test("the result can be copied in a browser with no clipboard", async ({
   await page.getByRole("button", { name: "Copy result" }).click();
   await expect(page.getByRole("status")).toHaveText(/^(Copied|Selected)/);
 });
+
+test("Enter presses the calculator's Use as answer and Close, and is equals on the keypad", async ({
+  page,
+}) => {
+  await page.goto("./");
+  const openCalculator = () =>
+    page.getByRole("button", { name: "Calculator", exact: true }).click();
+  await openCalculator();
+  await page.keyboard.type("42*12");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".calc-main")).toHaveText("504");
+  await page.getByRole("button", { name: "Use as answer" }).press("Enter");
+  await expect(page.getByLabel("Your answer")).toHaveValue("504");
+  await expect(page.locator(".calc")).toBeHidden();
+  await openCalculator();
+  await page.getByRole("button", { name: "Close calculator" }).press("Enter");
+  await expect(page.locator(".calc")).toBeHidden();
+});

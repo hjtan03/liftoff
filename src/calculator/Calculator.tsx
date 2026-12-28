@@ -84,8 +84,10 @@ export function Calculator({
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       // Keys reach the calculator only while focus is on it: click the answer
       // field or the scratch pad and typing goes there, calculator open or not.
-      const target = event.target as Node | null;
+      const target = event.target as Element | null;
       if (!target || !panelRef.current?.contains(target)) return;
+      // Enter is "=" on the keypad, but on Close and Use as answer it presses the button.
+      if (event.key === "Enter" && target.closest(".calc-x, .calc-use")) return;
       const key = /^[0-9]$/.test(event.key)
         ? event.key
         : KEYBOARD_TO_KEYPAD[event.key];
