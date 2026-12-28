@@ -818,8 +818,9 @@ a {
 .console-light.light-3 {
   animation-delay: -1s;
 }
+/* It drives on by a whole art pixel at a time. Sliding smoothly, it had the browser rebuild the launch site's whole layer sixty times a second. */
 .tanker {
-  animation: tanker-pass 38s linear -6s infinite;
+  animation: tanker-pass 38s steps(580) -6s infinite;
 }
 @keyframes tanker-pass {
   from {
