@@ -1,4 +1,4 @@
-import { formatNumber } from "../game/numbers";
+import { formatNumber, plainDigits } from "../game/numbers";
 import { evaluateExpression } from "../expression/evaluate";
 
 export type CalculatorState =
@@ -13,7 +13,7 @@ export const INITIAL_CALCULATOR_STATE: CalculatorState = {
 
 const MAX_EXPRESSION_LENGTH = 64;
 const OPERATOR_KEYS = /^[+×÷−]$/;
-const TRAILING_OPERATOR = /[+×÷−]$/;
+const TRAILING_OPERATORS = /[+×÷−]+$/;
 const OPERATOR_PAST_FIRST_CHARACTER = /[+×÷−]/;
 const NUMBER_BOUNDARY = /[+×÷−()]/;
 const PREVIEW_DECIMALS = 6;
@@ -66,9 +66,9 @@ export function pressCalculatorKey(
   const isOperator = OPERATOR_KEYS.test(key);
   let expression =
     state.status === "result" && !isOperator ? "" : state.expression;
-  if (isOperator && TRAILING_OPERATOR.test(expression) && key !== "−") {
-    expression = expression.slice(0, -1);
-  }
+  // A new operator replaces what it follows, except that a minus after another operator makes the next number negative.
+  if (isOperator && key !== "−")
+    expression = expression.replace(TRAILING_OPERATORS, "");
   if (key === ".") {
     const currentNumber = expression.split(NUMBER_BOUNDARY).pop() ?? "";
     if (currentNumber.includes(".")) return { status: "editing", expression };
@@ -81,7 +81,7 @@ export function pressCalculatorKey(
 function evaluate(state: CalculatorState): CalculatorState {
   try {
     const value = evaluateExpression(state.expression, NO_VARIABLES);
-    const expression = String(Number(value.toPrecision(12)));
+    const expression = plainDigits(value).replace("-", "−");
     return {
       status: "result",
       expression,

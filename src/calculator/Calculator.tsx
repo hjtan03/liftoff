@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { plainDigits } from "../game/numbers";
 import { sfx } from "../sound";
 import {
   calculatorDisplayText,
@@ -155,7 +156,7 @@ export function Calculator({
           onClick={() => {
             if (value === null) return;
             sfx.tick();
-            onUseResult(String(value));
+            onUseResult(plainDigits(value));
           }}
         >
           Use as answer

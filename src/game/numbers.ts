@@ -43,3 +43,11 @@ export function parseNumberInput(text: string): number {
   const value = parseFloat(digits) * multiplier;
   return Number.isFinite(value) ? value : NaN;
 }
+
+/** A number as plain digits, with neither separators nor an exponent, to twelve significant digits: what parseNumberInput and the calculator read back. */
+export function plainDigits(value: number): string {
+  return value.toLocaleString("en-US", {
+    useGrouping: false,
+    maximumSignificantDigits: 12,
+  });
+}

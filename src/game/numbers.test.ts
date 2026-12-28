@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatNumber, parseNumberInput } from "./numbers";
+import { formatNumber, parseNumberInput, plainDigits } from "./numbers";
 
 describe("formatNumber", () => {
   it("keeps two decimals below ten", () => {
@@ -59,5 +59,22 @@ describe("parseNumberInput", () => {
     expect(parseNumberInput("1e3")).toBeNaN();
     expect(parseNumberInput("5.")).toBeNaN();
     expect(parseNumberInput("abc")).toBeNaN();
+  });
+});
+
+describe("plainDigits", () => {
+  it.each([
+    [504, "504"],
+    [1234567.891, "1234567.891"],
+    [1e21, "1000000000000000000000"],
+    [2.5e-7, "0.00000025"],
+    [0.1 + 0.2, "0.3"],
+    [-5, "-5"],
+  ])("writes %d as %s", (value, text) => {
+    expect(plainDigits(value)).toBe(text);
+  });
+  it("is read back as an answer, however large or small", () => {
+    for (const value of [1e21, 1e100, 2.5e-7, 1 / 3])
+      expect(parseNumberInput(plainDigits(value))).toBeCloseTo(value, 12);
   });
 });
