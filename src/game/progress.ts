@@ -92,6 +92,11 @@ function isSavedRunFor(
   )
     return false;
   const stageCount = questionSet.questions.length;
+  // Every stage before this one has its result, and this one too once revealed; a finished run has them all.
+  const resultCount =
+    state.phase === "done"
+      ? stageCount
+      : state.stageIndex + (state.phase === "reveal" ? 1 : 0);
   return (
     Number.isInteger(state.stageIndex) &&
     state.stageIndex >= 0 &&
@@ -100,9 +105,8 @@ function isSavedRunFor(
     typeof state.guessText === "string" &&
     typeof state.notes === "string" &&
     Array.isArray(state.stageResults) &&
-    state.stageResults.length <= stageCount &&
-    state.stageResults.every(isStageResult) &&
-    (state.phase !== "reveal" || state.stageResults[state.stageIndex] != null)
+    state.stageResults.length === resultCount &&
+    state.stageResults.every(isStageResult)
   );
 }
 

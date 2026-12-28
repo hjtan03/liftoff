@@ -84,6 +84,14 @@ describe("restoreRun", () => {
       })(),
     ],
     [
+      "a finished run with a stage missing",
+      serializeRun({ ...playedFirstStage(), phase: "done" }),
+    ],
+    [
+      "a stage asked before the ones ahead of it were flown",
+      serializeRun({ ...initialGameState(SET), stageIndex: 1 }),
+    ],
+    [
       "a stage out of range",
       serializeRun({ ...playedFirstStage(), stageIndex: 5 }),
     ],
