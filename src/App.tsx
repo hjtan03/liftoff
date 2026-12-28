@@ -1,15 +1,17 @@
 import { useEffect, useState } from "react";
+import { readStorage } from "./browserStorage";
 import { Archive } from "./components/Archive";
 import { Game } from "./components/Game";
 import { BrandLink, IdlePadScreen, Shell } from "./components/Shell";
 import { reportError } from "./errorReporting";
+import { RUN_STORAGE_KEY, summarizeSavedRun } from "./game/progress";
 import { formatQuestionSetId } from "./questions/schedule";
 import {
   fetchQuestionSet,
   type LoadedQuestionSet,
   QuestionSetNotFoundError,
 } from "./questions/source";
-import { hrefFor, routeFor } from "./route";
+import { hrefFor, isOutOfDate, routeFor } from "./route";
 
 /** Where the question sets are served, one file per launch. */
 const QUESTION_SETS_URL = `${import.meta.env.BASE_URL}questions/`;
@@ -49,6 +51,23 @@ export function App() {
       isStale = true;
     };
   }, [launch, retries]);
+
+  // Coming back to a page left open since another day loads the new day's launch.
+  useEffect(() => {
+    const reloadIfOutOfDate = () => {
+      if (document.visibilityState !== "visible") return;
+      const saved = summarizeSavedRun(readStorage(RUN_STORAGE_KEY));
+      const isRunUnderway = saved !== null && !saved.isFinished;
+      if (isOutOfDate(route, new Date(), isRunUnderway))
+        window.location.reload();
+    };
+    document.addEventListener("visibilitychange", reloadIfOutOfDate);
+    window.addEventListener("pageshow", reloadIfOutOfDate);
+    return () => {
+      document.removeEventListener("visibilitychange", reloadIfOutOfDate);
+      window.removeEventListener("pageshow", reloadIfOutOfDate);
+    };
+  }, [route]);
 
   if (route.screen === "countdown") {
     return (

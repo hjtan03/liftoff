@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { routeFor } from "./route";
+import { isOutOfDate, routeFor } from "./route";
 
 // Noon Eastern on October 26, 2026: launch 3.
 const LAUNCH_3 = new Date("2026-10-26T16:00:00Z");
@@ -51,5 +51,36 @@ describe("routeFor", () => {
       screen: "replay",
       launch: 1,
     });
+  });
+});
+
+describe("isOutOfDate", () => {
+  const JUST_BEFORE_MIDNIGHT = new Date("2026-10-27T03:59:59Z");
+  const MIDNIGHT = new Date("2026-10-27T04:00:00Z");
+  const TWO_DAYS_ON = new Date("2026-10-28T04:00:00Z");
+  const today = routeFor("", LAUNCH_3);
+
+  it("keeps today's launch until midnight Eastern", () => {
+    expect(isOutOfDate(today, JUST_BEFORE_MIDNIGHT, false)).toBe(false);
+    expect(isOutOfDate(today, MIDNIGHT, false)).toBe(true);
+  });
+  it("lets a run under way at midnight be finished the next day, and no later", () => {
+    expect(isOutOfDate(today, MIDNIGHT, true)).toBe(false);
+    expect(isOutOfDate(today, TWO_DAYS_ON, true)).toBe(true);
+  });
+  it("moves the archive and the countdown on with the day, and opens a launch that was still to come", () => {
+    const archive = routeFor("?archive", LAUNCH_3);
+    expect(isOutOfDate(archive, LAUNCH_3, false)).toBe(false);
+    expect(isOutOfDate(archive, MIDNIGHT, false)).toBe(true);
+    const countdown = routeFor("", BEFORE_LAUNCH);
+    expect(isOutOfDate(countdown, BEFORE_LAUNCH, false)).toBe(false);
+    expect(isOutOfDate(countdown, LAUNCH_3, false)).toBe(true);
+    const next = routeFor("?launch=4", LAUNCH_3);
+    expect(isOutOfDate(next, LAUNCH_3, false)).toBe(false);
+    expect(isOutOfDate(next, MIDNIGHT, false)).toBe(true);
+  });
+  it("never interrupts a replay", () => {
+    const replay = routeFor("?launch=1", LAUNCH_3);
+    expect(isOutOfDate(replay, TWO_DAYS_ON, true)).toBe(false);
   });
 });

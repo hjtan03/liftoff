@@ -422,3 +422,15 @@ test("flying today's launch again keeps the first result, and what another tab f
     "002": { points: 10, grid: "🔴" },
   });
 });
+
+test("coming back to a page left open overnight brings up the new day's launch", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await expect(page.locator(".meta")).toContainText("Launch #001");
+  const nextDay = new Date(`${FIRST_LAUNCH_DATE}T12:00:00`);
+  nextDay.setDate(nextDay.getDate() + 1);
+  await page.clock.setFixedTime(nextDay);
+  await page.evaluate('document.dispatchEvent(new Event("visibilitychange"))');
+  await expect(page.locator(".meta")).toContainText("Launch #002");
+});
