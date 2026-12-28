@@ -107,27 +107,31 @@ export function Game({ questionSet, isToday }: Props) {
     };
   }, [restoredGame, isToday, questionSet]);
 
-  /** Finished launches, including today's once the rocket has flown. */
-  const history = useMemo(() => {
-    if (!isToday || game.phase !== "done") return storedHistory;
-    return recordFinishedLaunch(storedHistory, game.launchNumber, {
+  /** What goes into the history: today's launch once the rocket has flown; null before that, and for a replay. */
+  const finishedToday = useMemo(() => {
+    if (!isToday || game.phase !== "done") return null;
+    return {
       points: game.stageResults.reduce((sum, result) => sum + result.points, 0),
       grid: game.stageResults.map((result) => result.emoji).join(""),
-    });
-  }, [
-    isToday,
-    storedHistory,
-    game.phase,
-    game.launchNumber,
-    game.stageResults,
-  ]);
+    };
+  }, [isToday, game.phase, game.stageResults]);
 
+  // Added to the history as it is now, not as it was when the page loaded:
+  // this launch may have been flown already, or another tab may have finished
+  // a newer one.
   useEffect(() => {
-    if (history !== storedHistory)
-      writeStorage(HISTORY_STORAGE_KEY, JSON.stringify(history));
-  }, [history, storedHistory]);
+    if (!finishedToday) return;
+    const saved = parseHistory(readStorage(HISTORY_STORAGE_KEY));
+    const next = recordFinishedLaunch(saved, game.launchNumber, finishedToday);
+    if (next !== saved) writeStorage(HISTORY_STORAGE_KEY, JSON.stringify(next));
+  }, [finishedToday, game.launchNumber]);
 
-  const streak = computeStreak(history, Number(game.launchNumber));
+  const streak = computeStreak(
+    finishedToday
+      ? recordFinishedLaunch(storedHistory, game.launchNumber, finishedToday)
+      : storedHistory,
+    Number(game.launchNumber),
+  );
 
   /** Fires the stage, which scores and reveals it, and records it with the server, which answers with the crowd. */
   const fireStage = (guess: number) => {

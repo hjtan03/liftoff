@@ -385,3 +385,40 @@ test("a crash shows the way out and is reported", async ({ page }) => {
   expect(reports[0].message).toContain("Error");
   expect(reports[0].route).toBe("/");
 });
+
+test("flying today's launch again keeps the first result, and what another tab finished meanwhile", async ({
+  page,
+}) => {
+  // Nothing burns with motion reduced, so two whole launches take a moment.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  const flyWith = async (guess: string) => {
+    for (let stage = 1; stage <= 5; stage += 1) {
+      await page.getByLabel("Your answer").fill(guess);
+      await page.getByRole("button", { name: `Fire stage ${stage}` }).click();
+      await page
+        .getByRole("button", { name: /^(Next stage|Flight report)$/ })
+        .click();
+    }
+  };
+  const history = () =>
+    page.evaluate(() =>
+      JSON.parse(localStorage.getItem("liftoff.history") ?? "{}"),
+    );
+  await flyWith("400");
+  await expect(page.locator(".report")).toBeVisible();
+  const first = (await history())["001"];
+
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem("liftoff.history")!);
+    saved["002"] = { points: 10, grid: "🔴" };
+    localStorage.setItem("liftoff.history", JSON.stringify(saved));
+  });
+  await page.getByRole("button", { name: "Fly it again" }).click();
+  await flyWith("1000");
+  await expect(page.locator(".report")).toBeVisible();
+  expect(await history()).toEqual({
+    "001": first,
+    "002": { points: 10, grid: "🔴" },
+  });
+});
