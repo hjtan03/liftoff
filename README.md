@@ -67,4 +67,4 @@ Vercel deploys the site through its GitHub integration: every pull request gets 
 
 ## Contributing
 
-Branch from `main` and open a pull request. CI runs the formatter, the linter, the unit tests, the build, and the end-to-end play-through, and all of them have to pass. The WebKit half of the play-through runs on a Mac: WebKit on Linux runs out of memory on the flight report, so there use `npm run test:e2e -- --project=chromium`. Another check rejects AI attribution in commits and pull requests. A new question follows [docs/questions.md](docs/questions.md).
+Branch from `main` and open a pull request. CI runs the formatter, the linter, the unit tests, the build, and the end-to-end play-through, and all of them have to pass. The play-through runs in Chromium and WebKit, both on Linux. Another check rejects AI attribution in commits and pull requests. A new question follows [docs/questions.md](docs/questions.md).

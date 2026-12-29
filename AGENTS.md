@@ -32,7 +32,7 @@ docs/archive/.
   and Prettier with default settings are both gates.
 - Playwright runs in Chromium and, as an iPhone, in WebKit, against the
   production build, so `npm run build` comes
-  before `npm run test:e2e`.
+  before `npm run test:e2e`. CI runs both on Linux.
 - Vercel hosts the site from the domain root, so Vite `base` is `/`. Vercel
   builds every pull request as a preview and deploys `main` to production;
   CI only checks.

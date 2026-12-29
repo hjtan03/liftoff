@@ -29,7 +29,7 @@ How sure this is: in Safari's engine (Playwright's WebKit, iPhone 13 profile) th
 
 - **Caching of the page itself needed no change.** Vercel already sends `index.html` with `max-age=0, must-revalidate` (checked on the live site).
 - **Supported browsers** are now written down in the README and set as the build target: Safari and iOS 15.4, Chrome and Edge 111, Firefox 114. Before, the build assumed iOS 16.4 without saying so. The oldest versions themselves were not tested, only the current engines.
-- **The end-to-end tests also run in WebKit on an iPhone profile**, on this branch and in CI.
+- **The end-to-end tests also run in WebKit on an iPhone profile**, on this branch and in CI, on Linux.
 - The test that expected the text "HTTP 503" on screen now expects the new card, since replacing that text was the point.
 
 ## What Justin has to do
