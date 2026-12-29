@@ -131,7 +131,22 @@ The script is 98 kB gzipped, most of it React. The question sets are fetched onc
 - **"100% of them" can be 99.6%**, because shares are rounded.
 - **A very long guess runs off the reveal's scale.** Guesses that long are not real ones.
 - **`GET /api/crowd` is never cached** and makes five queries. That is fine at this size, and the first thing to change if it ever isn't.
-- **The flight report took gigabytes in WebKit, and players were affected.** A player's iPhone crashed on the report after a flight past Jupiter (November 29), and the page crashed again on every reload. When the camera pulled back, the world was CSS-scaled from its full size of about 40,000 × 22,500 CSS pixels. **Fixed** after the review: each layer now draws at the camera's zoom and the soil only on screen (1,205 × 463 drawn at the Neptune overview), and a launch already finished opens on its report without the pull-back. CI still runs WebKit on the Mac until the Linux run is measured again.
+- **The flight report took gigabytes in WebKit, and players were affected.** A player's iPhone crashed on the report after a flight past Jupiter (November 29), and the page crashed again on every reload. When the camera pulled back, the world was CSS-scaled from its full size of about 40,000 × 22,500 CSS pixels. **Fixed** after the review: each layer now draws at the camera's zoom and the soil only on screen (1,205 × 463 drawn at the Neptune overview), and a launch already finished opens on its report without the pull-back. Measured again on Linux below: it no longer crashes, but it is over the 500 MB set for moving the WebKit tests back to Linux, so CI still runs them on a Mac.
+
+### The flight report's memory in WebKit on Linux
+
+Measured December 29 in Playwright's Linux image (v1.64.1), as an iPhone 13, in a container held to 2.4 GB. Each figure is the most memory WebKit's page process held during one launch, from the pad to the report. The runs that survived include a reload of the report.
+
+| Launch                                     | Before the fix (`b70aa7b`) | With the fix (`837fdf4`) |
+| ------------------------------------------ | -------------------------- | ------------------------ |
+| Exact answers to Neptune                   | Crashed at 2,269 MB        | 863, 864 and 864 MB      |
+| The same, with motion reduced              | Crashed at 2,336 MB        | 650 MB                   |
+| 400 every time to the Moon, motion reduced | Crashed at 2,290 MB        | 676 MB                   |
+
+- The crashes are at the container's limit, so those figures are a floor. A second launch to Neptune before the fix ran the container out of memory too, and took the measuring script with it.
+- With the fix the report takes no more than the rest of the launch: on the way to Neptune the flight reached 840 to 864 MB, the report 816 to 859, and the report after a reload 848 to 864.
+- A blank page takes 299 MB here and the pad alone 519 to 681, so no change to the report could bring a launch under 500.
+- The WebKit end-to-end tests were also tried once in the same container, two at a time as in CI: 31 passed, 1 skipped as usual, and nothing ran out of memory. The two pages together held 1,733 MB at most.
 
 ## Does it still look the same?
 
