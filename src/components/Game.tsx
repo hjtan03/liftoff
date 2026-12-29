@@ -51,7 +51,10 @@ export function Game({ questionSet, isToday }: Props) {
   const [game, dispatch] = useReducer(gameReducer, restoredGame);
   const [isCalculatorOpen, setCalculatorOpen] = useState(false);
   /** Whether the camera has pulled back over the finished flight, so the report can come up over it. */
-  const [hasPulledBack, setHasPulledBack] = useState(false);
+  const [hasPulledBack, setHasPulledBack] = useState(
+    // A launch finished before this visit shows its report straight away.
+    () => restoredGame.phase === "done",
+  );
   /** The crowd for each stage of this run, by stage index, filled in as the server answers. */
   const [crowdByStage, setCrowdByStage] = useState<Record<number, CrowdState>>(
     () =>

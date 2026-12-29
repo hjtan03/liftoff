@@ -269,13 +269,14 @@ export function MissionScene({
 
   const isPullingBack = pullBack !== null;
   const finishPullBack = useEffectEvent(() => pullBack?.onPulledBack());
+  // A launch that had already pulled back, as after a refresh, starts there
+  // rather than flying the pull-back again.
+  const pullBackMs = useEffectEvent(() =>
+    prefersReducedMotion() || pullBack?.hasPulledBack ? 0 : PULL_BACK_MS,
+  );
   useEffect(() => {
     if (!isPullingBack) return;
-    const cancel = tween(
-      prefersReducedMotion() ? 0 : PULL_BACK_MS,
-      setPullBackProgress,
-      finishPullBack,
-    );
+    const cancel = tween(pullBackMs(), setPullBackProgress, finishPullBack);
     return () => {
       cancel();
       setPullBackProgress(null);
@@ -352,6 +353,8 @@ export function MissionScene({
   const padSkyBottom =
     translateY + (view.height - padFootScreenY(view)) * camera.zoom;
   const isPadInView = padSkyTop < view.height && padSkyBottom > 0;
+  // The soil runs on below the pad without end; only the part on screen is drawn.
+  const soilTop = translateY + (PAD_HEIGHT - ROCKET_FOOT.y) * pixelsPerArtPixel;
   const toScreen = (x: number, altitude: number) => ({
     left: translateX + x * pixelsPerArtPixel,
     top: translateY - altitude * pixelsPerArtPixel,
@@ -459,22 +462,29 @@ export function MissionScene({
         className={`mission-world${isScaleSteady ? " following" : ""}`}
         style={
           {
-            transform: `translate(${translateX}px, ${translateY}px) scale(${camera.zoom})`,
+            // Translated only, never scaled: each layer draws itself at the
+            // camera's zoom. A scaled world is its full unzoomed size
+            // underneath, about 40,000 x 22,500 CSS pixels, and as the camera
+            // pulls back over a long route WebKit can try to back all of it,
+            // gigabytes, until the page is killed. An iPhone did, past Jupiter.
+            transform: `translate(${translateX}px, ${translateY}px)`,
           } as CSSProperties
         }
       >
         <div
           className={`sky-life${isPadInView ? "" : " resting"}`}
           style={{
-            left: -view.width / 2,
-            top: -padFootScreenY(view),
+            left: (-view.width / 2) * camera.zoom,
+            top: -padFootScreenY(view) * camera.zoom,
             width: view.width,
             height: view.height,
+            transform: `scale(${camera.zoom})`,
+            transformOrigin: "0 0",
           }}
         >
           <SkyLife artPixelSize={artPixelSize} />
         </div>
-        <WorldLayer artPixelSize={artPixelSize}>
+        <WorldLayer artPixelSize={pixelsPerArtPixel}>
           <line
             className="atmosphere-line"
             style={zoomStyle}
@@ -488,7 +498,7 @@ export function MissionScene({
             hasPlanets={hasLeftPad || timeline !== null || pullBack !== null}
           />
         </WorldLayer>
-        <WorldLayer artPixelSize={artPixelSize}>
+        <WorldLayer artPixelSize={pixelsPerArtPixel}>
           <g transform={`translate(${-ROCKET_FOOT.x} ${-ROCKET_FOOT.y})`}>
             <PadScene
               standingRocketHeight={
@@ -499,7 +509,7 @@ export function MissionScene({
             />
           </g>
         </WorldLayer>
-        <WorldLayer artPixelSize={artPixelSize}>
+        <WorldLayer artPixelSize={pixelsPerArtPixel}>
           <defs>
             <radialGradient id={glowId}>
               <stop offset="0" stopColor={PLUME.pink} stopOpacity={0.55} />
@@ -597,19 +607,25 @@ export function MissionScene({
             />
           </g>
         </WorldLayer>
-        <WorldLayer artPixelSize={artPixelSize}>
+        <WorldLayer artPixelSize={pixelsPerArtPixel}>
           <Scenery isInFront hasPlanets={false} />
         </WorldLayer>
+      </div>
+      {soilTop < view.height && (
         <div
           className="soil"
-          style={{
-            left: -view.width * 40,
-            top: (PAD_HEIGHT - ROCKET_FOOT.y) * artPixelSize,
-            width: view.width * 80,
-            height: view.height * 20,
-          }}
+          style={
+            {
+              "--art-pixel-size": pixelsPerArtPixel,
+              left: 0,
+              top: soilTop,
+              width: view.width,
+              height: view.height - soilTop,
+              backgroundPosition: `${translateX}px 0`,
+            } as CSSProperties
+          }
         />
-      </div>
+      )}
 
       {smoke.length > 0 && (
         <SmokeCanvas
