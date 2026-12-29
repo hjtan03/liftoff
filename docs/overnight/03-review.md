@@ -131,6 +131,7 @@ The script is 98 kB gzipped, most of it React. The question sets are fetched onc
 - **"100% of them" can be 99.6%**, because shares are rounded.
 - **A very long guess runs off the reveal's scale.** Guesses that long are not real ones.
 - **`GET /api/crowd` is never cached** and makes five queries. That is fine at this size, and the first thing to change if it ever isn't.
+- **The flight report takes gigabytes in WebKit on Linux,** and the page dies. Found when CI's machine went down running the new tests. When the camera pulls back over the whole route, the scene becomes one enormous layer, and that build of WebKit gives all of it memory. `main` does the same. On a Mac, where WebKit draws as Safari does, the same screen as an iPhone peaked at 205 MB and settled at 70, so there is no sign that players are affected; a real iPhone hasn't been measured. Changing how the scene is layered would risk its look for a browser almost nobody uses, so CI runs the WebKit tests on a Mac instead.
 
 ## Does it still look the same?
 

@@ -9,7 +9,7 @@
 | Lines covered      | 23.3%                 | 83.5%                              |
 | Branches covered   | 28.4%                 | 76.6%                              |
 
-The end-to-end run takes about 45 seconds here on 10 workers; CI has fewer. One of the 64 is skipped: playing by keyboard alone, on the phone.
+The end-to-end run takes about 45 seconds here on 10 workers; CI has fewer, and runs the WebKit half on a Mac (why is at the end of `03-review.md`'s "Left alone"). One of the 64 is skipped: playing by keyboard alone, on the phone.
 
 Lines covered by unit and component tests, by folder. `npm run test:coverage` prints every file.
 
