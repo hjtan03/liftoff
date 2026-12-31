@@ -31,7 +31,14 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "l * w * 2 * 1000 / flow / 60"
+      "formula": "l * w * 2 * 1000 / flow / 60",
+      "hints": {
+        "numbers": {
+          "factors": ["l", "w"],
+          "conversions": ["1 m³ = 1,000 liters"]
+        },
+        "setup": "Multiply the pool’s length, width and depth to get its volume in liters. Divide by the hose’s flow, then turn minutes into hours."
+      }
     },
     {
       "id": "six-from-forty-nine",
@@ -49,7 +56,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "n * (n - 1) * (n - 2) * (n - 3) * (n - 4) * (n - 5) / 720"
+      "formula": "n * (n - 1) * (n - 2) * (n - 3) * (n - 4) * (n - 5) / 720",
+      "hints": {
+        "setup": "Multiply the choices for the first number, the second and so on. Divide by the number of orders those numbers could be drawn in, which you count the same way: any of them could come first, any of the rest second, and so on."
+      }
     },
     {
       "id": "energy-of-a-high-jump",
@@ -61,7 +71,7 @@
       "factors": [
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
@@ -74,12 +84,20 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "70 * g * h"
+      "formula": "70 * g * h",
+      "hints": {
+        "term": "A joule is a small unit of energy: about what it takes to lift an apple a meter.",
+        "numbers": {
+          "factors": ["g"],
+          "conversions": []
+        },
+        "setup": "The energy to lift something is its mass times gravity times the height."
+      }
     },
     {
       "id": "days-in-400-gregorian-years",
       "category": "Calendar",
-      "prompt": "Leap years come every 4 years, except century years, except those divisible by 400. How many days are in 400 years?",
+      "prompt": "Leap years come every 4 years, but century years are skipped unless they divide by 400. How many days are in 400 years?",
       "unit": "days",
       "rounding": "round",
       "roundingNote": "Exact count.",
@@ -92,7 +110,10 @@
           "source": "Gregorian calendar, 1582"
         }
       ],
-      "formula": "y * 365 + y / 4 - y / 100 + y / 400"
+      "formula": "y * 365 + y / 4 - y / 100 + y / 400",
+      "hints": {
+        "setup": "Count the normal days in all those years, then add one for every leap year. Start with one leap year in four, take away the century years, and put back the ones that still count."
+      }
     },
     {
       "id": "milliseconds-for-light-to-cross-earth",
@@ -117,7 +138,15 @@
           "source": "SI definition of the meter"
         }
       ],
-      "formula": "de / c * 1000"
+      "formula": "de / c * 1000",
+      "hints": {
+        "term": "A millisecond is a thousandth of a second.",
+        "numbers": {
+          "factors": ["de", "c"],
+          "conversions": ["1 second = 1,000 milliseconds"]
+        },
+        "setup": "Divide the width of Earth by the speed of light, then count the answer in thousandths of a second."
+      }
     }
   ]
 }

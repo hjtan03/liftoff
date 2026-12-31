@@ -4,7 +4,7 @@
     {
       "id": "force-on-a-champagne-cork",
       "category": "Food",
-      "prompt": "A champagne bottle holds 6 atmospheres pushing on a cork 1.8 cm across. How many kilograms of weight is that force equal to?",
+      "prompt": "The gas in a champagne bottle pushes on the cork, 1.8 cm across, at 6 atmospheres. How many kilograms of weight would push as hard?",
       "unit": "kg",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest kilogram.",
@@ -18,7 +18,7 @@
         },
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
@@ -31,7 +31,15 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "6 * p * 3.14159265 * (dia / 200) ^ 2 / g"
+      "formula": "6 * p * 3.14159265 * (dia / 200) ^ 2 / g",
+      "hints": {
+        "term": "An atmosphere is a unit of pressure: the push of the air at sea level.",
+        "numbers": {
+          "factors": ["p", "g"],
+          "conversions": ["1 pascal (Pa) = 1 newton on every square meter"]
+        },
+        "setup": "The cork’s area is pi times its radius squared, with the radius in meters. Turn the atmospheres into pascals and multiply by the area to get the force, then divide by gravity to turn that into kilograms."
+      }
     },
     {
       "id": "podium-finishes-from-ten",
@@ -49,7 +57,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "n * (n - 1) * (n - 2)"
+      "formula": "n * (n - 1) * (n - 2)",
+      "hints": {
+        "setup": "Any runner can win. Multiply that by the choices left for second place, then by the choices left for third."
+      }
     },
     {
       "id": "tennis-balls-in-a-kilogram",
@@ -67,7 +78,14 @@
           "source": "ITF rules (56.0–59.4 g)"
         }
       ],
-      "formula": "1000 / m"
+      "formula": "1000 / m",
+      "hints": {
+        "numbers": {
+          "factors": ["m"],
+          "conversions": []
+        },
+        "setup": "Divide a kilogram by the weight of a ball, with both in grams."
+      }
     },
     {
       "id": "seconds-in-a-leap-year",
@@ -85,7 +103,11 @@
           "source": "Gregorian calendar"
         }
       ],
-      "formula": "d * 86400"
+      "formula": "d * 86400",
+      "hints": {
+        "term": "A leap year has an extra day, February 29.",
+        "setup": "Multiply the days in a leap year by the hours in a day, the minutes in an hour and the seconds in a minute."
+      }
     },
     {
       "id": "radio-delay-to-voyager-1",
@@ -117,7 +139,15 @@
           "source": "SI definition of the meter"
         }
       ],
-      "formula": "dist * au / c / 3600"
+      "formula": "dist * au / c / 3600",
+      "hints": {
+        "term": "An AU, or astronomical unit, is the average distance from Earth to the Sun. Voyager 1 is the farthest thing people have ever sent into space.",
+        "numbers": {
+          "factors": ["au", "c"],
+          "conversions": []
+        },
+        "setup": "Turn the distance into kilometers and divide by the speed of light. Then turn seconds into hours."
+      }
     }
   ]
 }

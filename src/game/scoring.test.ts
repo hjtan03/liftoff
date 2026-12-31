@@ -2,8 +2,13 @@ import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   describeMiss,
+  emojiGrid,
   EXACT_ANSWER_BONUS_POINTS,
+  fuelLostToHints,
+  HINT_KINDS,
+  type HintKind,
   MAX_POINTS_PER_STAGE,
+  maxStagePoints,
   maxTotalPoints,
   scoreGuess,
 } from "./scoring";
@@ -40,6 +45,59 @@ describe("fuel", () => {
     expect(result.exact).toBe(true);
     expect(result.points).toBe(1250);
     expect(result.emoji).toBe("🎯");
+  });
+});
+
+describe("hints", () => {
+  it.each<[HintKind[], number, number]>([
+    // hints taken, an exact answer, a guess twice the answer (315.0 before rounding)
+    [[], 1250, 315],
+    [["term"], 1063, 268],
+    [["numbers"], 600, 189],
+    [["setup"], 500, 157],
+    [["term", "numbers"], 510, 161],
+    [["term", "setup"], 425, 134],
+    [["numbers", "setup"], 300, 94],
+    [["term", "numbers", "setup"], 255, 80],
+  ])(
+    "%j leave %i for an exact answer and %i for 2× off",
+    (hints, exact, twice) => {
+      expect(maxStagePoints(hints)).toBe(exact);
+      expect(scoreGuess({ answer: 100, guess: 100, hints }).points).toBe(exact);
+      expect(scoreGuess({ answer: 100, guess: 200, hints }).points).toBe(twice);
+      expect(fuelLostToHints({ answer: 100, guess: 200, hints })).toBe(
+        315 - twice,
+      );
+    },
+  );
+
+  const takenHints = fc.shuffledSubarray([...HINT_KINDS]);
+  const guesses = fc.double({ min: 0.01, max: 1e6, noNaN: true });
+  it("cost the same in any order, and never change how close it was", () => {
+    fc.assert(
+      fc.property(takenHints, guesses, (hints, guess) => {
+        const plain = scoreGuess({ answer: 100, guess });
+        const { points, ...rest } = scoreGuess({ answer: 100, guess, hints });
+        const inOrder = HINT_KINDS.filter((kind) => hints.includes(kind));
+        expect(points).toBe(
+          scoreGuess({ answer: 100, guess, hints: inOrder }).points,
+        );
+        expect(points).toBeLessThanOrEqual(plain.points);
+        expect({ ...rest, points: plain.points }).toEqual(plain);
+      }),
+    );
+  });
+});
+
+describe("emojiGrid", () => {
+  it("puts a bulb after a stage flown with a hint, and none after a result from before there were any", () => {
+    expect(
+      emojiGrid([
+        { emoji: "🎯", hints: [] },
+        { emoji: "🟢", hints: ["term", "setup"] },
+        { emoji: "🔴" },
+      ]),
+    ).toBe("🎯🟢💡🔴");
   });
 });
 

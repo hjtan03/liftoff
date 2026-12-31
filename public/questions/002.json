@@ -17,7 +17,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "h * 100 / 60"
+      "formula": "h * 100 / 60",
+      "hints": {
+        "setup": "Turn the drop into centimeters, then divide by the seconds it takes."
+      }
     },
     {
       "id": "ipv4-addresses",
@@ -35,7 +38,11 @@
           "source": "IETF RFC 791"
         }
       ],
-      "formula": "2 ^ b / 1000000"
+      "formula": "2 ^ b / 1000000",
+      "hints": {
+        "term": "An IPv4 address is the number a device goes by on the internet. A bit is a single digit that can only be 0 or 1.",
+        "setup": "Each bit can be one of two things, so every extra bit doubles the number of addresses. Double as many times as there are bits, then count the result in millions."
+      }
     },
     {
       "id": "drives-to-cover-a-marathon",
@@ -60,7 +67,15 @@
           "source": "International yard, 1959"
         }
       ],
-      "formula": "km * 1000 / (300 * yd)"
+      "formula": "km * 1000 / (300 * yd)",
+      "hints": {
+        "term": "A drive is the long first shot of a golf hole. A marathon is the classic long-distance road race.",
+        "numbers": {
+          "factors": ["km", "yd"],
+          "conversions": []
+        },
+        "setup": "Turn the length of a marathon and the length of a drive into the same unit, then divide the first by the second. A last, shorter stretch still needs a drive, so round up."
+      }
     },
     {
       "id": "days-a-lightning-bolt-runs-a-bulb",
@@ -78,7 +93,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "e / 60 / 86400"
+      "formula": "e / 60 / 86400",
+      "hints": {
+        "term": "A joule is a unit of energy, and a watt is how fast energy is used: a 1 W device uses one joule every second.",
+        "setup": "Divide the bolt’s energy by what the bulb uses each second. That gives seconds, so turn them into days."
+      }
     },
     {
       "id": "years-to-drive-to-the-sun",
@@ -90,20 +109,27 @@
       "factors": [
         {
           "key": "au",
-          "label": "Astronomical unit",
+          "label": "Average distance from Earth to the Sun",
           "unit": "km",
           "value": 149597870.7,
           "source": "IAU 2012 Resolution B2"
         },
         {
           "key": "y",
-          "label": "Hours in a Julian year",
+          "label": "Hours in an average year",
           "unit": "h",
           "value": 8766,
           "source": "IAU: 365.25 days"
         }
       ],
-      "formula": "au / 100 / y"
+      "formula": "au / 100 / y",
+      "hints": {
+        "numbers": {
+          "factors": ["au", "y"],
+          "conversions": []
+        },
+        "setup": "Divide the distance from Earth to the Sun by the car’s speed to get hours. Then divide by the hours in a year."
+      }
     }
   ]
 }

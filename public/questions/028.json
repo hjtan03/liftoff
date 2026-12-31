@@ -24,7 +24,14 @@
           "source": "International mile, 1959"
         }
       ],
-      "formula": "mi * 1000 / d"
+      "formula": "mi * 1000 / d",
+      "hints": {
+        "numbers": {
+          "factors": ["d", "mi"],
+          "conversions": []
+        },
+        "setup": "Divide the length of a mile by the width of a penny, with both in millimeters."
+      }
     },
     {
       "id": "kilojoules-in-100-g-of-fat",
@@ -49,7 +56,18 @@
           "source": "Thermochemical; warms 1 kg of water by 1 °C"
         }
       ],
-      "formula": "100 * fat * kcal / 1000"
+      "formula": "100 * fat * kcal / 1000",
+      "hints": {
+        "term": "A kilojoule is a metric unit of energy, used on food labels in much of the world. It is smaller than a food Calorie.",
+        "numbers": {
+          "factors": ["fat", "kcal"],
+          "conversions": [
+            "1 kilojoule = 1,000 joules",
+            "1 kcal = 1 food Calorie"
+          ]
+        },
+        "setup": "Multiply the grams of fat by the food Calories in each gram. Then turn food Calories into kilojoules."
+      }
     },
     {
       "id": "cargo-ship-across-the-atlantic",
@@ -67,7 +85,15 @@
           "source": "International definition, 1929"
         }
       ],
-      "formula": "6000000 / (24 * nm)"
+      "formula": "6000000 / (24 * nm)",
+      "hints": {
+        "term": "A knot is a speed: one nautical mile an hour. A nautical mile is a little longer than a mile on land.",
+        "numbers": {
+          "factors": ["nm"],
+          "conversions": ["1 knot = 1 nautical mile an hour"]
+        },
+        "setup": "Turn the knots into kilometers per hour, then divide the distance by that speed."
+      }
     },
     {
       "id": "gallons-in-an-olympic-pool",
@@ -99,7 +125,14 @@
           "source": "NIST Handbook 44, 3.785411784 L"
         }
       ],
-      "formula": "l * w * 2 * 1000 / gal"
+      "formula": "l * w * 2 * 1000 / gal",
+      "hints": {
+        "numbers": {
+          "factors": ["l", "w", "gal"],
+          "conversions": ["1 m³ = 1,000 liters"]
+        },
+        "setup": "Multiply the pool’s length, width and depth to get its volume. Turn that into liters, then into gallons."
+      }
     },
     {
       "id": "edge-of-a-tonne-of-gold",
@@ -117,7 +150,15 @@
           "source": "CRC Handbook of Chemistry and Physics"
         }
       ],
-      "formula": "(1000000 / rho) ^ (1 / 3)"
+      "formula": "(1000000 / rho) ^ (1 / 3)",
+      "hints": {
+        "term": "A tonne is a metric ton, or a thousand kilograms.",
+        "numbers": {
+          "factors": ["rho"],
+          "conversions": ["1 tonne = 1,000,000 g"]
+        },
+        "setup": "Divide the cube’s weight in grams by what a cubic centimeter of gold weighs to get its volume. The edge is the cube root of that."
+      }
     }
   ]
 }

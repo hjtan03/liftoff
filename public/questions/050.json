@@ -17,7 +17,15 @@
           "source": "LEGO system: 8 mm stud pitch, less 0.2 mm"
         }
       ],
-      "formula": "1000 / len"
+      "formula": "1000 / len",
+      "hints": {
+        "term": "A two-by-four brick is the classic LEGO shape, named for its rows of studs.",
+        "numbers": {
+          "factors": ["len"],
+          "conversions": []
+        },
+        "setup": "Divide a meter by the length of a brick, with both in millimeters."
+      }
     },
     {
       "id": "orders-of-one-suit",
@@ -35,7 +43,11 @@
           "source": "Standard 52-card deck"
         }
       ],
-      "formula": "n * (n - 1) * (n - 2) * (n - 3) * (n - 4) * (n - 5) * (n - 6) * (n - 7) * (n - 8) * (n - 9) * (n - 10) * (n - 11) / 1000000"
+      "formula": "n * (n - 1) * (n - 2) * (n - 3) * (n - 4) * (n - 5) * (n - 6) * (n - 7) * (n - 8) * (n - 9) * (n - 10) * (n - 11) / 1000000",
+      "hints": {
+        "term": "A suit is hearts, spades, diamonds or clubs.",
+        "setup": "There are as many choices for the first spot as cards in the suit, one fewer for the next, and so on down. Multiply them all together."
+      }
     },
     {
       "id": "pool-lengths-in-a-mile-swim",
@@ -60,7 +72,14 @@
           "source": "World Aquatics"
         }
       ],
-      "formula": "mile / pool"
+      "formula": "mile / pool",
+      "hints": {
+        "numbers": {
+          "factors": ["mile", "pool"],
+          "conversions": []
+        },
+        "setup": "Divide the length of a mile by the length of the pool, with both in meters."
+      }
     },
     {
       "id": "braking-distance-from-100",
@@ -72,7 +91,7 @@
       "factors": [
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
@@ -85,7 +104,15 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "(100 / 3.6) ^ 2 / (2 * mu * g)"
+      "formula": "(100 / 3.6) ^ 2 / (2 * mu * g)",
+      "hints": {
+        "term": "One g is the pull of gravity. Tires that grip at a share of a g can slow the car that strongly.",
+        "numbers": {
+          "factors": ["g"],
+          "conversions": ["1 m/s = 3.6 km/h"]
+        },
+        "setup": "Turn the speed into meters per second and square it. Divide by twice how fast the car slows, which is the tires’ grip times gravity."
+      }
     },
     {
       "id": "volume-of-the-earth",
@@ -103,7 +130,14 @@
           "source": "IUGG mean radius"
         }
       ],
-      "formula": "4 / 3 * 3.14159265 * r ^ 3 / 1000000000"
+      "formula": "4 / 3 * 3.14159265 * r ^ 3 / 1000000000",
+      "hints": {
+        "numbers": {
+          "factors": ["r"],
+          "conversions": []
+        },
+        "setup": "A sphere’s volume is four-thirds of pi times its radius cubed. Work that out for Earth and count it in billions."
+      }
     }
   ]
 }

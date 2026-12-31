@@ -22,6 +22,10 @@ const TWO_QUESTIONS: LoadedQuestionSet = {
         },
       ],
       formula: "ft * 304.8 / 0.76",
+      hints: {
+        numbers: { factors: ["ft"], conversions: ["1 foot = 304.8 mm"] },
+        setup: "Divide one height by the other.",
+      },
       answer: 4011,
     },
     {
@@ -61,6 +65,7 @@ describe("gameReducer", () => {
       phase: "ask",
       guessText: "",
       notes: "",
+      hints: [],
       stageResults: [],
       animatingStageIndex: null,
     });
@@ -116,6 +121,35 @@ describe("gameReducer", () => {
     });
     expect(afterSecond.phase).toBe("done");
     expect(afterSecond.stageResults).toHaveLength(2);
+  });
+  it("a hint counts once, costs its share, and travels with the result", () => {
+    const take = (state: GameState, kind: "term" | "numbers" | "setup") =>
+      gameReducer(state, { type: "hint-taken", kind });
+    const hinted = take(take(START, "setup"), "numbers");
+    expect(hinted.hints).toEqual(["setup", "numbers"]);
+    expect(take(hinted, "setup")).toBe(hinted);
+    const fired = playToReveal(hinted, 4011);
+    expect(fired.stageResults[0]).toMatchObject({
+      tier: "docked",
+      points: 300,
+      hints: ["setup", "numbers"],
+    });
+    expect(take(fired, "setup")).toBe(fired);
+    const next = gameReducer(fired, { type: "next-stage" });
+    expect(next.hints).toEqual([]);
+    expect(playToReveal(next, 328).stageResults[1]).toMatchObject({
+      points: 1250,
+      hints: [],
+    });
+  });
+  it("a hint the question doesn't have can't be taken", () => {
+    expect(gameReducer(START, { type: "hint-taken", kind: "term" })).toBe(
+      START,
+    );
+    const second = gameReducer(playToReveal(START, 1), { type: "next-stage" });
+    expect(gameReducer(second, { type: "hint-taken", kind: "setup" })).toBe(
+      second,
+    );
   });
   it("a stage already fired can't be fired again", () => {
     const fired = playToReveal(START, 4011);

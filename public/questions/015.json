@@ -24,7 +24,14 @@
           "source": "China–Nepal survey, 2020"
         }
       ],
-      "formula": "h * 1000 / mm"
+      "formula": "h * 1000 / mm",
+      "hints": {
+        "numbers": {
+          "factors": ["mm", "h"],
+          "conversions": []
+        },
+        "setup": "Divide the height of Everest by the thickness of a CD, with both in millimeters."
+      }
     },
     {
       "id": "watts-of-a-2000-calorie-day",
@@ -49,7 +56,15 @@
           "source": "SI day, 24 × 60 × 60"
         }
       ],
-      "formula": "2000 * kcal / s"
+      "formula": "2000 * kcal / s",
+      "hints": {
+        "term": "A watt is a rate of using energy: one joule every second. A joule is a small unit of energy.",
+        "numbers": {
+          "factors": ["kcal"],
+          "conversions": ["1 watt = 1 joule every second"]
+        },
+        "setup": "Turn the food Calories into joules, then divide by the seconds in a day."
+      }
     },
     {
       "id": "joules-to-raise-a-shot-put",
@@ -68,13 +83,21 @@
         },
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
         }
       ],
-      "formula": "kg * g * 2"
+      "formula": "kg * g * 2",
+      "hints": {
+        "term": "A joule is a small unit of energy: about what it takes to lift an apple a meter. A shot put is the heavy metal ball thrown in track and field.",
+        "numbers": {
+          "factors": ["kg", "g"],
+          "conversions": []
+        },
+        "setup": "The energy to lift something is its mass times gravity times the height. Use kilograms and meters."
+      }
     },
     {
       "id": "seconds-for-the-equator-to-carry-you-a-marathon",
@@ -99,7 +122,14 @@
           "source": "WGS 84"
         }
       ],
-      "formula": "d / (eq / 24) * 3600"
+      "formula": "d / (eq / 24) * 3600",
+      "hints": {
+        "numbers": {
+          "factors": ["d", "eq"],
+          "conversions": []
+        },
+        "setup": "Earth carries you once around the equator every day. Find what share of the equator a marathon is, and take that share of the seconds in a day."
+      }
     },
     {
       "id": "earths-that-fit-inside-the-sun",
@@ -124,7 +154,14 @@
           "source": "IUGG mean radius"
         }
       ],
-      "formula": "(sun / earth) ^ 3"
+      "formula": "(sun / earth) ^ 3",
+      "hints": {
+        "numbers": {
+          "factors": ["sun", "earth"],
+          "conversions": []
+        },
+        "setup": "Divide the Sun’s radius by Earth’s to see how many times wider it is, then cube that."
+      }
     }
   ]
 }

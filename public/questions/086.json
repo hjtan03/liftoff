@@ -31,7 +31,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "w * h / n ^ 2"
+      "formula": "w * h / n ^ 2",
+      "hints": {
+        "setup": "Work out the area of the door and the area of a note, then divide."
+      }
     },
     {
       "id": "floppy-disks-for-a-movie",
@@ -49,7 +52,15 @@
           "source": "3.5-inch high-density disk, as labeled"
         }
       ],
-      "formula": "4000 / f"
+      "formula": "4000 / f",
+      "hints": {
+        "term": "MB and GB are megabytes and gigabytes, measures of how much data there is. A gigabyte is much bigger than a megabyte.",
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 gigabyte = 1,000 megabytes"]
+        },
+        "setup": "Turn the movie’s gigabytes into megabytes, then divide by what a disk holds."
+      }
     },
     {
       "id": "gold-on-an-archery-target",
@@ -74,7 +85,11 @@
           "source": "World Archery Rule Book"
         }
       ],
-      "formula": "100 * (g / t) ^ 2"
+      "formula": "100 * (g / t) ^ 2",
+      "hints": {
+        "term": "Archery targets are rings of color around a gold center, which scores the most.",
+        "setup": "A circle’s size grows with the square of its width. Divide the gold’s width by the target’s, square it, and make it a percentage."
+      }
     },
     {
       "id": "tire-touching-the-road",
@@ -82,7 +97,7 @@
       "prompt": "A 3,360 lb car rests on four tires pumped to 35 pounds per square inch. How many square inches of rubber hold it up in all?",
       "unit": "in²",
       "rounding": "round",
-      "roundingNote": "Exact count.",
+      "roundingNote": "Exact.",
       "factors": [
         {
           "key": "p",
@@ -92,7 +107,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "3360 / p"
+      "formula": "3360 / p",
+      "hints": {
+        "setup": "The tires push back with their pressure on every square inch that touches the road. Divide the car’s weight by the pressure."
+      }
     },
     {
       "id": "sun-trips-around-the-galaxy",
@@ -117,7 +135,11 @@
           "source": "NASA Sun Facts"
         }
       ],
-      "formula": "a / g"
+      "formula": "a / g",
+      "hints": {
+        "term": "The Milky Way is our galaxy, the giant spinning wheel of stars that the Sun belongs to.",
+        "setup": "Divide the age of the Sun by the time for one lap, with both in millions of years."
+      }
     }
   ]
 }

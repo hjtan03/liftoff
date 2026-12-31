@@ -1,3 +1,5 @@
+import type { HintKind } from "../game/scoring.js";
+
 /**
  * The contract between the game and the API (docs/backend.md). The game sends
  * a guess; the server recomputes hit, exact and points from the question and
@@ -8,6 +10,8 @@ export type GuessRequest = {
   launch: number;
   stage: number;
   guess: number;
+  /** The hints taken before firing. A page from before there were hints leaves it out, which means none. */
+  hints?: HintKind[];
 };
 
 type GuessResult = {
@@ -19,9 +23,11 @@ type GuessResult = {
 export type Crowd = {
   /** Players who submitted this stage, including this guess. */
   players: number;
-  /** Of all players on the stage, the share who got it exactly or within 10%. */
+  /** How many of them took no hint: the ones closeShare and percentile are about. */
+  unhintedPlayers: number;
+  /** Of the players without hints, the share who got it exactly or within 10%; 0 when there are none. */
   closeShare: number;
-  /** The share of players whose guess was further off; null when not asked for. */
+  /** The share of players without hints whose guess was further off; null when not asked for, and for a guess made with a hint. */
   percentile: number | null;
 };
 

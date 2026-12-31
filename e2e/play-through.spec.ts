@@ -186,6 +186,7 @@ test("a revealed stage is recorded and shows the crowd the server returns", asyn
         points: 1250,
         crowd: {
           players: 40,
+          unhintedPlayers: 30,
           closeShare: 0.25,
           percentile: 0.9,
         },
@@ -196,12 +197,72 @@ test("a revealed stage is recorded and shows the crowd the server returns", asyn
   await page.getByLabel("Your answer").fill(EXACT_ANSWERS[0]);
   await page.getByRole("button", { name: "Fire stage 1" }).click();
   await expect(page.locator(".crowd")).toContainText(
-    "25% of 40 players got within 10%, and you were closer than 90% of them.",
+    "25% of 30 players without hints got within 10%, and you were closer than 90% of them.",
     AFTER_THE_BURN,
   );
   expect(recorded).toEqual([
-    { launch: 1, stage: 1, guess: Number(EXACT_ANSWERS[0]) },
+    { launch: 1, stage: 1, guess: Number(EXACT_ANSWERS[0]), hints: [] },
   ]);
+});
+
+test("hints cost fuel, survive a refresh, and are marked in the shared result", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 320, height: 568 });
+  const sent: { hints: string[] }[] = [];
+  await page.route("**/api/guess", async (route) => {
+    sent.push(route.request().postDataJSON());
+    await route.fulfill({ status: 500 });
+  });
+  await page.goto("./");
+  await page.getByRole("button", { name: "Hint" }).click();
+  const panel = page.getByRole("region", { name: "Hints" });
+  await expect(panel).toContainText("Most you can earn: 1,250");
+
+  // On the narrowest phone the panel sits between the question and the answer, covering neither.
+  // Tried until it holds: a font arriving between two measurements moves everything.
+  const expectNothingCovered = () =>
+    expect(async () => {
+      const question = (await page.locator(".prompt").boundingBox())!;
+      const box = (await panel.boundingBox())!;
+      const controls = (await page.locator(".dock").boundingBox())!;
+      expect(box.y).toBeGreaterThanOrEqual(question.y + question.height);
+      expect(box.y + box.height).toBeLessThanOrEqual(controls.y);
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(320);
+    }).toPass({ timeout: 5_000 });
+  await expectNothingCovered();
+  await expect(page.locator(".prompt")).toBeInViewport({ ratio: 1 });
+
+  await panel.getByRole("button", { name: /^Numbers/ }).click();
+  await expect(panel).toContainText("Days from January through June: 181 days");
+  await expect(panel).toContainText("Most you can earn: 600");
+  await page.reload();
+  await expect(panel).toContainText("181 days");
+  await expect(panel).toContainText("600");
+
+  await page.getByLabel("Your answer").fill(EXACT_ANSWERS[0]);
+  await page.getByRole("button", { name: "Fire stage 1" }).click();
+  await expect(page.locator(".stats")).toContainText("+600");
+  await expect(page.locator(".hints-used")).toContainText(
+    "Hint used: Numbers. Cost: 650 fuel.",
+  );
+  await page.getByRole("button", { name: "Next stage" }).click();
+  await expect(panel).toHaveCount(0);
+  for (let stage = 2; stage <= 5; stage += 1) {
+    await page.getByRole("button", { name: "Hint" }).click();
+    await expect(panel).toBeFocused();
+    await expectNothingCovered();
+    await page.getByLabel("Your answer").fill(EXACT_ANSWERS[stage - 1]);
+    await page.getByRole("button", { name: `Fire stage ${stage}` }).click();
+    await page
+      .getByRole("button", { name: /^(Next stage|Flight report)$/ })
+      .click();
+  }
+  await expect(page.locator(".share")).toContainText("🎯💡🎯🎯🎯🎯");
+  await expect(page.locator(".share")).toContainText("5,600 / 6,250 fuel");
+  expect(sent.map(({ hints }) => hints)).toEqual([["numbers"], [], [], [], []]);
 });
 
 test("without the server the reveal still plays, with no crowd line", async ({
@@ -411,16 +472,16 @@ test("flying today's launch again keeps the first result, and what another tab f
   await page.goto("./");
   const history = () =>
     page.evaluate(() =>
-      JSON.parse(localStorage.getItem("liftoff.history") ?? "{}"),
+      JSON.parse(localStorage.getItem("liftoff.2027.history") ?? "{}"),
     );
   await flyWholeLaunch(page, "400");
   await expect(page.locator(".report")).toBeVisible();
   const first = (await history())["001"];
 
   await page.evaluate(() => {
-    const saved = JSON.parse(localStorage.getItem("liftoff.history")!);
+    const saved = JSON.parse(localStorage.getItem("liftoff.2027.history")!);
     saved["002"] = { points: 10, grid: "🔴" };
-    localStorage.setItem("liftoff.history", JSON.stringify(saved));
+    localStorage.setItem("liftoff.2027.history", JSON.stringify(saved));
   });
   await page.getByRole("button", { name: "Fly it again" }).click();
   await flyWholeLaunch(page, "1000");
@@ -429,6 +490,45 @@ test("flying today's launch again keeps the first result, and what another tab f
     "001": first,
     "002": { points: 10, grid: "🔴" },
   });
+});
+
+test("saves from before the launch numbers started over are cleared and change nothing", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await flyWholeLaunch(page, "400");
+  await expect(page.locator(".report")).toBeVisible();
+  // The same finished launch, as the old version of the game kept it.
+  const kept = await page.evaluate(() => {
+    const run = localStorage.getItem("liftoff.2027.run")!;
+    const history = localStorage.getItem("liftoff.2027.history")!;
+    const playerId = localStorage.getItem("liftoff.playerId");
+    localStorage.clear();
+    localStorage.setItem("liftoff.run", run);
+    localStorage.setItem("liftoff.history", history);
+    localStorage.setItem("liftoff.archive.001", run);
+    localStorage.setItem("liftoff.archive.002", run);
+    localStorage.setItem("liftoff.sound", "off");
+    localStorage.setItem("liftoff.playerId", playerId!);
+    return { "liftoff.playerId": playerId, "liftoff.sound": "off" };
+  });
+  expect(kept["liftoff.playerId"]).toBeTruthy();
+
+  await page.reload();
+  await expect(page.getByText("Stage 1", { exact: true })).toBeVisible();
+  await expect(page.locator(".hud-number")).toHaveText("0");
+  expect(
+    await page.evaluate(() =>
+      Object.fromEntries(
+        Object.entries(localStorage).filter(
+          ([key]) => !key.startsWith("liftoff.2027."),
+        ),
+      ),
+    ),
+  ).toEqual(kept);
+  await flyWholeLaunch(page, "1000");
+  await expect(page.locator(".streak")).toContainText("Launches flown 1");
 });
 
 test("coming back to a page left open overnight brings up the new day's launch", async ({
@@ -622,6 +722,6 @@ test("a past launch replays to its own report, outside the streak", async ({
     "Not flown yet",
   );
   expect(
-    await page.evaluate(() => localStorage.getItem("liftoff.history")),
+    await page.evaluate(() => localStorage.getItem("liftoff.2027.history")),
   ).toBeNull();
 });

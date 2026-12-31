@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Crowd } from "../../src/api/contract.js";
+import type { HintKind } from "../../src/game/scoring.js";
 import type {
   ErrorStore,
   GuessStore,
@@ -34,6 +35,7 @@ type GuessRow = {
   exact: boolean;
   points: number;
   log_error: number;
+  hints: HintKind[];
 };
 
 function toRow(guess: StoredGuess): GuessRow {
@@ -47,6 +49,7 @@ function toRow(guess: StoredGuess): GuessRow {
     exact: guess.exact,
     points: guess.points,
     log_error: guess.logError,
+    hints: guess.hints,
   };
 }
 
@@ -61,6 +64,7 @@ function fromRow(row: GuessRow): StoredGuess {
     exact: row.exact,
     points: row.points,
     logError: row.log_error,
+    hints: row.hints,
   };
 }
 
@@ -91,7 +95,7 @@ export const supabaseStore: GuessStore & ErrorStore = {
     const { data, error } = await supabase()
       .from("guesses")
       .select(
-        "player_id, launch, stage, question_id, guess, hit, exact, points, log_error",
+        "player_id, launch, stage, question_id, guess, hit, exact, points, log_error, hints",
       )
       .eq("player_id", playerId)
       .eq("launch", launch)

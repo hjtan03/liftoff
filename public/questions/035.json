@@ -24,7 +24,14 @@
           "source": "Atwater general factors"
         }
       ],
-      "formula": "s * carb"
+      "formula": "s * carb",
+      "hints": {
+        "numbers": {
+          "factors": ["carb"],
+          "conversions": ["1 kcal = 1 food Calorie"]
+        },
+        "setup": "Multiply the grams of sugar by the food Calories in each gram. Sugar is a carbohydrate."
+      }
     },
     {
       "id": "seconds-to-send-a-4-gb-file",
@@ -42,7 +49,15 @@
           "source": "ISO/IEC 80000-13"
         }
       ],
-      "formula": "4000 * bits / 100"
+      "formula": "4000 * bits / 100",
+      "hints": {
+        "term": "A GB is a gigabyte, the usual measure of a file’s size. Mbps means megabits a second, and a bit is smaller than a byte.",
+        "numbers": {
+          "factors": ["bits"],
+          "conversions": ["1 gigabyte = 1,000 megabytes"]
+        },
+        "setup": "Turn the file’s gigabytes into megabits, then divide by the megabits sent each second."
+      }
     },
     {
       "id": "hockey-rinks-in-a-mile",
@@ -74,7 +89,14 @@
           "source": "International foot, 1959"
         }
       ],
-      "formula": "mile / (len * ft)"
+      "formula": "mile / (len * ft)",
+      "hints": {
+        "numbers": {
+          "factors": ["mile", "len"],
+          "conversions": ["1 foot = 0.3048 m"]
+        },
+        "setup": "Divide the length of a mile by the length of a rink, with both in the same unit."
+      }
     },
     {
       "id": "hair-grown-in-80-years",
@@ -92,12 +114,15 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "rate * 12 * 80 / 100"
+      "formula": "rate * 12 * 80 / 100",
+      "hints": {
+        "setup": "Multiply the growth in a month by the months in a year and by the years. Then turn centimeters into meters."
+      }
     },
     {
       "id": "moons-orbit-from-keplers-law",
       "category": "Space",
-      "prompt": "Kepler’s third law gives an orbit’s period as 2π√(a³ ÷ GM). How many days does it give for the Moon around Earth?",
+      "prompt": "By Kepler’s third law, one orbit takes 2π√(a³ ÷ GM), where a is the distance and GM measures Earth’s pull. How many days does that give the Moon?",
       "unit": "days",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest day.",
@@ -117,7 +142,15 @@
           "source": "IERS Conventions 2010"
         }
       ],
-      "formula": "2 * 3.14159265 * (d ^ 3 / gm) ^ 0.5 / 86400"
+      "formula": "2 * 3.14159265 * (d ^ 3 / gm) ^ 0.5 / 86400",
+      "hints": {
+        "term": "GM is Earth’s mass times the constant that sets how strong gravity is.",
+        "numbers": {
+          "factors": ["d", "gm"],
+          "conversions": []
+        },
+        "setup": "Put the Moon’s distance in for a. Cube it, divide by GM, take the square root and multiply by two pi, then turn seconds into days."
+      }
     }
   ]
 }

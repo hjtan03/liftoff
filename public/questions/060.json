@@ -24,7 +24,14 @@
           "source": "International foot, 1959"
         }
       ],
-      "formula": "ft * 1000 / t"
+      "formula": "ft * 1000 / t",
+      "hints": {
+        "numbers": {
+          "factors": ["t"],
+          "conversions": ["1 foot = 0.3048 m"]
+        },
+        "setup": "Divide the length of a foot by the thickness of a nickel, with both in millimeters."
+      }
     },
     {
       "id": "kilobytes-of-a-novel",
@@ -42,12 +49,16 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "90000 * cpw / 1000"
+      "formula": "90000 * cpw / 1000",
+      "hints": {
+        "term": "A byte is the space a computer uses for a single letter. A kilobyte is a thousand of them.",
+        "setup": "Multiply the words by the characters in each. Every character takes one byte, so count the result in thousands."
+      }
     },
     {
       "id": "water-frozen-into-an-nhl-rink",
       "category": "Sport",
-      "prompt": "An NHL rink is 200 × 85 ft. Ignoring its rounded corners, how many liters of water make a sheet of ice 3/4 inch thick?",
+      "prompt": "An NHL rink is 200 × 85 ft. Ignoring its rounded corners, how many liters of ice are in a sheet 3/4 inch thick?",
       "unit": "L",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest liter.",
@@ -74,7 +85,14 @@
           "source": "International foot, 1959"
         }
       ],
-      "formula": "l * w * (0.75 / 12) * (ft * 10) ^ 3"
+      "formula": "l * w * (0.75 / 12) * (ft * 10) ^ 3",
+      "hints": {
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 cubic foot = 28.317 liters"]
+        },
+        "setup": "Multiply the rink’s length and width by the ice’s thickness, with all of them in feet. Then turn cubic feet into liters."
+      }
     },
     {
       "id": "pitch-range-of-a-piano",
@@ -92,7 +110,15 @@
           "source": "Equal temperament"
         }
       ],
-      "formula": "2 ^ (87 / s)"
+      "formula": "2 ^ (87 / s)",
+      "hints": {
+        "term": "A semitone is the step from one piano key to the very next, black or white. An octave is the distance between two C’s in a row.",
+        "numbers": {
+          "factors": ["s"],
+          "conversions": []
+        },
+        "setup": "Every octave up doubles the pitch. Work out how many octaves lie between the two keys, which won’t be a whole number, and raise two to that power."
+      }
     },
     {
       "id": "moons-across-the-sun",
@@ -117,7 +143,14 @@
           "source": "NASA Moon Fact Sheet"
         }
       ],
-      "formula": "sun / moon"
+      "formula": "sun / moon",
+      "hints": {
+        "numbers": {
+          "factors": ["sun", "moon"],
+          "conversions": []
+        },
+        "setup": "Divide the Sun’s width by the Moon’s."
+      }
     }
   ]
 }

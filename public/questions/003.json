@@ -17,7 +17,11 @@
           "source": "Gregorian calendar"
         }
       ],
-      "formula": "d * 24 * 60"
+      "formula": "d * 24 * 60",
+      "hints": {
+        "term": "A common year is any year that isn’t a leap year.",
+        "setup": "Multiply the days in a year by the hours in a day, then by the minutes in an hour."
+      }
     },
     {
       "id": "three-resolutions-from-ten",
@@ -35,7 +39,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "n * (n - 1) * (n - 2) / 6"
+      "formula": "n * (n - 1) * (n - 2) / 6",
+      "hints": {
+        "setup": "Multiply the choices you have for the first pick, the second and the third. That counts the same three resolutions once for every order they could be picked in, so divide by the number of orders."
+      }
     },
     {
       "id": "marathons-in-a-year-of-5-km-runs",
@@ -53,7 +60,14 @@
           "source": "World Athletics"
         }
       ],
-      "formula": "5 * 365 / km"
+      "formula": "5 * 365 / km",
+      "hints": {
+        "numbers": {
+          "factors": ["km"],
+          "conversions": []
+        },
+        "setup": "Multiply the daily run by the days in a year, then divide by the length of a marathon. Only whole marathons count, so round down."
+      }
     },
     {
       "id": "calories-in-a-flute-of-champagne",
@@ -85,7 +99,15 @@
           "source": "Atwater general factors"
         }
       ],
-      "formula": "150 * abv * rho * alc"
+      "formula": "150 * abv * rho * alc",
+      "hints": {
+        "term": "Alcohol by volume is the share of a drink’s volume that is pure alcohol. A food Calorie is the kind listed on labels, also written kcal.",
+        "numbers": {
+          "factors": ["rho", "alc"],
+          "conversions": []
+        },
+        "setup": "Find how many milliliters of pure alcohol are in the glass, turn that into grams using alcohol’s density, then multiply by the Calories in a gram of alcohol."
+      }
     },
     {
       "id": "km-earth-travels-in-a-day",
@@ -97,7 +119,7 @@
       "factors": [
         {
           "key": "au",
-          "label": "Astronomical unit",
+          "label": "Average distance from Earth to the Sun",
           "unit": "km",
           "value": 149597870.7,
           "source": "IAU 2012 Resolution B2"
@@ -110,7 +132,14 @@
           "source": "Julian year"
         }
       ],
-      "formula": "2 * 3.14159265 * au / y / 1000"
+      "formula": "2 * 3.14159265 * au / y / 1000",
+      "hints": {
+        "numbers": {
+          "factors": ["au", "y"],
+          "conversions": []
+        },
+        "setup": "One lap is two pi times the distance from Earth to the Sun. Divide it by the days in a year, and count the result in thousands of km."
+      }
     }
   ]
 }

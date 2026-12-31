@@ -17,7 +17,18 @@
           "source": "Thermochemical calorie"
         }
       ],
-      "formula": "cw * 250 * (60 - 20) / 1000"
+      "formula": "cw * 250 * (60 - 20) / 1000",
+      "hints": {
+        "term": "A watt is a rate of using energy: one joule every second. A joule is a small unit of energy.",
+        "numbers": {
+          "factors": ["cw"],
+          "conversions": [
+            "1 watt = 1 joule every second",
+            "1 mL of water weighs 1 g"
+          ]
+        },
+        "setup": "Multiply the grams of water by the degrees it warms and by the energy each gram needs per degree. Then divide by the microwave’s power."
+      }
     },
     {
       "id": "pixels-on-a-phone-screen",
@@ -42,7 +53,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "w * h"
+      "formula": "w * h",
+      "hints": {
+        "setup": "Multiply the pixels along one side of the screen by the pixels along the other."
+      }
     },
     {
       "id": "minutes-of-an-nfl-season",
@@ -67,7 +81,10 @@
           "source": "NFL, since 2021"
         }
       ],
-      "formula": "4 * q * gp"
+      "formula": "4 * q * gp",
+      "hints": {
+        "setup": "Multiply the quarters by their length to get the minutes in a game. Then multiply by the games in a season."
+      }
     },
     {
       "id": "fingernail-grown-in-80-years",
@@ -85,7 +102,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "rate * 12 * 80 / 1000"
+      "formula": "rate * 12 * 80 / 1000",
+      "hints": {
+        "setup": "Multiply the growth in a month by the months in a year and by the years. Then turn millimeters into meters."
+      }
     },
     {
       "id": "moon-gravity-as-a-share-of-earths",
@@ -124,7 +144,15 @@
           "source": "IUGG mean radius"
         }
       ],
-      "formula": "(gmm / rm ^ 2) / (gm / r ^ 2) * 100"
+      "formula": "(gmm / rm ^ 2) / (gm / r ^ 2) * 100",
+      "hints": {
+        "term": "GM is a body’s mass times the constant that sets how strong gravity is, and r is the distance from its center to its surface.",
+        "numbers": {
+          "factors": ["gmm", "rm", "gm", "r"],
+          "conversions": []
+        },
+        "setup": "For each body, divide its GM by its radius squared. Then divide the Moon’s result by Earth’s and make it a percentage."
+      }
     }
   ]
 }

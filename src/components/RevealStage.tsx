@@ -4,12 +4,17 @@ import { formatNumber } from "../game/numbers";
 import {
   describeMiss,
   EXACT_ANSWER_BONUS_POINTS,
+  fuelLostToHints,
+  HINT_MARK,
+  HINTS,
+  keepsExactBonus,
   type Tier,
   TIERS,
 } from "../game/scoring";
 import type { StageResult } from "../game/state";
 import { type LoadedQuestion, workedSolution } from "../questions/source";
 import { sfx } from "../sound";
+import { FactorValue } from "./FactorValue";
 import { RangeAxis } from "./RangeAxis";
 
 /** The headline for each tier. */
@@ -129,8 +134,10 @@ export function RevealStage({
               <p className="crowd">
                 {result.exact ? (
                   <>
-                    Right on: <b>{tier.name}</b>, with the +
-                    {EXACT_ANSWER_BONUS_POINTS} exact bonus.
+                    Right on: <b>{tier.name}</b>
+                    {keepsExactBonus(result.hints)
+                      ? `, with the +${EXACT_ANSWER_BONUS_POINTS} exact bonus.`
+                      : "."}
                   </>
                 ) : (
                   <>
@@ -138,8 +145,32 @@ export function RevealStage({
                     {tier.rule}).
                   </>
                 )}
-                <CrowdLine crowd={crowd} isReplay={isReplay} />
+                <CrowdLine
+                  crowd={crowd}
+                  isReplay={isReplay}
+                  tookHint={result.hints.length > 0}
+                />
               </p>
+              {result.hints.length > 0 && (
+                <p className="hints-used">
+                  <span aria-hidden="true">{HINT_MARK} </span>
+                  {result.hints.length === 1 ? "Hint" : "Hints"} used:{" "}
+                  <b>
+                    {result.hints.map((kind) => HINTS[kind].name).join(", ")}
+                  </b>
+                  . Cost:{" "}
+                  <b className="num">
+                    {formatNumber(
+                      fuelLostToHints({
+                        answer: question.answer,
+                        guess: result.guess,
+                        hints: result.hints,
+                      }),
+                    )}
+                  </b>{" "}
+                  fuel.
+                </p>
+              )}
               <div className="work">
                 <h3>Debrief</h3>
                 {notes && (
@@ -151,12 +182,7 @@ export function RevealStage({
                 <ul className="facts">
                   {question.factors.map((factor) => (
                     <li key={factor.key}>
-                      <span>
-                        {factor.label}:{" "}
-                        <span className="num">
-                          {formatNumber(factor.value, 3)} {factor.unit}
-                        </span>
-                      </span>
+                      <FactorValue factor={factor} />
                       <span className="src">{factor.source}</span>
                     </li>
                   ))}
@@ -198,29 +224,37 @@ export function RevealStage({
 
 const formatShare = (share: number) => `${Math.round(share * 100)}%`;
 
-/** The crowd sentence after the band line; nothing at all when the server could not answer. */
+/**
+ * The crowd sentence after the band line; nothing at all when the server
+ * could not answer. The comparison is with the players who took no hint.
+ */
 function CrowdLine({
   crowd,
   isReplay,
+  tookHint,
 }: {
   crowd: CrowdState;
   isReplay: boolean;
+  tookHint: boolean;
 }) {
   if (crowd.status === "unavailable") return null;
   if (crowd.status === "loading") return <> Checking the crowd…</>;
-  const { players, closeShare, percentile } = crowd.crowd;
+  const { players, unhintedPlayers, closeShare, percentile } = crowd.crowd;
   if (isReplay && players === 0) return null;
   if (players <= 1 && !isReplay)
     return <> You’re the first to fly this stage today.</>;
+  if (unhintedPlayers <= 1 && !isReplay && !tookHint)
+    return <> You’re the first to fly this stage without a hint today.</>;
   return (
     <>
       {" "}
       {isReplay ? "On launch day, " : ""}
-      {/* closeShare is missing from a server still on the old crowd stats; the line then just counts players. */}
-      {typeof closeShare === "number" ? (
+      {/* With nobody to compare with, the line just counts players. */}
+      {unhintedPlayers > 0 ? (
         <>
-          <b>{formatShare(closeShare)}</b> of {formatNumber(players)}{" "}
-          {players === 1 ? "player" : "players"} got within 10%
+          <b>{formatShare(closeShare)}</b> of {formatNumber(unhintedPlayers)}{" "}
+          {unhintedPlayers === 1 ? "player" : "players"} without hints got
+          within 10%
         </>
       ) : (
         <>

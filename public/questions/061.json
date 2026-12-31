@@ -52,7 +52,14 @@
           "source": "Atwater general factors"
         }
       ],
-      "formula": "f * fat + c * carb + p * pro"
+      "formula": "f * fat + c * carb + p * pro",
+      "hints": {
+        "numbers": {
+          "factors": ["fat", "carb", "pro"],
+          "conversions": ["1 kcal = 1 food Calorie"]
+        },
+        "setup": "Multiply the grams of fat, carbohydrate and protein each by the food Calories in a gram of it. Then add the three up."
+      }
     },
     {
       "id": "chance-of-rolling-seven",
@@ -70,7 +77,10 @@
           "source": "Standard six-sided die"
         }
       ],
-      "formula": "6 / (f * f) * 100"
+      "formula": "6 / (f * f) * 100",
+      "hints": {
+        "setup": "Tell the two dice apart, so swapping their numbers makes a different roll. Count the rolls that add up to that total, divide by all the possible rolls, and make it a percentage."
+      }
     },
     {
       "id": "innings-in-a-baseball-season",
@@ -95,7 +105,10 @@
           "source": "MLB Official Baseball Rules"
         }
       ],
-      "formula": "gp * inn"
+      "formula": "gp * inn",
+      "hints": {
+        "setup": "Multiply the games by the innings in each."
+      }
     },
     {
       "id": "iodine-131-left-after-a-month",
@@ -113,7 +126,11 @@
           "source": "NNDC, Brookhaven National Laboratory"
         }
       ],
-      "formula": "100 * 0.5 ^ (30 / hl)"
+      "formula": "100 * 0.5 ^ (30 / hl)",
+      "hints": {
+        "term": "Iodine-131 is a radioactive kind of iodine used in medicine. Its half-life is how long it takes for half of it to decay.",
+        "setup": "Divide the time by the half-life to see how many times the sample halves, which won’t be a whole number. Raise two to that power and divide the full amount by it."
+      }
     },
     {
       "id": "moons-to-match-earths-mass",
@@ -138,7 +155,15 @@
           "source": "NASA Moon Fact Sheet"
         }
       ],
-      "formula": "gm / gmm"
+      "formula": "gm / gmm",
+      "hints": {
+        "term": "Mass is how much stuff something is made of, whatever gravity it is in.",
+        "numbers": {
+          "factors": ["gm", "gmm"],
+          "conversions": []
+        },
+        "setup": "Divide Earth’s mass by the Moon’s. A body’s gravitational parameter is its mass times a constant that is the same everywhere, so dividing Earth’s parameter by the Moon’s gives the same answer."
+      }
     }
   ]
 }

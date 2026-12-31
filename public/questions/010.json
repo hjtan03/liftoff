@@ -24,7 +24,14 @@
           "source": "WGS 84"
         }
       ],
-      "formula": "eq * 1000000 / (in * 25.4)"
+      "formula": "eq * 1000000 / (in * 25.4)",
+      "hints": {
+        "numbers": {
+          "factors": ["in", "eq"],
+          "conversions": ["1 inch = 25.4 mm"]
+        },
+        "setup": "Divide the distance around the equator by the length of a bill, with both in the same unit."
+      }
     },
     {
       "id": "pixels-on-a-4k-screen",
@@ -49,7 +56,15 @@
           "source": "ITU-R BT.2020"
         }
       ],
-      "formula": "w * h"
+      "formula": "w * h",
+      "hints": {
+        "term": "4K UHD is the usual size of a modern “4K” TV. The name comes from its width in pixels, rounded up.",
+        "numbers": {
+          "factors": ["w", "h"],
+          "conversions": []
+        },
+        "setup": "Multiply the pixels across the screen by the pixels down it."
+      }
     },
     {
       "id": "milliseconds-for-a-penalty-kick",
@@ -67,7 +82,15 @@
           "source": "IFAB Laws of the Game"
         }
       ],
-      "formula": "m * 1000 / (100 / 3.6)"
+      "formula": "m * 1000 / (100 / 3.6)",
+      "hints": {
+        "term": "A penalty kick in soccer is a free shot at goal from a marked spot. A millisecond is a thousandth of a second.",
+        "numbers": {
+          "factors": ["m"],
+          "conversions": ["1 second = 1,000 milliseconds", "1 m/s = 3.6 km/h"]
+        },
+        "setup": "Turn the speed into meters per second, then divide the distance from the spot to the goal line by it. Count the answer in thousandths of a second."
+      }
     },
     {
       "id": "laps-of-a-track-light-makes-in-a-second",
@@ -92,7 +115,14 @@
           "source": "World Athletics rules"
         }
       ],
-      "formula": "c * 1000 / m"
+      "formula": "c * 1000 / m",
+      "hints": {
+        "numbers": {
+          "factors": ["c", "m"],
+          "conversions": []
+        },
+        "setup": "Divide the distance light covers in a second by the length of one lap, with both in meters."
+      }
     },
     {
       "id": "jump-height-on-the-moon",
@@ -104,7 +134,7 @@
       "factors": [
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
@@ -117,7 +147,14 @@
           "source": "NASA Moon fact sheet"
         }
       ],
-      "formula": "50 * g / gm"
+      "formula": "50 * g / gm",
+      "hints": {
+        "numbers": {
+          "factors": ["g", "gm"],
+          "conversions": []
+        },
+        "setup": "With the same push, the height reached goes up as gravity goes down. Multiply the height by how many times stronger Earth’s gravity is than the Moon’s."
+      }
     }
   ]
 }

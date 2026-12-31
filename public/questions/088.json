@@ -24,7 +24,14 @@
           "source": "International Sleep Products Association"
         }
       ],
-      "formula": "w * l / 144"
+      "formula": "w * l / 144",
+      "hints": {
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 square foot = 144 square inches"]
+        },
+        "setup": "Multiply the width by the length to get square inches, then divide by the square inches in a square foot."
+      }
     },
     {
       "id": "filling-a-bingo-column",
@@ -42,7 +49,10 @@
           "source": "75-ball bingo"
         }
       ],
-      "formula": "n * (n - 1) * (n - 2) * (n - 3) * (n - 4)"
+      "formula": "n * (n - 1) * (n - 2) * (n - 3) * (n - 4)",
+      "hints": {
+        "setup": "Multiply the choices for the first square, then the second, and so on. There is one fewer number to choose from each time."
+      }
     },
     {
       "id": "perfect-brackets",
@@ -60,7 +70,11 @@
           "source": "NCAA tournament, first round on"
         }
       ],
-      "formula": "2 ^ g / 10 ^ 18"
+      "formula": "2 ^ g / 10 ^ 18",
+      "hints": {
+        "term": "A quintillion is a billion billions. A bracket is the chart that shows who plays whom.",
+        "setup": "Each game has two possible winners, so every game doubles the number of brackets. Start at one and double it once for every game."
+      }
     },
     {
       "id": "greenland-melting",
@@ -92,7 +106,10 @@
           "source": "NOAA"
         }
       ],
-      "formula": "i * w / o * 1000"
+      "formula": "i * w / o * 1000",
+      "hints": {
+        "setup": "Work out how much water the ice turns into, then spread it over the ocean by dividing by its area. Turn kilometers into meters."
+      }
     },
     {
       "id": "space-station-in-cars",
@@ -110,7 +127,11 @@
           "source": "NASA, station facts and figures"
         }
       ],
-      "formula": "i / 1.5"
+      "formula": "i / 1.5",
+      "hints": {
+        "term": "A tonne is a metric ton, or a thousand kilograms.",
+        "setup": "Divide the mass of the station by the mass of a car."
+      }
     }
   ]
 }

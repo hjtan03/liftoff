@@ -17,7 +17,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "3.14159265 * (dia / 2) ^ 2 / 8"
+      "formula": "3.14159265 * (dia / 2) ^ 2 / 8",
+      "hints": {
+        "setup": "A circle’s area is pi times its radius squared, and the radius is half the pizza’s width. Work that out, then divide by the number of slices."
+      }
     },
     {
       "id": "values-in-16-bits",
@@ -35,7 +38,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "2 ^ b"
+      "formula": "2 ^ b",
+      "hints": {
+        "term": "A bit is a single digit that can only be 0 or 1. Computers store everything in them.",
+        "setup": "Each bit can be one of two things, so every extra bit doubles the number of values. Start at one and double it once for every bit."
+      }
     },
     {
       "id": "spins-of-a-curveball",
@@ -60,7 +67,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "rpm / 60 * t"
+      "formula": "rpm / 60 * t",
+      "hints": {
+        "term": "A curveball is a baseball pitch that spins hard so it bends. Rpm means revolutions, or full turns, per minute.",
+        "setup": "Turn the turns per minute into turns per second, then multiply by the flight time. Keep only the full turns."
+      }
     },
     {
       "id": "liters-in-a-mole-of-gas",
@@ -92,7 +103,15 @@
           "source": "Standard atmosphere (ISO 2533)"
         }
       ],
-      "formula": "R * T / p * 1000"
+      "formula": "R * T / p * 1000",
+      "hints": {
+        "term": "A mole is a chemist’s fixed count of molecules, a bit like a dozen but enormously bigger. The ideal gas law ties together a gas’s pressure, volume and temperature.",
+        "numbers": {
+          "factors": ["R", "T", "p"],
+          "conversions": ["1 m³ = 1,000 liters"]
+        },
+        "setup": "The law says the volume is the gas constant times the temperature, divided by the pressure. Use the temperature above absolute zero, and turn cubic meters into liters."
+      }
     },
     {
       "id": "sunrises-in-a-day-in-orbit",
@@ -110,7 +129,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "24 * 60 / t"
+      "formula": "24 * 60 / t",
+      "hints": {
+        "setup": "Divide the minutes in a day by the minutes in a lap, and keep only the whole laps."
+      }
     }
   ]
 }

@@ -4,6 +4,7 @@ import { fetchCrowd, playerId, submitGuess, trackEvent } from "./client.js";
 
 const CROWD: Crowd = {
   players: 3,
+  unhintedPlayers: 3,
   closeShare: 0.3333,
   percentile: 0.6667,
 };
@@ -22,10 +23,11 @@ function memoryStorage(): Storage {
   };
 }
 
-const request = {
+const request: Parameters<typeof submitGuess>[0] = {
   launch: 6,
   stage: 1,
   guess: 459,
+  hints: ["term"],
 };
 
 describe("playerId", () => {
@@ -65,6 +67,7 @@ describe("submitGuess", () => {
       launch: 6,
       stage: 1,
       guess: 459,
+      hints: ["term"],
     });
     expect(new Headers(init.headers).get("x-player-id")).toMatch(
       /^[0-9a-f-]{36}$/,
@@ -102,6 +105,7 @@ describe("fetchCrowd", () => {
           {
             stage: 1,
             players: 3,
+            unhintedPlayers: 2,
             closeShare: 0.5,
           },
         ],
@@ -110,6 +114,7 @@ describe("fetchCrowd", () => {
     await expect(fetchCrowd(6, fetchImpl)).resolves.toEqual([
       {
         players: 3,
+        unhintedPlayers: 2,
         closeShare: 0.5,
         percentile: null,
       },

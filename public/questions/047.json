@@ -17,7 +17,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "1000 / m"
+      "formula": "1000 / m",
+      "hints": {
+        "setup": "Divide the weight of the bag by the weight of a grain, with both in grams."
+      }
     },
     {
       "id": "pairs-in-a-room-of-23",
@@ -35,7 +38,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "n * (n - 1) / 2"
+      "formula": "n * (n - 1) / 2",
+      "hints": {
+        "setup": "Multiply the number of people by the number each one can pair up with, which is everyone but themselves. Halve it, because that counts each pair twice."
+      }
     },
     {
       "id": "bowling-ball-to-the-pins",
@@ -60,7 +66,19 @@
           "source": "International foot, 1959"
         }
       ],
-      "formula": "lane * ft / (30 / 3.6) * 1000"
+      "formula": "lane * ft / (30 / 3.6) * 1000",
+      "hints": {
+        "term": "The foul line is where a bowler must stop, and the head pin is the one at the front. A millisecond is a thousandth of a second.",
+        "numbers": {
+          "factors": ["lane"],
+          "conversions": [
+            "1 second = 1,000 milliseconds",
+            "1 m/s = 3.6 km/h",
+            "1 foot = 0.3048 m"
+          ]
+        },
+        "setup": "Turn the speed into meters per second and the length of the lane into meters, then divide the length by the speed. Count the answer in thousandths of a second."
+      }
     },
     {
       "id": "length-of-a-two-second-pendulum",
@@ -72,13 +90,21 @@
       "factors": [
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
         }
       ],
-      "formula": "g * (2 / (2 * 3.14159265)) ^ 2 * 1000"
+      "formula": "g * (2 / (2 * 3.14159265)) ^ 2 * 1000",
+      "hints": {
+        "term": "A pendulum is a weight hanging so it can swing freely.",
+        "numbers": {
+          "factors": ["g"],
+          "conversions": []
+        },
+        "setup": "Divide the swing time by two pi, square it, and multiply by gravity. That gives meters, so turn them into millimeters."
+      }
     },
     {
       "id": "moons-escape-speed",
@@ -103,7 +129,15 @@
           "source": "NASA Moon Fact Sheet"
         }
       ],
-      "formula": "(2 * gm / r) ^ 0.5 * 3600"
+      "formula": "(2 * gm / r) ^ 0.5 * 3600",
+      "hints": {
+        "term": "To escape means to coast away forever without falling back.",
+        "numbers": {
+          "factors": ["gm", "r"],
+          "conversions": []
+        },
+        "setup": "Multiply the Moon’s mass by the gravitational constant, double it, divide by the Moon’s radius, and take the square root. Then turn the speed per second into an hourly one."
+      }
     }
   ]
 }

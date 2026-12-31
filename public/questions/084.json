@@ -24,7 +24,10 @@
           "source": "Standard 12-hour clock"
         }
       ],
-      "formula": "m - h"
+      "formula": "m - h",
+      "hints": {
+        "setup": "Compare how many times each hand goes around in a day. The minute hand catches the other once for every extra turn it makes."
+      }
     },
     {
       "id": "potatoes-left-to-dry",
@@ -32,7 +35,7 @@
       "prompt": "You have 100 kg of potatoes that are 99% water. They dry out until they are 98% water. How many kilograms do they weigh now?",
       "unit": "kg",
       "rounding": "round",
-      "roundingNote": "Exact: the 1 kg that isn’t water is now 2% of the weight.",
+      "roundingNote": "Exact.",
       "factors": [
         {
           "key": "a",
@@ -49,7 +52,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "100 * (1 - a) / (1 - b)"
+      "formula": "100 * (1 - a) / (1 - b)",
+      "hints": {
+        "setup": "The part that isn’t water never changes. Work out its weight at the start, then see what total would make it the share it is at the end."
+      }
     },
     {
       "id": "kilometers-in-a-tour-stage",
@@ -74,7 +80,11 @@
           "source": "Tour de France, standard format"
         }
       ],
-      "formula": "d / s"
+      "formula": "d / s",
+      "hints": {
+        "term": "The Tour de France is a bicycle race around France. A stage is a day’s racing.",
+        "setup": "Divide the distance by the number of stages."
+      }
     },
     {
       "id": "cars-in-a-traffic-jam",
@@ -92,7 +102,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "3 * 5000 / c"
+      "formula": "3 * 5000 / c",
+      "hints": {
+        "setup": "Divide the length of the jam by the space each car takes to fill one lane, with both in meters. Then multiply by the lanes."
+      }
     },
     {
       "id": "a-slow-drive-on-mars",
@@ -110,7 +123,10 @@
           "source": "NASA Mars Science Laboratory"
         }
       ],
-      "formula": "50 * 100 / v / 60"
+      "formula": "50 * 100 / v / 60",
+      "hints": {
+        "setup": "Turn the distance into centimeters and divide by the speed. Then turn seconds into minutes."
+      }
     }
   ]
 }

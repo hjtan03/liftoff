@@ -17,7 +17,14 @@
           "source": "US Mint specifications"
         }
       ],
-      "formula": "10000 * w / 1000"
+      "formula": "10000 * w / 1000",
+      "hints": {
+        "numbers": {
+          "factors": ["w"],
+          "conversions": []
+        },
+        "setup": "Work out how many pennies make up the money, multiply by the weight of one, and turn grams into kilograms."
+      }
     },
     {
       "id": "pixel-density-of-a-phone",
@@ -35,7 +42,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "(2532 ^ 2 + 1170 ^ 2) ^ 0.5 / diag"
+      "formula": "(2532 ^ 2 + 1170 ^ 2) ^ 0.5 / diag",
+      "hints": {
+        "term": "Pixels per inch says how tightly a screen’s dots are packed.",
+        "setup": "The screen’s diagonal in pixels comes from its sides: square them, add them, take the square root. Divide that by the diagonal in inches."
+      }
     },
     {
       "id": "soccer-pitches-in-a-square-km",
@@ -60,7 +71,15 @@
           "source": "FIFA recommended size"
         }
       ],
-      "formula": "1000000 / (l * w)"
+      "formula": "1000000 / (l * w)",
+      "hints": {
+        "term": "A pitch is the field soccer is played on.",
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 km² = 1,000,000 m²"]
+        },
+        "setup": "Work out the area of one pitch, then see how many times it goes into a square kilometer."
+      }
     },
     {
       "id": "km-walked-in-a-year-of-10000-steps",
@@ -78,7 +97,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "10000 * step * 365 / 1000"
+      "formula": "10000 * step * 365 / 1000",
+      "hints": {
+        "term": "A common year is any year that isn’t a leap year.",
+        "setup": "Multiply the steps by the length of each and by the days in a year. Then turn meters into kilometers."
+      }
     },
     {
       "id": "sunlight-that-reaches-earth",
@@ -103,7 +126,15 @@
           "source": "IUGG mean radius"
         }
       ],
-      "formula": "s * 3.14159265 * r ^ 2 / 1000000000000000"
+      "formula": "s * 3.14159265 * r ^ 2 / 1000000000000000",
+      "hints": {
+        "term": "A petawatt is an enormous unit of power, and a watt is the unit on a light bulb.",
+        "numbers": {
+          "factors": ["r"],
+          "conversions": []
+        },
+        "setup": "Earth catches as much sunlight as a flat disk of its own width would. That disk’s area is pi times Earth’s radius squared: multiply it by the sunlight on each square meter."
+      }
     }
   ]
 }

@@ -3,7 +3,7 @@ import { GAME_NAME, SITE_URL } from "../brand";
 import { formatDistance, stopReached } from "../game/journey";
 import { formatNumber } from "../game/numbers";
 import type { Streak } from "../game/progress";
-import { maxTotalPoints } from "../game/scoring";
+import { emojiGrid, HINT_MARK, maxTotalPoints } from "../game/scoring";
 import type { StageResult } from "../game/state";
 import type { LoadedQuestion } from "../questions/source";
 import { launchNumberAt } from "../questions/schedule";
@@ -39,8 +39,7 @@ export function LaunchReport({
   );
   const maxPoints = maxTotalPoints(questions.length);
   const destination = stopReached(totalPoints, maxPoints);
-  const emojiGrid = stageResults.map((result) => result.emoji).join("");
-  const shareText = `🚀 ${GAME_NAME} #${launchNumber} ${emojiGrid}\nReached ${destination.name} · ${formatNumber(totalPoints)} / ${formatNumber(maxPoints)} fuel\n${SITE_URL}`;
+  const shareText = `🚀 ${GAME_NAME} #${launchNumber} ${emojiGrid(stageResults)}\nReached ${destination.name} · ${formatNumber(totalPoints)} / ${formatNumber(maxPoints)} fuel\n${SITE_URL}`;
 
   const [copyStatus, setCopyStatus] = useState("");
   const shareRef = useRef<HTMLPreElement>(null);
@@ -95,7 +94,14 @@ export function LaunchReport({
                 <li key={index}>
                   <span aria-hidden="true">{result.emoji}</span>
                   <span>{questions[index].prompt}</span>
-                  <span className="pt">+{formatNumber(result.points)}</span>
+                  <span className="pt">
+                    {result.hints.length > 0 && (
+                      <span role="img" aria-label="With hints:">
+                        {HINT_MARK}{" "}
+                      </span>
+                    )}
+                    +{formatNumber(result.points)}
+                  </span>
                 </li>
               ))}
             </ol>
@@ -117,7 +123,8 @@ export function LaunchReport({
             </div>
             <p className="note">
               🎯 exact · 🟢 within 10% · 🟡 within 50% · 🟠 within 3× · 🔴
-              further. A new launch arrives at midnight Eastern.
+              further · {HINT_MARK} with a hint. A new launch arrives at
+              midnight Eastern.
               {streak && launchNumberAt(new Date()) >= 2 ? (
                 <>
                   {" "}

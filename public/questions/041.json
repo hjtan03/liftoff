@@ -24,7 +24,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "a * v / 60"
+      "formula": "a * v / 60",
+      "hints": {
+        "term": "A circuit is one loop of a home’s wiring, protected by its own breaker. Amps measure the flow of electricity, and volts the push behind it.",
+        "setup": "Multiply the amps by the volts to get the watts the circuit can supply, then divide by the watts of one bulb."
+      }
     },
     {
       "id": "odds-of-a-yahtzee",
@@ -42,7 +46,11 @@
           "source": "Standard six-sided die"
         }
       ],
-      "formula": "f ^ 5 / f"
+      "formula": "f ^ 5 / f",
+      "hints": {
+        "term": "Yahtzee is a dice game, and also the name of its best roll.",
+        "setup": "The first die can land on anything, and each of the others has to match it. Start with the faces on a die for the second one, and multiply by them again for each die after that."
+      }
     },
     {
       "id": "slapshot-from-the-blue-line",
@@ -67,12 +75,24 @@
           "source": "International foot, 1959"
         }
       ],
-      "formula": "dist * ft / (160 / 3.6) * 1000"
+      "formula": "dist * ft / (160 / 3.6) * 1000",
+      "hints": {
+        "term": "A slapshot is hockey’s hardest shot. A millisecond is a thousandth of a second.",
+        "numbers": {
+          "factors": [],
+          "conversions": [
+            "1 second = 1,000 milliseconds",
+            "1 m/s = 3.6 km/h",
+            "1 foot = 0.3048 m"
+          ]
+        },
+        "setup": "Turn the speed into meters per second and the distance into meters, then divide the distance by the speed. Count the answer in thousandths of a second."
+      }
     },
     {
       "id": "water-that-weighs-as-much-as-the-sky",
       "category": "Science",
-      "prompt": "How many centimeters of fresh water press down as hard as the whole atmosphere at sea level?",
+      "prompt": "How many centimeters deep must fresh water be to press down as hard as the air does at sea level?",
       "unit": "cm",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest centimeter.",
@@ -93,13 +113,20 @@
         },
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
         }
       ],
-      "formula": "p / (rho * g) * 100"
+      "formula": "p / (rho * g) * 100",
+      "hints": {
+        "numbers": {
+          "factors": ["p", "rho", "g"],
+          "conversions": []
+        },
+        "setup": "Water’s pressure is its density times gravity times its depth. So divide the air pressure by the density and by gravity, then turn meters into centimeters."
+      }
     },
     {
       "id": "bathroom-scale-on-jupiter",
@@ -111,7 +138,7 @@
       "factors": [
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
@@ -124,7 +151,15 @@
           "source": "NASA Jupiter Fact Sheet"
         }
       ],
-      "formula": "70 * gj / g"
+      "formula": "70 * gj / g",
+      "hints": {
+        "term": "Jupiter has no solid ground, so the tops of its clouds stand in for a surface.",
+        "numbers": {
+          "factors": ["g", "gj"],
+          "conversions": []
+        },
+        "setup": "The scale reads your weight as if you were on Earth. Multiply the reading by Jupiter’s gravity and divide by Earth’s."
+      }
     }
   ]
 }

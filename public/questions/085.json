@@ -24,7 +24,11 @@
           "source": "US EIA, average residential price, 2026"
         }
       ],
-      "formula": "w / 1000 * 4 * 365 * c"
+      "formula": "w / 1000 * 4 * 365 * c",
+      "hints": {
+        "term": "A kilowatt-hour is the unit on an electricity bill: the energy a 1,000 W heater uses in an hour. A common year is any year that isn’t a leap year.",
+        "setup": "Multiply the television’s watts by the hours it is on in a year and count in thousands. Then multiply by the price of a kilowatt-hour."
+      }
     },
     {
       "id": "performances-of-four-minutes-thirty-three",
@@ -42,7 +46,11 @@
           "source": "John Cage, 4′33″"
         }
       ],
-      "formula": "24 * 3600 / s"
+      "formula": "24 * 3600 / s",
+      "hints": {
+        "term": "John Cage was an American composer. In this piece the players make no sound at all.",
+        "setup": "Turn the length of the piece and the length of a day into seconds, then divide. Keep only the complete performances."
+      }
     },
     {
       "id": "a-loaded-barbell-in-pounds",
@@ -67,7 +75,14 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "(b + 6 * p) / 0.45359237"
+      "formula": "(b + 6 * p) / 0.45359237",
+      "hints": {
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 pound = 0.45359 kg"]
+        },
+        "setup": "Add up the bar and the plates on both ends, then turn kilograms into pounds."
+      }
     },
     {
       "id": "salt-from-the-sea",
@@ -85,19 +100,22 @@
           "source": "NOAA National Ocean Service"
         }
       ],
-      "formula": "1000 / s"
+      "formula": "1000 / s",
+      "hints": {
+        "setup": "Divide a kilogram by the salt in a liter, with both in grams."
+      }
     },
     {
       "id": "saturns-rings-as-paper",
       "category": "Space",
-      "prompt": "Saturn’s rings reach 282,000 km out but are only about 10 m thick. Shrunk until they are as thin as a 0.1 mm sheet of paper, how many meters out would they reach?",
+      "prompt": "Saturn’s rings are about 282,000 km across but only about 10 m thick. Shrunk until they are as thin as a 0.1 mm sheet of paper, how many meters across would they be?",
       "unit": "m",
       "rounding": "round",
-      "roundingNote": "Exact count.",
+      "roundingNote": "Exact.",
       "factors": [
         {
           "key": "w",
-          "label": "Reach of the rings",
+          "label": "Width of the rings",
           "unit": "km",
           "value": 282000,
           "source": "NASA Cassini mission"
@@ -110,7 +128,10 @@
           "source": "NASA Cassini mission"
         }
       ],
-      "formula": "w * 1000 / t * 0.1 / 1000"
+      "formula": "w * 1000 / t * 0.1 / 1000",
+      "hints": {
+        "setup": "Find how many times thinner the paper is than the rings, then shrink the rings’ width by the same amount."
+      }
     }
   ]
 }

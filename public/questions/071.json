@@ -24,7 +24,14 @@
           "source": "NIST Handbook 44"
         }
       ],
-      "formula": "c * t"
+      "formula": "c * t",
+      "hints": {
+        "numbers": {
+          "factors": ["c", "t"],
+          "conversions": []
+        },
+        "setup": "Multiply the teaspoons in a cup by the cups in a gallon."
+      }
     },
     {
       "id": "cans-of-cola-to-the-caffeine-limit",
@@ -49,7 +56,11 @@
           "source": "US FDA consumer guidance"
         }
       ],
-      "formula": "l / c"
+      "formula": "l / c",
+      "hints": {
+        "term": "The FDA is the US agency that oversees food and drugs.",
+        "setup": "Divide the daily limit by the caffeine in a can, and keep only the whole cans."
+      }
     },
     {
       "id": "left-turns-at-the-daytona-500",
@@ -74,12 +85,15 @@
           "source": "Daytona International Speedway"
         }
       ],
-      "formula": "l * t"
+      "formula": "l * t",
+      "hints": {
+        "setup": "Multiply the laps by the turns in each."
+      }
     },
     {
       "id": "humans-in-earths-last-day",
       "category": "Earth",
-      "prompt": "Squeeze Earth’s 4.54 billion years into a single day. How many seconds before midnight do humans turn up, 300,000 years ago?",
+      "prompt": "Squeeze Earth’s 4.54 billion years into a single day. Our species is 300,000 years old: how many seconds before midnight does it turn up?",
       "unit": "seconds",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest second.",
@@ -99,7 +113,10 @@
           "source": "Smithsonian Human Origins Program"
         }
       ],
-      "formula": "h / (e * 1000000000) * 86400"
+      "formula": "h / (e * 1000000000) * 86400",
+      "hints": {
+        "setup": "Work out what share of Earth’s history humans have been around for. Then take that share of the seconds in a day."
+      }
     },
     {
       "id": "counting-the-milky-way",
@@ -117,7 +134,10 @@
           "source": "NASA, low estimate"
         }
       ],
-      "formula": "s * 1000000000 / 86400 / 365.25"
+      "formula": "s * 1000000000 / 86400 / 365.25",
+      "hints": {
+        "setup": "Counting one a second, you need as many seconds as there are stars. Turn seconds into days, then days into years."
+      }
     }
   ]
 }

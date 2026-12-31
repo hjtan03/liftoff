@@ -24,7 +24,10 @@
           "source": "Brick Industry Association, modular brick"
         }
       ],
-      "formula": "(10 * 12 / l) * (8 * 12 / r * 3)"
+      "formula": "(10 * 12 / l) * (8 * 12 / r * 3)",
+      "hints": {
+        "setup": "Work out how many bricks fit along the wall and how many rows stack up its height. Multiply the two."
+      }
     },
     {
       "id": "bones-outside-hands-and-feet",
@@ -56,7 +59,10 @@
           "source": "Gray’s Anatomy"
         }
       ],
-      "formula": "b - 2 * h - 2 * f"
+      "formula": "b - 2 * h - 2 * f",
+      "hints": {
+        "setup": "Take the bones in both hands and both feet away from the total."
+      }
     },
     {
       "id": "a-wave-around-the-stadium",
@@ -74,7 +80,10 @@
           "source": "Farkas et al., Nature, 2002"
         }
       ],
-      "formula": "600 / v"
+      "formula": "600 / v",
+      "hints": {
+        "setup": "Divide the distance around the ring by the speed of the wave."
+      }
     },
     {
       "id": "weight-of-a-cloud",
@@ -92,7 +101,15 @@
           "source": "US Geological Survey Water Science School"
         }
       ],
-      "formula": "1000 ^ 3 * w / 1000000"
+      "formula": "1000 ^ 3 * w / 1000000",
+      "hints": {
+        "term": "A tonne is a metric ton, or a thousand kilograms.",
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 tonne = 1,000,000 g"]
+        },
+        "setup": "Work out the cloud’s volume in cubic meters and multiply by the water in each. Then turn grams into tonnes."
+      }
     },
     {
       "id": "skyscrapers-up-olympus-mons",
@@ -117,7 +134,10 @@
           "source": "Empire State Building fact sheet"
         }
       ],
-      "formula": "o * 1000 / e"
+      "formula": "o * 1000 / e",
+      "hints": {
+        "setup": "Turn the mountain’s height into meters, then divide by the height of the building."
+      }
     }
   ]
 }

@@ -31,7 +31,14 @@
           "source": "International pound, 1959"
         }
       ],
-      "formula": "55 * gal * kg * 1000 / lb"
+      "formula": "55 * gal * kg * 1000 / lb",
+      "hints": {
+        "numbers": {
+          "factors": ["gal", "kg", "lb"],
+          "conversions": []
+        },
+        "setup": "Turn the gallons into liters. A liter of water weighs a kilogram, so turn that many kilograms into pounds."
+      }
     },
     {
       "id": "megabytes-on-an-audio-cd",
@@ -63,7 +70,15 @@
           "source": "IEC 60908 (Red Book)"
         }
       ],
-      "formula": "hz * bits / 8 * 2 * min * 60 / 1000000"
+      "formula": "hz * bits / 8 * 2 * min * 60 / 1000000",
+      "hints": {
+        "term": "Raw audio is sound stored as a long list of measurements, called samples, taken many times a second.",
+        "numbers": {
+          "factors": ["hz", "bits", "min"],
+          "conversions": ["1 byte = 8 bits"]
+        },
+        "setup": "Multiply the samples in a second by the bytes in each sample, by the two stereo channels, and by the seconds in the CD’s playing time. Then count in megabytes."
+      }
     },
     {
       "id": "furlongs-in-a-marathon",
@@ -88,7 +103,15 @@
           "source": "World Athletics standard"
         }
       ],
-      "formula": "d * 1000000 / (f * 914.4)"
+      "formula": "d * 1000000 / (f * 914.4)",
+      "hints": {
+        "term": "A furlong is an old unit of distance, still used for horse races. It is much shorter than a mile.",
+        "numbers": {
+          "factors": ["f", "d"],
+          "conversions": ["1 yard = 0.9144 m"]
+        },
+        "setup": "Divide the length of a marathon by the length of a furlong, with both in the same unit."
+      }
     },
     {
       "id": "seconds-to-fall-from-the-top-of-everest",
@@ -107,13 +130,20 @@
         },
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
         }
       ],
-      "formula": "(2 * h / g) ^ 0.5"
+      "formula": "(2 * h / g) ^ 0.5",
+      "hints": {
+        "numbers": {
+          "factors": ["h", "g"],
+          "conversions": []
+        },
+        "setup": "Under steady gravity, the distance fallen is half of gravity times the time squared. So double the height, divide by gravity, and take the square root."
+      }
     },
     {
       "id": "seconds-in-a-lunar-cycle",
@@ -138,7 +168,14 @@
           "source": "SI day, 24 × 60 × 60"
         }
       ],
-      "formula": "m * s"
+      "formula": "m * s",
+      "hints": {
+        "numbers": {
+          "factors": ["m"],
+          "conversions": []
+        },
+        "setup": "Multiply the days from one new moon to the next by the seconds in a day. The days are not a whole number, so keep the decimals."
+      }
     }
   ]
 }

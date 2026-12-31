@@ -24,12 +24,19 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "lb / g"
+      "formula": "lb / g",
+      "hints": {
+        "numbers": {
+          "factors": ["lb"],
+          "conversions": []
+        },
+        "setup": "Turn the pound into grams, then divide by the beans in a cup."
+      }
     },
     {
       "id": "odds-of-a-royal-flush",
       "category": "Games",
-      "prompt": "There are 2,598,960 five-card poker hands and one royal flush in each of the four suits. A royal flush is a 1-in-how-many deal?",
+      "prompt": "There are 2,598,960 five-card poker hands, and only four are royal flushes, one in each suit. The chance of being dealt one is 1 in how many?",
       "unit": "hands",
       "rounding": "round",
       "roundingNote": "Exact count.",
@@ -42,19 +49,23 @@
           "source": "Standard 52-card deck"
         }
       ],
-      "formula": "2598960 / s"
+      "formula": "2598960 / s",
+      "hints": {
+        "term": "A royal flush is poker’s best hand: ace, king, queen, jack and ten, all in the same suit.",
+        "setup": "Divide all the hands by the number of them that are royal flushes."
+      }
     },
     {
       "id": "joules-to-top-out-a-boulder",
       "category": "Sport",
-      "prompt": "A 70 kg climber tops out a 4 m boulder problem. How many joules does lifting their body that high take?",
+      "prompt": "A 70 kg climber reaches the top of a 4 m boulder. How many joules does lifting their body that high take?",
       "unit": "J",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest joule.",
       "factors": [
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
@@ -67,7 +78,15 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "70 * g * h"
+      "formula": "70 * g * h",
+      "hints": {
+        "term": "A joule is a small unit of energy: about what it takes to lift an apple a meter.",
+        "numbers": {
+          "factors": ["g"],
+          "conversions": []
+        },
+        "setup": "The energy to lift something is its mass times gravity times the height."
+      }
     },
     {
       "id": "minutes-to-charge-an-ev",
@@ -92,7 +111,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "kwh / kw * 60"
+      "formula": "kwh / kw * 60",
+      "hints": {
+        "term": "Kilowatts say how fast energy flows, and kilowatt-hours how much of it there is.",
+        "setup": "Divide the battery’s size by the charger’s power to get hours, then turn them into minutes."
+      }
     },
     {
       "id": "earths-from-the-earth-to-the-sun",
@@ -104,7 +127,7 @@
       "factors": [
         {
           "key": "au",
-          "label": "Astronomical unit",
+          "label": "Average distance from Earth to the Sun",
           "unit": "km",
           "value": 149597870.7,
           "source": "IAU 2012 Resolution B2"
@@ -117,7 +140,14 @@
           "source": "IUGG mean radius × 2"
         }
       ],
-      "formula": "au / de"
+      "formula": "au / de",
+      "hints": {
+        "numbers": {
+          "factors": ["au", "de"],
+          "conversions": []
+        },
+        "setup": "Divide the distance to the Sun by the width of Earth."
+      }
     }
   ]
 }

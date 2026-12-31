@@ -2,22 +2,37 @@
   "id": "034",
   "questions": [
     {
-      "id": "minutes-to-roast-a-turkey",
+      "id": "sap-in-a-bottle-of-syrup",
       "category": "Food",
-      "prompt": "A common rule of thumb roasts a turkey 15 minutes per pound. How many minutes for a 16 lb bird?",
-      "unit": "minutes",
+      "prompt": "It takes about 40 gallons of maple sap to make one gallon of syrup. How many cups of sap go into a 12 fl oz bottle?",
+      "unit": "cups",
       "rounding": "round",
       "roundingNote": "Exact count.",
       "factors": [
         {
           "key": "r",
-          "label": "Roasting time",
-          "unit": "min/lb",
-          "value": 15,
-          "source": "Given in the question"
+          "label": "Sap for each gallon of syrup",
+          "unit": "gallons",
+          "value": 40,
+          "source": "Penn State Extension"
+        },
+        {
+          "key": "c",
+          "label": "Cup",
+          "unit": "fl oz",
+          "value": 8,
+          "source": "US customary units"
         }
       ],
-      "formula": "16 * r"
+      "formula": "12 * r / c",
+      "hints": {
+        "term": "Sap is the thin, slightly sweet liquid that runs from a tapped maple tree. It is boiled down into syrup.",
+        "numbers": {
+          "factors": ["c"],
+          "conversions": []
+        },
+        "setup": "Syrup needs the same number of times its own volume in sap, whatever the amount. Multiply the bottle by that number, then turn fluid ounces into cups."
+      }
     },
     {
       "id": "double-sixes-in-3600-rolls",
@@ -35,7 +50,10 @@
           "source": "Standard six-sided die"
         }
       ],
-      "formula": "3600 / (f * f)"
+      "formula": "3600 / (f * f)",
+      "hints": {
+        "setup": "Work out how many different ways a pair of dice can land. Just one of them is the double you want, so divide the rolls by that."
+      }
     },
     {
       "id": "volleyballs-along-the-net",
@@ -60,7 +78,15 @@
           "source": "FIVB Official Volleyball Rules (65–67 cm)"
         }
       ],
-      "formula": "w * 100 / (circ / 3.14159265)"
+      "formula": "w * 100 / (circ / 3.14159265)",
+      "hints": {
+        "term": "The sidelines are the long edges of the court, where the net ends.",
+        "numbers": {
+          "factors": ["w", "circ"],
+          "conversions": []
+        },
+        "setup": "Divide the ball’s circumference by pi to get its width. Then divide the width of the court by it, in the same unit."
+      }
     },
     {
       "id": "weight-of-the-atmosphere",
@@ -86,13 +112,24 @@
         },
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
         }
       ],
-      "formula": "p * 4 * 3.14159265 * r ^ 2 / g / 1000000000000000"
+      "formula": "p * 4 * 3.14159265 * r ^ 2 / g / 1000000000000000",
+      "hints": {
+        "term": "A tonne is a metric ton, or a thousand kilograms.",
+        "numbers": {
+          "factors": ["p", "r", "g"],
+          "conversions": [
+            "1 tonne = 1,000 kg",
+            "1 pascal (Pa) = 1 newton on every square meter"
+          ]
+        },
+        "setup": "Earth’s surface is four times pi times its radius squared. Multiply that by the air pressure to get the air’s weight as a force, divide by gravity to turn it into kilograms, then count it in trillions of tonnes."
+      }
     },
     {
       "id": "earths-escape-speed",
@@ -117,7 +154,15 @@
           "source": "IUGG mean radius"
         }
       ],
-      "formula": "(2 * gm / r) ^ 0.5 * 3600"
+      "formula": "(2 * gm / r) ^ 0.5 * 3600",
+      "hints": {
+        "term": "To escape means to coast away forever without falling back.",
+        "numbers": {
+          "factors": ["gm", "r"],
+          "conversions": []
+        },
+        "setup": "Multiply Earth’s mass by the gravitational constant, double it, divide by Earth’s radius, and take the square root. Then turn the speed per second into an hourly one."
+      }
     }
   ]
 }

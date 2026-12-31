@@ -2,35 +2,38 @@
   "id": "045",
   "questions": [
     {
-      "id": "dollar-bills-as-tall-as-a-person",
+      "id": "roses-for-valentines-day",
       "category": "Everyday",
-      "prompt": "How many dollar bills, stacked flat, make a pile as tall as a 6 ft person?",
-      "unit": "bills",
-      "rounding": "ceil",
-      "roundingNote": "Enough to reach the top (round up).",
+      "prompt": "Growers produce about 250 million roses for Valentine’s Day. If every stem is 50 cm long, how many kilometers would they stretch, laid end to end?",
+      "unit": "km",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
       "factors": [
         {
-          "key": "ft",
-          "label": "Foot",
-          "unit": "m",
-          "value": 0.3048,
-          "source": "International foot, 1959"
+          "key": "n",
+          "label": "Roses for Valentine’s Day",
+          "unit": "million",
+          "value": 250,
+          "source": "Society of American Florists"
         },
         {
-          "key": "bt",
-          "label": "Dollar bill thickness",
-          "unit": "mm",
-          "value": 0.11,
-          "source": "US Bureau of Engraving and Printing"
+          "key": "l",
+          "label": "Length of a stem",
+          "unit": "cm",
+          "value": 50,
+          "source": "Given in the question"
         }
       ],
-      "formula": "6 * ft * 1000 / bt"
+      "formula": "n * 1000000 * l / 100000",
+      "hints": {
+        "setup": "Multiply the number of roses by the length of a stem, then turn centimeters into kilometers."
+      }
     },
     {
       "id": "ten-heads-in-a-row",
       "category": "Games",
       "prompt": "Flipping a fair coin, the chance of 10 heads in a row is 1 in how many?",
-      "unit": "flips",
+      "unit": "tries",
       "rounding": "round",
       "roundingNote": "Exact count.",
       "factors": [
@@ -42,7 +45,10 @@
           "source": "A fair coin"
         }
       ],
-      "formula": "s ^ 10"
+      "formula": "s ^ 10",
+      "hints": {
+        "setup": "Every flip comes up heads half the time, so each head you need doubles the odds against you. Start from one and double it once for every flip."
+      }
     },
     {
       "id": "matches-in-a-grand-slam-draw",
@@ -60,7 +66,11 @@
           "source": "Grand Slam rules"
         }
       ],
-      "formula": "n - 1"
+      "formula": "n - 1",
+      "hints": {
+        "term": "The Grand Slams are the biggest tournaments in tennis. A draw is the bracket that sets who plays whom.",
+        "setup": "Every match knocks out exactly one player. Count how many have to lose before only the champion is left."
+      }
     },
     {
       "id": "eratosthenes-measures-the-earth",
@@ -85,7 +95,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "360 / ang * dist"
+      "formula": "360 / ang * dist",
+      "hints": {
+        "term": "Eratosthenes was a scholar in ancient Egypt who measured Earth from the angle of shadows. A circumference is the distance around a circle.",
+        "setup": "The Sun’s angle is the share of a full circle that lies between the two cities. Work out how many times it goes into a full circle, then multiply by the distance."
+      }
     },
     {
       "id": "orbital-speed-400-km-up",
@@ -110,7 +124,14 @@
           "source": "IUGG mean radius"
         }
       ],
-      "formula": "(gm / (r + 400)) ^ 0.5 * 3600"
+      "formula": "(gm / (r + 400)) ^ 0.5 * 3600",
+      "hints": {
+        "numbers": {
+          "factors": ["gm", "r"],
+          "conversions": []
+        },
+        "setup": "Multiply Earth’s mass by the gravitational constant, divide by the satellite’s distance from Earth’s center, and take the square root. Then turn the speed per second into an hourly one."
+      }
     }
   ]
 }

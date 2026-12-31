@@ -24,7 +24,14 @@
           "source": "US customary definition"
         }
       ],
-      "formula": "mi / l"
+      "formula": "mi / l",
+      "hints": {
+        "numbers": {
+          "factors": ["mi"],
+          "conversions": []
+        },
+        "setup": "Divide the feet in a mile by the length of a container."
+      }
     },
     {
       "id": "breaths-in-a-day",
@@ -42,12 +49,15 @@
           "source": "SI day"
         }
       ],
-      "formula": "12 * s / 60"
+      "formula": "12 * s / 60",
+      "hints": {
+        "setup": "Multiply the breaths in a minute by the minutes in a day."
+      }
     },
     {
       "id": "throw-line-to-the-bullseye",
       "category": "Sport",
-      "prompt": "How many centimeters is it in a straight line from the floor at the throw line to the bullseye?",
+      "prompt": "In darts, how many centimeters is it in a straight line from the floor at the throw line up to the bullseye?",
       "unit": "cm",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest centimeter.",
@@ -67,7 +77,15 @@
           "source": "WDF rules, 7 ft 9¼ in"
         }
       ],
-      "formula": "(h ^ 2 + d ^ 2) ^ 0.5 * 100"
+      "formula": "(h ^ 2 + d ^ 2) ^ 0.5 * 100",
+      "hints": {
+        "term": "The throw line is where a darts player has to stand. The bullseye is the center of the board.",
+        "numbers": {
+          "factors": ["h", "d"],
+          "conversions": []
+        },
+        "setup": "The height of the bullseye and the distance to the board are the short sides of a right triangle. Square them, add them, take the square root, and turn meters into centimeters."
+      }
     },
     {
       "id": "everest-in-burj-khalifas",
@@ -92,7 +110,15 @@
           "source": "CTBUH, architectural top"
         }
       ],
-      "formula": "h / b"
+      "formula": "h / b",
+      "hints": {
+        "term": "The Burj Khalifa in Dubai is the tallest building in the world.",
+        "numbers": {
+          "factors": ["h", "b"],
+          "conversions": []
+        },
+        "setup": "Divide the height of Everest by the height of the tower. A last, partial tower still counts, so round up."
+      }
     },
     {
       "id": "milliseconds-for-moonlight-to-reach-earth",
@@ -117,7 +143,15 @@
           "source": "SI definition"
         }
       ],
-      "formula": "d / c * 1000"
+      "formula": "d / c * 1000",
+      "hints": {
+        "term": "A millisecond is a thousandth of a second.",
+        "numbers": {
+          "factors": ["d", "c"],
+          "conversions": ["1 second = 1,000 milliseconds"]
+        },
+        "setup": "Divide the distance to the Moon by the speed of light, then count the answer in thousandths of a second."
+      }
     }
   ]
 }

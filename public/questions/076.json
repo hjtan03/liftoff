@@ -17,32 +17,38 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "1000 / (3.14159265 * d / 100)"
+      "formula": "1000 / (3.14159265 * d / 100)",
+      "hints": {
+        "setup": "Multiply the width of the tire by pi to get how far it rolls in a turn. Then divide a kilometer by that, in the same unit."
+      }
     },
     {
-      "id": "oven-in-celsius",
-      "category": "Food",
-      "prompt": "An American recipe says to bake at 350 °F. How many degrees Celsius is that?",
-      "unit": "°C",
+      "id": "hunting-for-a-four-leaf-clover",
+      "category": "Science",
+      "prompt": "On St. Patrick’s Day you go looking for a lucky clover. About one in 5,000 has four leaves. Checking one every 2 seconds, how many minutes does it take to check 5,000?",
+      "unit": "minutes",
       "rounding": "round",
-      "roundingNote": "Rounded to the nearest degree.",
+      "roundingNote": "Rounded to the nearest minute.",
       "factors": [
         {
-          "key": "f",
-          "label": "Oven temperature",
-          "unit": "°F",
-          "value": 350,
-          "source": "Given in the question"
+          "key": "n",
+          "label": "Clovers for each four-leaf one",
+          "unit": "clovers",
+          "value": 5000,
+          "source": "Share the Luck survey of 5.7 million clovers, 2017"
         },
         {
-          "key": "z",
-          "label": "Freezing point of water",
-          "unit": "°F",
-          "value": 32,
-          "source": "Fahrenheit scale"
+          "key": "t",
+          "label": "Time to check one",
+          "unit": "s",
+          "value": 2,
+          "source": "Given in the question"
         }
       ],
-      "formula": "(f - z) * 5 / 9"
+      "formula": "n * t / 60",
+      "hints": {
+        "setup": "Multiply the clovers by the seconds each takes, then turn seconds into minutes."
+      }
     },
     {
       "id": "speed-down-the-lauberhorn",
@@ -67,7 +73,15 @@
           "source": "Lauberhorn Races, January 2025"
         }
       ],
-      "formula": "d / t * 3.6"
+      "formula": "d / t * 3.6",
+      "hints": {
+        "term": "The Lauberhorn, in Switzerland, is the longest downhill race on skiing’s World Cup tour.",
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 m/s = 3.6 km/h"]
+        },
+        "setup": "Turn the time into seconds and divide the distance by it. Then turn meters per second into kilometers per hour."
+      }
     },
     {
       "id": "walking-the-great-wall",
@@ -85,7 +99,10 @@
           "source": "China’s National Cultural Heritage Administration, 2012"
         }
       ],
-      "formula": "w / 25"
+      "formula": "w / 25",
+      "hints": {
+        "setup": "Divide the length of the walls by the distance walked in a day."
+      }
     },
     {
       "id": "parker-solar-probe-in-a-second",
@@ -103,7 +120,11 @@
           "source": "NASA, December 2024"
         }
       ],
-      "formula": "v / 3600"
+      "formula": "v / 3600",
+      "hints": {
+        "term": "A space probe is a robotic spacecraft. This one studies the Sun by flying close to it.",
+        "setup": "Divide the hourly speed by the number of seconds in an hour."
+      }
     }
   ]
 }

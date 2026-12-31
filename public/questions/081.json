@@ -4,10 +4,10 @@
     {
       "id": "birthdays-on-a-leap-day",
       "category": "Calendar",
-      "prompt": "Someone is born on February 29, 2000. How many times will February 29 come round on their birthday through 2080?",
+      "prompt": "Someone is born on February 29, 2000. How many birthdays that fall on February 29 will they have had by the end of 2080?",
       "unit": "birthdays",
       "rounding": "round",
-      "roundingNote": "Exact count: every year from 2004 to 2080 that divides by 4.",
+      "roundingNote": "Exact count.",
       "factors": [
         {
           "key": "y",
@@ -17,7 +17,10 @@
           "source": "Gregorian calendar"
         }
       ],
-      "formula": "(2080 - 2000) / y"
+      "formula": "(2080 - 2000) / y",
+      "hints": {
+        "setup": "Count the years between the two dates, then divide by the years between leap days."
+      }
     },
     {
       "id": "laps-of-a-red-blood-cell",
@@ -42,7 +45,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "d * 24 * 60 * l"
+      "formula": "d * 24 * 60 * l",
+      "hints": {
+        "setup": "One lap takes a minute, so count the minutes in the cell’s whole life."
+      }
     },
     {
       "id": "speed-up-a-climbing-wall",
@@ -67,7 +73,14 @@
           "source": "Paris 2024 Olympic results"
         }
       ],
-      "formula": "h / t * 3.6"
+      "formula": "h / t * 3.6",
+      "hints": {
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 m/s = 3.6 km/h"]
+        },
+        "setup": "Divide the height by the time to get meters per second, then turn that into kilometers per hour."
+      }
     },
     {
       "id": "bamboo-growing-by-the-hour",
@@ -85,7 +98,10 @@
           "source": "Guinness World Records"
         }
       ],
-      "formula": "b * 10 / 24"
+      "formula": "b * 10 / 24",
+      "hints": {
+        "setup": "Turn the centimeters into millimeters, then divide by the hours in a day."
+      }
     },
     {
       "id": "space-dust-in-a-year",
@@ -103,7 +119,11 @@
           "source": "NASA Meteors and Meteorites"
         }
       ],
-      "formula": "m * 365"
+      "formula": "m * 365",
+      "hints": {
+        "term": "A tonne is a metric ton, or a thousand kilograms. A common year is any year that isn’t a leap year.",
+        "setup": "Multiply the tonnes in a day by the days in a year."
+      }
     }
   ]
 }

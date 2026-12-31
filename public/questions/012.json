@@ -24,7 +24,14 @@
           "source": "International pound, 1959"
         }
       ],
-      "formula": "16 * lb / g"
+      "formula": "16 * lb / g",
+      "hints": {
+        "numbers": {
+          "factors": ["g", "lb"],
+          "conversions": []
+        },
+        "setup": "Turn the ball’s weight into grams, then divide by the weight of a penny."
+      }
     },
     {
       "id": "hours-asleep-in-eighty-years",
@@ -42,7 +49,14 @@
           "source": "Julian year, IAU"
         }
       ],
-      "formula": "8 * y * 80"
+      "formula": "8 * y * 80",
+      "hints": {
+        "numbers": {
+          "factors": ["y"],
+          "conversions": []
+        },
+        "setup": "Multiply the hours of sleep in a night by the days in an average year, then by the years. An average year is slightly longer than a normal one because of leap years."
+      }
     },
     {
       "id": "golf-balls-to-match-a-shot-put",
@@ -67,7 +81,15 @@
           "source": "World Athletics rules"
         }
       ],
-      "formula": "kg * 1000 / g"
+      "formula": "kg * 1000 / g",
+      "hints": {
+        "term": "A shot put is the heavy metal ball thrown in track and field.",
+        "numbers": {
+          "factors": ["g", "kg"],
+          "conversions": []
+        },
+        "setup": "Divide the weight of the shot put by the weight of a golf ball, with both in grams."
+      }
     },
     {
       "id": "square-km-of-ocean",
@@ -85,7 +107,14 @@
           "source": "IUGG mean radius"
         }
       ],
-      "formula": "4 * 3.14159265 * r ^ 2 * 0.71 / 1000000"
+      "formula": "4 * 3.14159265 * r ^ 2 * 0.71 / 1000000",
+      "hints": {
+        "numbers": {
+          "factors": ["r"],
+          "conversions": []
+        },
+        "setup": "A sphere’s surface is four times pi times its radius squared. Work that out for Earth, then take the ocean’s share, counted in millions."
+      }
     },
     {
       "id": "how-many-times-farther-the-sun-is-than-the-moon",
@@ -97,7 +126,7 @@
       "factors": [
         {
           "key": "au",
-          "label": "Astronomical unit",
+          "label": "Average distance from Earth to the Sun",
           "unit": "km",
           "value": 149597870.7,
           "source": "IAU 2012 definition"
@@ -110,7 +139,14 @@
           "source": "NASA"
         }
       ],
-      "formula": "au / d"
+      "formula": "au / d",
+      "hints": {
+        "numbers": {
+          "factors": ["au", "d"],
+          "conversions": []
+        },
+        "setup": "Divide the distance to the Sun by the distance to the Moon."
+      }
     }
   ]
 }

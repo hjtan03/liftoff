@@ -17,7 +17,10 @@
           "source": "US Fair Labor Standards Act, hours before overtime"
         }
       ],
-      "formula": "w * 50 * 40"
+      "formula": "w * 50 * 40",
+      "hints": {
+        "setup": "Multiply the hours in a week by the working weeks in a year, then by the years."
+      }
     },
     {
       "id": "mastermind-codes",
@@ -42,32 +45,43 @@
           "source": "Mastermind, original rules"
         }
       ],
-      "formula": "c ^ p"
+      "formula": "c ^ p",
+      "hints": {
+        "term": "Mastermind is a board game of working out a hidden row of colored pegs.",
+        "setup": "Each peg can be any color, whatever the others are. Start with the number of colors, and multiply by it again for every further peg."
+      }
     },
     {
-      "id": "outs-in-a-baseball-game",
+      "id": "the-april-fools-fastball",
       "category": "Sport",
-      "prompt": "A full baseball game is nine innings, and each team gets three outs in each. How many outs is that in all?",
-      "unit": "outs",
+      "prompt": "For April Fools’ Day 1985, Sports Illustrated made up a pitcher who could throw 168 miles an hour. How many feet a second is that?",
+      "unit": "ft/s",
       "rounding": "round",
-      "roundingNote": "Exact count.",
+      "roundingNote": "Rounded to the nearest foot per second.",
       "factors": [
         {
-          "key": "i",
-          "label": "Innings",
-          "unit": "innings",
-          "value": 9,
-          "source": "Official Baseball Rules"
+          "key": "v",
+          "label": "The made-up fastball",
+          "unit": "mph",
+          "value": 168,
+          "source": "Sports Illustrated, April 1, 1985"
         },
         {
-          "key": "o",
-          "label": "Outs per team per inning",
-          "unit": "outs",
-          "value": 3,
-          "source": "Official Baseball Rules"
+          "key": "mi",
+          "label": "Mile",
+          "unit": "ft",
+          "value": 5280,
+          "source": "US customary units"
         }
       ],
-      "formula": "i * 2 * o"
+      "formula": "v * mi / 3600",
+      "hints": {
+        "numbers": {
+          "factors": ["mi"],
+          "conversions": []
+        },
+        "setup": "Turn the miles into feet, then divide by the seconds in an hour."
+      }
     },
     {
       "id": "ice-above-the-water",
@@ -85,7 +99,10 @@
           "source": "CRC Handbook, ice at 0 °C"
         }
       ],
-      "formula": "100 * (1 - i / 1)"
+      "formula": "100 * (1 - i / 1)",
+      "hints": {
+        "setup": "Floating ice pushes aside its own weight of water, so the share underwater is the ice’s density divided by the water’s. The rest is above."
+      }
     },
     {
       "id": "speeding-up-to-orbit",
@@ -110,7 +127,10 @@
           "source": "NASA Space Shuttle facts"
         }
       ],
-      "formula": "v / (t * 60)"
+      "formula": "v / (t * 60)",
+      "hints": {
+        "setup": "Turn the minutes into seconds, then divide the final speed by them."
+      }
     }
   ]
 }

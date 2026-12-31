@@ -24,7 +24,14 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "n * l * 25.4 / 1000"
+      "formula": "n * l * 25.4 / 1000",
+      "hints": {
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 inch = 25.4 mm"]
+        },
+        "setup": "Multiply the sheets by the length of each to get inches, then turn them into meters."
+      }
     },
     {
       "id": "days-in-the-longest-concert",
@@ -49,7 +56,15 @@
           "source": "Gregorian calendar"
         }
       ],
-      "formula": "y * d"
+      "formula": "y * d",
+      "hints": {
+        "term": "John Cage was an American composer known for unusual experiments. An organ can hold a note for as long as a key stays down.",
+        "numbers": {
+          "factors": ["d"],
+          "conversions": []
+        },
+        "setup": "Count the years from start to end, then multiply by the days in an average year, which allows for leap years."
+      }
     },
     {
       "id": "minutes-in-a-title-fight",
@@ -74,7 +89,11 @@
           "source": "WBC championship rules"
         }
       ],
-      "formula": "r * m + (r - 1)"
+      "formula": "r * m + (r - 1)",
+      "hints": {
+        "term": "To go the distance means to fight every round, with no knockout.",
+        "setup": "Multiply the rounds by their length. Then add the rests: there is one between each round and the next, but none after the last."
+      }
     },
     {
       "id": "under-the-english-channel",
@@ -99,7 +118,11 @@
           "source": "Eurostar"
         }
       ],
-      "formula": "l / v * 60"
+      "formula": "l / v * 60",
+      "hints": {
+        "term": "The Channel Tunnel runs under the sea between England and France.",
+        "setup": "Divide the length of the tunnel by the speed to get hours, then turn them into minutes."
+      }
     },
     {
       "id": "crossing-to-the-webb-telescope",
@@ -117,7 +140,10 @@
           "source": "NASA Webb Mission"
         }
       ],
-      "formula": "d * 1000000 / 900 / 24 / 7"
+      "formula": "d * 1000000 / 900 / 24 / 7",
+      "hints": {
+        "setup": "Divide the distance by the airliner’s speed to get hours. Then turn hours into days, and days into weeks."
+      }
     }
   ]
 }

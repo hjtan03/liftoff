@@ -17,7 +17,15 @@
           "source": "US Energy Policy Act of 1992"
         }
       ],
-      "formula": "10 * f * 365"
+      "formula": "10 * f * 365",
+      "hints": {
+        "term": "A common year is any year that isn’t a leap year.",
+        "numbers": {
+          "factors": ["f"],
+          "conversions": []
+        },
+        "setup": "Multiply the water used in a minute by the minutes in the shower, then by the days in a year."
+      }
     },
     {
       "id": "rgb-colors",
@@ -35,7 +43,10 @@
           "source": "24-bit color, 8 bits per channel"
         }
       ],
-      "formula": "l ^ 3"
+      "formula": "l ^ 3",
+      "hints": {
+        "setup": "Any level of red can go with any level of green and any of blue. Multiply the levels of the three together."
+      }
     },
     {
       "id": "height-of-a-step-in-the-empire-state",
@@ -60,7 +71,10 @@
           "source": "Empire State Building Run-Up"
         }
       ],
-      "formula": "h * 1000 / n"
+      "formula": "h * 1000 / n",
+      "hints": {
+        "setup": "Divide the height by the number of steps, then turn meters into millimeters."
+      }
     },
     {
       "id": "gas-money-coast-to-coast",
@@ -85,7 +99,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "2800 / m * p"
+      "formula": "2800 / m * p",
+      "hints": {
+        "setup": "Divide the miles by the miles per gallon to get the gallons, then multiply by the price of a gallon."
+      }
     },
     {
       "id": "hours-between-sunrises-on-venus",
@@ -103,7 +120,10 @@
           "source": "NASA Venus Fact Sheet"
         }
       ],
-      "formula": "v * 24"
+      "formula": "v * 24",
+      "hints": {
+        "setup": "Multiply the Earth days by the hours in a day."
+      }
     }
   ]
 }

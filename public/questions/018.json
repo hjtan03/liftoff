@@ -24,7 +24,14 @@
           "source": "EU and US standard fill"
         }
       ],
-      "formula": "55 * gal * 1000 / ml"
+      "formula": "55 * gal * 1000 / ml",
+      "hints": {
+        "numbers": {
+          "factors": ["gal", "ml"],
+          "conversions": []
+        },
+        "setup": "Turn the drum’s gallons into milliliters, then divide by what a bottle holds."
+      }
     },
     {
       "id": "turns-of-an-lp-side",
@@ -42,12 +49,20 @@
           "source": "RIAA standard, 33⅓ rpm"
         }
       ],
-      "formula": "rpm * 22"
+      "formula": "rpm * 22",
+      "hints": {
+        "term": "An LP is a full-size vinyl record.",
+        "numbers": {
+          "factors": ["rpm"],
+          "conversions": []
+        },
+        "setup": "Multiply the turns the record makes in a minute by the minutes it plays."
+      }
     },
     {
       "id": "cds-down-a-bowling-lane",
       "category": "Sport",
-      "prompt": "How many CDs, edge to edge, reach from the foul line to the head pin?",
+      "prompt": "How many CDs, edge to edge, reach down a bowling lane from the foul line to the head pin?",
       "unit": "CDs",
       "rounding": "ceil",
       "roundingNote": "Enough to reach the pin (round up).",
@@ -67,7 +82,15 @@
           "source": "USBC lane specifications"
         }
       ],
-      "formula": "ft * 304.8 / mm"
+      "formula": "ft * 304.8 / mm",
+      "hints": {
+        "term": "The foul line is where a bowler must stop. The head pin is the one at the front.",
+        "numbers": {
+          "factors": ["mm", "ft"],
+          "conversions": ["1 foot = 304.8 mm"]
+        },
+        "setup": "Divide the length of the lane by the width of a CD, with both in the same unit."
+      }
     },
     {
       "id": "everest-on-a-globe",
@@ -92,12 +115,20 @@
           "source": "IUGG mean radius"
         }
       ],
-      "formula": "h / (2 * r * 1000) * 300000"
+      "formula": "h / (2 * r * 1000) * 300000",
+      "hints": {
+        "term": "A micrometer is a millionth of a meter, or a thousandth of a millimeter.",
+        "numbers": {
+          "factors": ["h", "r"],
+          "conversions": ["1 cm = 10,000 µm"]
+        },
+        "setup": "Find what fraction of Earth’s width Everest’s height is, then take the same fraction of the globe’s width."
+      }
     },
     {
       "id": "earths-across-jupiter",
       "category": "Space",
-      "prompt": "How many Earths, side by side, span Jupiter’s equatorial diameter?",
+      "prompt": "How many Earths, side by side, fit across Jupiter at its equator?",
       "unit": "Earths",
       "rounding": "floor",
       "roundingNote": "Complete Earths only (round down).",
@@ -117,7 +148,15 @@
           "source": "IUGG mean radius"
         }
       ],
-      "formula": "j / r"
+      "formula": "j / r",
+      "hints": {
+        "term": "The equatorial diameter is the width across the equator. Jupiter bulges there.",
+        "numbers": {
+          "factors": ["j", "r"],
+          "conversions": []
+        },
+        "setup": "Divide Jupiter’s radius by Earth’s, and keep only the whole Earths."
+      }
     }
   ]
 }

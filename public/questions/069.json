@@ -31,7 +31,14 @@
           "source": "ISO 668, 8 ft 6 in"
         }
       ],
-      "formula": "l * w * h * 304.8 ^ 3 / 1000000000"
+      "formula": "l * w * h * 304.8 ^ 3 / 1000000000",
+      "hints": {
+        "numbers": {
+          "factors": ["w", "h"],
+          "conversions": ["1 foot = 0.3048 m"]
+        },
+        "setup": "Turn the container’s length, width and height into meters, then multiply them."
+      }
     },
     {
       "id": "outcomes-of-a-five-dice-roll",
@@ -49,7 +56,10 @@
           "source": "Standard cubic die"
         }
       ],
-      "formula": "f ^ 5"
+      "formula": "f ^ 5",
+      "hints": {
+        "setup": "Each die can land on any face, whatever the others do. Start with the number of faces on a die, and multiply by it again for every further die."
+      }
     },
     {
       "id": "dollar-bills-down-a-football-field",
@@ -74,7 +84,14 @@
           "source": "NFL rulebook"
         }
       ],
-      "formula": "ft * 12 / in"
+      "formula": "ft * 12 / in",
+      "hints": {
+        "numbers": {
+          "factors": ["in", "ft"],
+          "conversions": []
+        },
+        "setup": "Turn the length of the field into inches, then divide by the length of a bill."
+      }
     },
     {
       "id": "seconds-for-a-kettle-to-boil-a-liter",
@@ -92,7 +109,18 @@
           "source": "Thermochemical; warms 1 kg of water by 1 °C"
         }
       ],
-      "formula": "80 * kcal / 1000"
+      "formula": "80 * kcal / 1000",
+      "hints": {
+        "term": "A watt is a rate of using energy: one joule every second. A joule is a small unit of energy, far smaller than a food Calorie.",
+        "numbers": {
+          "factors": ["kcal"],
+          "conversions": [
+            "1 watt = 1 joule every second",
+            "1 food Calorie warms 1 liter of water by 1 °C"
+          ]
+        },
+        "setup": "Heating a liter of water by a degree Celsius takes about one food Calorie. Turn all the degrees’ worth into joules, then divide by the kettle’s power."
+      }
     },
     {
       "id": "seconds-for-sunlight-to-reach-earth",
@@ -104,7 +132,7 @@
       "factors": [
         {
           "key": "au",
-          "label": "Astronomical unit",
+          "label": "Average distance from Earth to the Sun",
           "unit": "km",
           "value": 149597870.7,
           "source": "IAU 2012 definition"
@@ -117,7 +145,14 @@
           "source": "SI definition"
         }
       ],
-      "formula": "au / c"
+      "formula": "au / c",
+      "hints": {
+        "numbers": {
+          "factors": ["au", "c"],
+          "conversions": []
+        },
+        "setup": "Divide the distance to the Sun by the speed of light."
+      }
     }
   ]
 }

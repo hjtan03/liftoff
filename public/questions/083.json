@@ -31,15 +31,18 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "s * p * f"
+      "formula": "s * p * f",
+      "hints": {
+        "setup": "Any shirt can go with any pants and any shoes. Multiply the three numbers together."
+      }
     },
     {
       "id": "moves-in-the-tower-of-hanoi",
       "category": "Games",
-      "prompt": "In the Tower of Hanoi you move a stack of disks one at a time, never a bigger one onto a smaller. Each extra disk doubles the moves and adds one. How many moves does an 8-disk tower take?",
+      "prompt": "In the Tower of Hanoi you move a stack of disks from one of three pegs to another, one disk at a time, never a bigger one onto a smaller. What is the fewest moves an 8-disk tower takes?",
       "unit": "moves",
       "rounding": "round",
-      "roundingNote": "Exact count of the fewest moves.",
+      "roundingNote": "Exact count.",
       "factors": [
         {
           "key": "n",
@@ -49,7 +52,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "2 ^ n - 1"
+      "formula": "2 ^ n - 1",
+      "hints": {
+        "setup": "To move the biggest disk you first move the whole stack above it out of the way, then move it back on top. So start with the single move a one-disk tower takes, and for each extra disk double the moves and add one."
+      }
     },
     {
       "id": "shortest-tennis-match",
@@ -74,7 +80,11 @@
           "source": "ITF Rules of Tennis"
         }
       ],
-      "formula": "2 * g * p"
+      "formula": "2 * g * p",
+      "hints": {
+        "term": "In a best-of-three match, the first player to win two sets wins.",
+        "setup": "Multiply the points in a game by the games in a set, then by the sets."
+      }
     },
     {
       "id": "crickets-as-thermometers",
@@ -99,7 +109,10 @@
           "source": "The Old Farmer’s Almanac"
         }
       ],
-      "formula": "(80 - a) * 60 / s"
+      "formula": "(80 - a) * 60 / s",
+      "hints": {
+        "setup": "Work backwards: take the number you add away from the temperature to get the chirps you counted. Then scale that up from the counting time to a full minute."
+      }
     },
     {
       "id": "the-cosmic-calendar",
@@ -117,7 +130,10 @@
           "source": "ESA Planck mission"
         }
       ],
-      "formula": "u * 1000 / 365"
+      "formula": "u * 1000 / 365",
+      "hints": {
+        "setup": "Divide the age of the universe by the days in the calendar, then count the answer in millions of years."
+      }
     }
   ]
 }

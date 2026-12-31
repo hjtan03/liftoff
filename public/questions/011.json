@@ -17,7 +17,14 @@
           "source": "Bureau of Engraving and Printing, 0.0043 in"
         }
       ],
-      "formula": "1000000 * mm / 1000"
+      "formula": "1000000 * mm / 1000",
+      "hints": {
+        "numbers": {
+          "factors": ["mm"],
+          "conversions": []
+        },
+        "setup": "Multiply the thickness of one bill by the number of bills, then turn it into meters."
+      }
     },
     {
       "id": "heartbeats-in-a-year",
@@ -35,12 +42,16 @@
           "source": "Gregorian calendar"
         }
       ],
-      "formula": "70 * 60 * 24 * d"
+      "formula": "70 * 60 * 24 * d",
+      "hints": {
+        "term": "A common year is any year that isn’t a leap year.",
+        "setup": "Multiply the beats in a minute by the minutes in an hour, the hours in a day and the days in a year."
+      }
     },
     {
       "id": "milliseconds-for-a-cricket-delivery",
       "category": "Sport",
-      "prompt": "A 140 km/h delivery travels the length of the pitch. How many milliseconds does it take?",
+      "prompt": "A cricket ball is bowled at 140 km/h from one wicket to the other. How many milliseconds does it take?",
       "unit": "ms",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest millisecond.",
@@ -53,7 +64,19 @@
           "source": "MCC Laws of Cricket"
         }
       ],
-      "formula": "yd * 914.4 / (140 / 3.6)"
+      "formula": "yd * 914.4 / (140 / 3.6)",
+      "hints": {
+        "term": "The wickets are the sets of wooden stumps at each end of a cricket pitch. A millisecond is a thousandth of a second.",
+        "numbers": {
+          "factors": ["yd"],
+          "conversions": [
+            "1 yard = 0.9144 m",
+            "1 second = 1,000 milliseconds",
+            "1 m/s = 3.6 km/h"
+          ]
+        },
+        "setup": "Turn the speed into meters per second and the distance between the wickets into meters, then divide the distance by the speed. Count the answer in thousandths of a second."
+      }
     },
     {
       "id": "kinetic-energy-of-a-shot-put",
@@ -71,7 +94,15 @@
           "source": "World Athletics rules"
         }
       ],
-      "formula": "0.5 * kg * 14 ^ 2"
+      "formula": "0.5 * kg * 14 ^ 2",
+      "hints": {
+        "term": "A shot put is the heavy metal ball thrown in track and field. A joule is a small unit of energy: about what it takes to lift an apple a meter.",
+        "numbers": {
+          "factors": ["kg"],
+          "conversions": []
+        },
+        "setup": "Kinetic energy is half the mass times the speed squared. Keep the mass in kilograms and the speed in meters per second."
+      }
     },
     {
       "id": "everests-to-the-edge-of-space",
@@ -96,7 +127,15 @@
           "source": "China–Nepal survey, 2020"
         }
       ],
-      "formula": "k * 1000 / h"
+      "formula": "k * 1000 / h",
+      "hints": {
+        "term": "The Kármán line is the height usually taken as where space begins.",
+        "numbers": {
+          "factors": ["k", "h"],
+          "conversions": []
+        },
+        "setup": "Divide the height of the Kármán line by the height of Everest, with both in meters."
+      }
     }
   ]
 }

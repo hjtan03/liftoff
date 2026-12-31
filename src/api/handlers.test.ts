@@ -89,15 +89,19 @@ function memoryStore(): GuessStore & {
       const onStage = rows.filter(
         (row) => row.launch === launch && row.stage === stage,
       );
+      const unhinted = onStage.filter((row) => row.hints.length === 0);
       return {
         players: onStage.length,
+        unhintedPlayers: unhinted.length,
         closeShare:
-          share(onStage, (row) => row.exact || row.logError <= Math.log(1.1)) ??
-          0,
+          share(
+            unhinted,
+            (row) => row.exact || row.logError <= Math.log(1.1),
+          ) ?? 0,
         percentile:
           logErrorOfGuess === null
             ? null
-            : (share(onStage, (row) => row.logError > logErrorOfGuess) ?? 0),
+            : (share(unhinted, (row) => row.logError > logErrorOfGuess) ?? 0),
       };
     },
   };
@@ -142,13 +146,21 @@ describe("logError", () => {
 
 describe("parseGuessRequest", () => {
   const valid = { launch: 3, stage: 1, guess: 500 };
-  it("accepts a valid guess", () => {
-    expect(parseGuessRequest(valid)).toEqual(valid);
+  it("accepts a valid guess, which without hints took none", () => {
+    expect(parseGuessRequest(valid)).toEqual({ ...valid, hints: [] });
+  });
+  it("keeps each hint once, in one order", () => {
+    const hints = ["setup", "term", "setup"];
+    expect(parseGuessRequest({ ...valid, hints })).toEqual({
+      ...valid,
+      hints: ["term", "setup"],
+    });
   });
   it("ignores the band and assumptions an older page may still send", () => {
-    expect(parseGuessRequest({ ...valid, assumptions: { d: 42 } })).toEqual(
-      valid,
-    );
+    expect(parseGuessRequest({ ...valid, assumptions: { d: 42 } })).toEqual({
+      ...valid,
+      hints: [],
+    });
   });
   it.each([
     ["a non-object", "nope"],
@@ -157,6 +169,9 @@ describe("parseGuessRequest", () => {
     ["a zero guess", { ...valid, guess: 0 }],
     ["an infinite guess", { ...valid, guess: Infinity }],
     ["a string guess", { ...valid, guess: "500" }],
+    ["an unknown hint", { ...valid, hints: ["term", "answer"] }],
+    ["hints that aren't a list", { ...valid, hints: "term" }],
+    ["null hints", { ...valid, hints: null }],
   ])("rejects %s", (_, body) => {
     expect(typeof parseGuessRequest(body)).toBe("string");
   });
@@ -171,7 +186,12 @@ describe("POST /api/guess", () => {
         hit: true,
         exact: true,
         points: 1250,
-        crowd: { players: 1, closeShare: 1, percentile: 0 },
+        crowd: {
+          players: 1,
+          unhintedPlayers: 1,
+          closeShare: 1,
+          percentile: 0,
+        },
       },
     });
     expect(store.rows[0]).toMatchObject({
@@ -214,6 +234,32 @@ describe("POST /api/guess", () => {
     const wayOff = await guess({ guess: 5 });
     expect(wayOff.status).toBe(409);
     expect(wayOff.body).toMatchObject({ crowd: { players: 2, percentile: 0 } });
+  });
+
+  it("scores a hinted guess for less, and doesn't rank it", async () => {
+    await guess({ guess: 300 }, OTHER_PLAYER);
+    const hinted = await guess({ guess: 506, hints: ["setup", "term"] });
+    expect(hinted.body).toEqual({
+      hit: true,
+      exact: true,
+      points: 425,
+      crowd: {
+        players: 2,
+        unhintedPlayers: 1,
+        closeShare: 0,
+        percentile: null,
+      },
+    });
+    expect(store.rows[1]).toMatchObject({
+      points: 425,
+      hints: ["term", "setup"],
+    });
+    const again = await guess({ guess: 506, hints: ["term"] });
+    expect(again.status).toBe(409);
+    expect(again.body).toMatchObject({
+      result: { points: 425 },
+      crowd: { percentile: null },
+    });
   });
 
   it("needs a UUID player id", async () => {
@@ -262,6 +308,7 @@ describe("GET /api/crowd", () => {
           {
             stage: 1,
             players: 1,
+            unhintedPlayers: 1,
             closeShare: 1,
           },
         ],

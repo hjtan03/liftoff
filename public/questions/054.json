@@ -17,7 +17,14 @@
           "source": "US Mint specifications"
         }
       ],
-      "formula": "100 * t / 10"
+      "formula": "100 * t / 10",
+      "hints": {
+        "numbers": {
+          "factors": ["t"],
+          "conversions": []
+        },
+        "setup": "Multiply the number of pennies by the thickness of one, then turn millimeters into centimeters."
+      }
     },
     {
       "id": "days-of-music-on-a-terabyte",
@@ -35,7 +42,19 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "1000000000000 * 8 / (kbps * 1000) / 86400"
+      "formula": "1000000000000 * 8 / (kbps * 1000) / 86400",
+      "hints": {
+        "term": "A bit is the smallest piece of digital data, and kbps means thousands of bits a second. A TB, or terabyte, is a very large number of bytes, which are bigger than bits.",
+        "numbers": {
+          "factors": [],
+          "conversions": [
+            "1 byte = 8 bits",
+            "1 terabyte = 1,000,000,000,000 bytes",
+            "1 kbps = 1,000 bits a second"
+          ]
+        },
+        "setup": "Turn the drive’s bytes into bits and divide by the bits the music uses each second. Then turn seconds into days."
+      }
     },
     {
       "id": "extra-distance-in-lane-8",
@@ -53,7 +72,10 @@
           "source": "World Athletics"
         }
       ],
-      "formula": "2 * 3.14159265 * 7 * w"
+      "formula": "2 * 3.14159265 * 7 * w",
+      "hints": {
+        "setup": "The straights are the same length in every lane, so only the bends add distance. Together they make a full circle, whose radius grows by the width of every lane you move out: multiply that extra by two pi."
+      }
     },
     {
       "id": "pressure-at-the-bottom-of-the-mariana-trench",
@@ -79,7 +101,7 @@
         },
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
@@ -92,7 +114,15 @@
           "source": "Standard atmosphere (ISO 2533)"
         }
       ],
-      "formula": "rho * g * h / p"
+      "formula": "rho * g * h / p",
+      "hints": {
+        "term": "An atmosphere is a unit of pressure: the push of the air at sea level.",
+        "numbers": {
+          "factors": ["rho", "g", "p"],
+          "conversions": []
+        },
+        "setup": "Multiply the depth by the seawater’s density and by gravity to get its pressure. Then divide by the pressure of the air at sea level."
+      }
     },
     {
       "id": "how-far-the-moon-has-drifted-since-the-dinosaurs",
@@ -110,7 +140,10 @@
           "source": "Apollo laser-ranging measurements"
         }
       ],
-      "formula": "rate * 66000000 / 100000"
+      "formula": "rate * 66000000 / 100000",
+      "hints": {
+        "setup": "Multiply the drift in a year by the number of years, then turn centimeters into kilometers."
+      }
     }
   ]
 }

@@ -2,22 +2,25 @@
   "id": "087",
   "questions": [
     {
-      "id": "hours-of-school-in-a-year",
-      "category": "Everyday",
-      "prompt": "Most US states set a school year of 180 days. At 6.5 hours a day, how many hours is that?",
-      "unit": "hours",
+      "id": "marshmallow-chicks-a-minute",
+      "category": "Food",
+      "prompt": "The factory that makes Peeps, the marshmallow Easter chicks, turns out about 5.5 million a day. If it runs around the clock, how many is that a minute?",
+      "unit": "Peeps",
       "rounding": "round",
-      "roundingNote": "Exact count.",
+      "roundingNote": "Rounded to the nearest one.",
       "factors": [
         {
-          "key": "d",
-          "label": "School days in a year",
-          "unit": "days",
-          "value": 180,
-          "source": "Education Commission of the States"
+          "key": "n",
+          "label": "Peeps made in a day",
+          "unit": "million",
+          "value": 5.5,
+          "source": "WHYY, inside the Just Born factory"
         }
       ],
-      "formula": "d * 6.5"
+      "formula": "n * 1000000 / (24 * 60)",
+      "hints": {
+        "setup": "Divide the day’s Peeps by the minutes in a day."
+      }
     },
     {
       "id": "hours-spent-brushing-teeth",
@@ -42,7 +45,11 @@
           "source": "American Dental Association"
         }
       ],
-      "formula": "m * n * 365 / 60"
+      "formula": "m * n * 365 / 60",
+      "hints": {
+        "term": "A common year is any year that isn’t a leap year.",
+        "setup": "Multiply the minutes by the brushings in a day and the days in a year. Then turn minutes into hours."
+      }
     },
     {
       "id": "bouncing-basketball",
@@ -60,7 +67,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "180 * r ^ 4"
+      "formula": "180 * r ^ 4",
+      "hints": {
+        "setup": "Each bounce keeps the same share of the height before it. Multiply the starting height by that share, once for every bounce."
+      }
     },
     {
       "id": "route-66-by-the-hour",
@@ -78,7 +88,10 @@
           "source": "US National Park Service"
         }
       ],
-      "formula": "l / 50"
+      "formula": "l / 50",
+      "hints": {
+        "setup": "Divide the distance by the speed."
+      }
     },
     {
       "id": "time-lost-on-mars",
@@ -96,7 +109,10 @@
           "source": "NASA Mars Fact Sheet"
         }
       ],
-      "formula": "30 * m / 3600"
+      "formula": "30 * m / 3600",
+      "hints": {
+        "setup": "Multiply the extra time in one Martian day by the number of days, then turn it into hours."
+      }
     }
   ]
 }

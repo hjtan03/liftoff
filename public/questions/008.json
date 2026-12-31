@@ -17,12 +17,19 @@
           "source": "US Mint specifications"
         }
       ],
-      "formula": "1000 * g"
+      "formula": "1000 * g",
+      "hints": {
+        "numbers": {
+          "factors": ["g"],
+          "conversions": []
+        },
+        "setup": "Work out how many dimes make up the money, then multiply by the weight of one."
+      }
     },
     {
       "id": "days-until-a-32-bit-clock-overflows",
       "category": "Tech",
-      "prompt": "A signed 32-bit counter of seconds overflows after 2,147,483,647 seconds. How many full days does it last?",
+      "prompt": "An old computer clock counts seconds and runs out of room at 2,147,483,647. How many full days can it count?",
       "unit": "days",
       "rounding": "floor",
       "roundingNote": "Complete days only (round down).",
@@ -35,7 +42,10 @@
           "source": "SI day, 24 × 60 × 60"
         }
       ],
-      "formula": "2147483647 / s"
+      "formula": "2147483647 / s",
+      "hints": {
+        "setup": "Divide the seconds by the number of seconds in a day, and keep only the whole days."
+      }
     },
     {
       "id": "diagonal-of-a-tennis-court",
@@ -60,12 +70,19 @@
           "source": "ITF Rules of Tennis"
         }
       ],
-      "formula": "(l ^ 2 + w ^ 2) ^ 0.5"
+      "formula": "(l ^ 2 + w ^ 2) ^ 0.5",
+      "hints": {
+        "numbers": {
+          "factors": ["l", "w"],
+          "conversions": []
+        },
+        "setup": "The diagonal, the length and the width make a right triangle. Square the length and the width, add them, and take the square root."
+      }
     },
     {
       "id": "distance-to-a-storm",
       "category": "Science",
-      "prompt": "Thunder arrives 10 seconds after the lightning flash. How many meters away did the lightning strike?",
+      "prompt": "Thunder arrives 10 seconds after the lightning flash. In 20 °C air, how many meters away did the lightning strike?",
       "unit": "m",
       "rounding": "round",
       "roundingNote": "Exact count.",
@@ -78,12 +95,19 @@
           "source": "Dry air at 20 °C"
         }
       ],
-      "formula": "v * 10"
+      "formula": "v * 10",
+      "hints": {
+        "numbers": {
+          "factors": ["v"],
+          "conversions": []
+        },
+        "setup": "The light arrives almost at once, so the delay is all sound. Multiply it by the speed of sound."
+      }
     },
     {
       "id": "turns-of-earth-against-the-stars-in-a-year",
       "category": "Space",
-      "prompt": "Measured against the stars, how many complete turns does Earth make in a year?",
+      "prompt": "Measured by the stars instead of the Sun, how many times does Earth spin all the way around in a year?",
       "unit": "turns",
       "rounding": "floor",
       "roundingNote": "Complete turns only (round down).",
@@ -103,7 +127,14 @@
           "source": "IERS"
         }
       ],
-      "formula": "y * 86400 / s"
+      "formula": "y * 86400 / s",
+      "hints": {
+        "numbers": {
+          "factors": ["y", "s"],
+          "conversions": []
+        },
+        "setup": "Divide the seconds in a year by the seconds in one turn against the stars. That turn is a little shorter than a normal day, because Earth is also moving around the Sun."
+      }
     }
   ]
 }

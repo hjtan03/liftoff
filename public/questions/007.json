@@ -24,7 +24,15 @@
           "source": "ISO 216"
         }
       ],
-      "formula": "500 * l * s / 1000000 * 80"
+      "formula": "500 * l * s / 1000000 * 80",
+      "hints": {
+        "term": "A4 is the standard paper size outside North America, a little taller and narrower than US Letter. The g/m² figure is what a square meter of the paper weighs.",
+        "numbers": {
+          "factors": ["l", "s"],
+          "conversions": ["1 m² = 1,000,000 mm²"]
+        },
+        "setup": "Find the area of one sheet in square meters and multiply by the weight of a square meter. Then multiply by the number of sheets."
+      }
     },
     {
       "id": "bytes-in-a-1080p-frame",
@@ -49,7 +57,15 @@
           "source": "ITU-R BT.709"
         }
       ],
-      "formula": "w * h * 3"
+      "formula": "w * h * 3",
+      "hints": {
+        "term": "1080p is the full-HD screen size. The name comes from the number of rows of pixels.",
+        "numbers": {
+          "factors": ["w", "h"],
+          "conversions": []
+        },
+        "setup": "Multiply the width of the frame by its height, both in pixels, then by the bytes for each pixel."
+      }
     },
     {
       "id": "football-fields-in-a-square-mile",
@@ -81,7 +97,14 @@
           "source": "US customary definition"
         }
       ],
-      "formula": "mi ^ 2 / (l * w)"
+      "formula": "mi ^ 2 / (l * w)",
+      "hints": {
+        "numbers": {
+          "factors": ["l", "w", "mi"],
+          "conversions": []
+        },
+        "setup": "Square the feet in a mile to get a square mile in square feet. Then divide by the length times the width of a field."
+      }
     },
     {
       "id": "gold-bar-in-water-bottles",
@@ -106,7 +129,14 @@
           "source": "Definition of the liter, near 4 °C"
         }
       ],
-      "formula": "25 * 10 * 5 * rho / (kg * 1000)"
+      "formula": "25 * 10 * 5 * rho / (kg * 1000)",
+      "hints": {
+        "numbers": {
+          "factors": ["rho", "kg"],
+          "conversions": []
+        },
+        "setup": "Multiply the bar’s three sides to get its volume, then by the weight of each cubic centimeter of gold. A liter of water weighs a kilogram, so count the kilograms."
+      }
     },
     {
       "id": "astronomical-units-in-a-light-year",
@@ -131,7 +161,15 @@
           "source": "IAU 2012 definition"
         }
       ],
-      "formula": "ly / au"
+      "formula": "ly / au",
+      "hints": {
+        "term": "An astronomical unit is the average distance from Earth to the Sun. A light-year is how far light travels in a year.",
+        "numbers": {
+          "factors": ["ly", "au"],
+          "conversions": []
+        },
+        "setup": "Divide the length of a light-year by the length of an astronomical unit."
+      }
     }
   ]
 }

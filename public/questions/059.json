@@ -24,7 +24,14 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "1 * 70 * km / d"
+      "formula": "1 * 70 * km / d",
+      "hints": {
+        "numbers": {
+          "factors": ["km"],
+          "conversions": []
+        },
+        "setup": "Multiply the runner’s weight by the length of a marathon in kilometers to get the Calories burned. Then divide by the Calories in a doughnut."
+      }
     },
     {
       "id": "arrangements-of-liftoff",
@@ -42,7 +49,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "n * (n - 1) * (n - 2) * (n - 3) * (n - 4) * (n - 5) / 2"
+      "formula": "n * (n - 1) * (n - 2) * (n - 3) * (n - 4) * (n - 5) / 2",
+      "hints": {
+        "setup": "There is a choice of every letter for the first spot, one fewer for the next, and so on: multiply those together. Swapping the two F’s changes nothing, so halve it."
+      }
     },
     {
       "id": "minutes-in-an-nba-season",
@@ -67,7 +77,11 @@
           "source": "NBA"
         }
       ],
-      "formula": "4 * q * gp"
+      "formula": "4 * q * gp",
+      "hints": {
+        "term": "Regulation play is the normal length of a game, without overtime.",
+        "setup": "Multiply the quarters by their length to get the minutes in a game. Then multiply by the games in a season."
+      }
     },
     {
       "id": "chicago-to-the-north-pole",
@@ -86,13 +100,21 @@
         },
         {
           "key": "mer",
-          "label": "Earth’s pole-to-pole circumference",
+          "label": "Distance around Earth through both poles",
           "unit": "km",
           "value": 40007.86,
           "source": "WGS 84 ellipsoid"
         }
       ],
-      "formula": "(90 - lat) * mer / 360"
+      "formula": "(90 - lat) * mer / 360",
+      "hints": {
+        "term": "Latitude is how far north or south a place is, measured in degrees from the equator.",
+        "numbers": {
+          "factors": ["mer"],
+          "conversions": []
+        },
+        "setup": "Find how many degrees are left between Chicago and the pole, which is a right angle from the equator. Work out what share of a full circle that is, and take that share of the full trip around Earth through the poles."
+      }
     },
     {
       "id": "seconds-for-the-iss-to-cross-the-us",
@@ -110,7 +132,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "4500 / v"
+      "formula": "4500 / v",
+      "hints": {
+        "term": "The ISS is the International Space Station.",
+        "setup": "Divide the distance by the speed."
+      }
     }
   ]
 }

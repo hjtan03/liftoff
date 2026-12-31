@@ -145,6 +145,7 @@ describe("a launch with the server down", () => {
         launch: 1,
         stage: index + 1,
         guess: Number(guess),
+        hints: [],
       })),
     );
 
@@ -168,6 +169,52 @@ describe("a launch with the server down", () => {
     expect(screen.getByText("In orbit.")).toBeTruthy();
     await click("Next stage");
     expect(screen.getByText(PUBLISHED_SET.questions[1].prompt)).toBeTruthy();
+  });
+
+  it("charges for a hint once, through a refresh, to the grid in the history", async () => {
+    const page = await open();
+    await click("Hint");
+    expect(document.activeElement?.id).toBe("hints");
+    await click(/^Method/);
+    const setup = PUBLISHED_SET.questions[0].hints!.setup;
+    expect(document.activeElement?.textContent).toContain(setup);
+    // Taken, so it stays up with the panel closed and after a refresh.
+    await click("Hint");
+    expect(screen.queryByRole("button", { name: /^Numbers/ })).toBeNull();
+    page.unmount();
+    await open();
+    expect(screen.getByText(setup)).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toContain("500");
+
+    for (const [index, exact] of EXACT_ANSWERS.entries()) {
+      await flyStage(index + 1, exact);
+      await click(index === 4 ? "Flight report" : "Next stage");
+      expect(screen.queryByText(setup)).toBeNull();
+    }
+    expect(requestsTo("/api/guess")[0].body).toMatchObject({
+      hints: ["setup"],
+    });
+    expect(JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY)!)).toEqual({
+      "001": { points: 5500, grid: "🎯💡🎯🎯🎯🎯" },
+    });
+  });
+
+  it("offers only the hints a question has, and closes them with Escape", async () => {
+    await open();
+    await click("Hint");
+    const { hints } = PUBLISHED_SET.questions[0];
+    expect(Object.keys(hints!).sort()).toEqual(["numbers", "setup", "term"]);
+    const panel = screen.getByRole("region", { name: "Hints" });
+    expect(panel.querySelectorAll("button")).toHaveLength(3);
+    fireEvent.keyDown(panel, { key: "Escape" });
+    expect(screen.queryByRole("region", { name: "Hints" })).toBeNull();
+    expect(document.activeElement?.id).toBe("hint-button");
+    await flyStage(1, "184");
+    await click("Next stage");
+    await click("Hint");
+    expect(
+      screen.getByRole("region", { name: "Hints" }).querySelectorAll("button"),
+    ).toHaveLength(Object.keys(PUBLISHED_SET.questions[1].hints!).length);
   });
 
   it("takes an answer from the calculator", async () => {
@@ -202,7 +249,45 @@ describe("a launch with the server down", () => {
     expect(screen.getByText("Docked.")).toBeTruthy();
     expect(requestsTo("/api/guess")).toEqual([]);
     expect(localStorage.getItem(RUN_STORAGE_KEY)).toBeNull();
-    expect(localStorage.getItem("liftoff.archive.001")).toContain("docked");
+    expect(localStorage.getItem("liftoff.2027.archive.001")).toContain(
+      "docked",
+    );
+  });
+
+  it("takes nothing from a launch 1 finished under the old numbering", async () => {
+    let page = await open();
+    for (let stage = 1; stage <= 5; stage += 1) {
+      await flyStage(stage, "400");
+      await click(/Next stage|Flight report/);
+    }
+    const oldRun = localStorage.getItem(RUN_STORAGE_KEY)!;
+    expect(oldRun).toContain('"phase":"done"');
+    page.unmount();
+    localStorage.clear();
+    localStorage.setItem("liftoff.run", oldRun);
+    localStorage.setItem("liftoff.archive.001", oldRun);
+    localStorage.setItem(
+      "liftoff.history",
+      JSON.stringify({
+        "001": { points: 10, grid: "🔴" },
+        "002": { points: 10, grid: "🔴" },
+      }),
+    );
+
+    page = await open();
+    expect(screen.getByText(PUBLISHED_SET.questions[0].prompt)).toBeTruthy();
+    for (const [index, exact] of EXACT_ANSWERS.entries()) {
+      await flyStage(index + 1, exact);
+      await click(index === 4 ? "Flight report" : "Next stage");
+    }
+    expect(JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY)!)).toEqual({
+      "001": { points: 6250, grid: "🎯🎯🎯🎯🎯" },
+    });
+    page.unmount();
+    await open();
+    expect(document.querySelector(".streak")?.textContent).toMatch(
+      /Streak 1.*Launches flown 1/,
+    );
   });
 
   it("starts over from a saved run it can't read", async () => {

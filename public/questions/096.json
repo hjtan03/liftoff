@@ -17,7 +17,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "120 * 60 * d"
+      "formula": "120 * 60 * d",
+      "hints": {
+        "setup": "Multiply the length of the field by its width, then by the people in a square meter."
+      }
     },
     {
       "id": "caffeine-left-at-bedtime",
@@ -35,7 +38,10 @@
           "source": "NCBI Bookshelf, StatPearls"
         }
       ],
-      "formula": "200 * 0.5 ^ (8 / h)"
+      "formula": "200 * 0.5 ^ (8 / h)",
+      "hints": {
+        "setup": "Divide the hours that pass by the time it takes to halve, to get the number of halvings, which won’t be whole. Raise two to that power and divide the dose by it."
+      }
     },
     {
       "id": "soccer-players-average-speed",
@@ -53,7 +59,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "d / (90 / 60)"
+      "formula": "d / (90 / 60)",
+      "hints": {
+        "setup": "Turn the match into hours, then divide the distance by it."
+      }
     },
     {
       "id": "a-day-on-the-trans-siberian",
@@ -71,7 +80,10 @@
           "source": "The Man in Seat Sixty-One"
         }
       ],
-      "formula": "l / 7"
+      "formula": "l / 7",
+      "hints": {
+        "setup": "Divide the distance by the number of days."
+      }
     },
     {
       "id": "orbits-in-the-longest-spaceflight",
@@ -96,7 +108,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "d * l"
+      "formula": "d * l",
+      "hints": {
+        "setup": "Multiply the days by the laps in a day."
+      }
     }
   ]
 }

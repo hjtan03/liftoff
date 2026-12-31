@@ -24,7 +24,14 @@
           "source": "ISO/IEC 7810 ID-1"
         }
       ],
-      "formula": "card / mm"
+      "formula": "card / mm",
+      "hints": {
+        "numbers": {
+          "factors": ["mm", "card"],
+          "conversions": []
+        },
+        "setup": "Divide the long edge of the card by the thickness of a penny."
+      }
     },
     {
       "id": "cds-for-a-day-of-music",
@@ -42,7 +49,14 @@
           "source": "IEC 60908 (Red Book)"
         }
       ],
-      "formula": "24 * 60 / min"
+      "formula": "24 * 60 / min",
+      "hints": {
+        "numbers": {
+          "factors": ["min"],
+          "conversions": []
+        },
+        "setup": "Turn the day of music into minutes and divide by the playing time of one CD. Round up, since the last CD needn’t be full."
+      }
     },
     {
       "id": "credit-cards-down-a-tennis-court",
@@ -67,7 +81,15 @@
           "source": "ITF Rules of Tennis"
         }
       ],
-      "formula": "ft * 304.8 / mm"
+      "formula": "ft * 304.8 / mm",
+      "hints": {
+        "term": "The baselines are the lines at the two ends of a tennis court.",
+        "numbers": {
+          "factors": ["mm", "ft"],
+          "conversions": ["1 foot = 304.8 mm"]
+        },
+        "setup": "Divide the length of the court by the long edge of a card, with both in the same unit."
+      }
     },
     {
       "id": "kilometers-in-one-degree-of-latitude",
@@ -79,13 +101,21 @@
       "factors": [
         {
           "key": "m",
-          "label": "Pole-to-pole circumference",
+          "label": "Distance around Earth through both poles",
           "unit": "km",
           "value": 40007.86,
           "source": "WGS 84"
         }
       ],
-      "formula": "m / 360"
+      "formula": "m / 360",
+      "hints": {
+        "term": "Latitude is how far north or south you are, measured in degrees from the equator.",
+        "numbers": {
+          "factors": ["m"],
+          "conversions": []
+        },
+        "setup": "A full trip around Earth through both poles covers every degree of a circle. Divide its length by that number of degrees."
+      }
     },
     {
       "id": "moons-that-fit-inside-the-earth",
@@ -110,7 +140,14 @@
           "source": "NASA Moon fact sheet"
         }
       ],
-      "formula": "(earth / moon) ^ 3"
+      "formula": "(earth / moon) ^ 3",
+      "hints": {
+        "numbers": {
+          "factors": ["earth", "moon"],
+          "conversions": []
+        },
+        "setup": "Divide Earth’s radius by the Moon’s to see how many times wider it is, then cube that."
+      }
     }
   ]
 }

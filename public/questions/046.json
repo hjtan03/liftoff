@@ -31,12 +31,20 @@
           "source": "Atwater general factors"
         }
       ],
-      "formula": "750 * abv * rho * alc"
+      "formula": "750 * abv * rho * alc",
+      "hints": {
+        "term": "Alcohol by volume is the share of a drink’s volume that is pure alcohol.",
+        "numbers": {
+          "factors": ["rho", "alc"],
+          "conversions": ["1 kcal = 1 food Calorie"]
+        },
+        "setup": "Take the alcohol’s share of the bottle, turn that volume into grams using alcohol’s density, then multiply by the food Calories in a gram."
+      }
     },
     {
       "id": "unix-time-at-the-millennium",
       "category": "Tech",
-      "prompt": "Unix time counts seconds from the start of 1970. How many seconds had passed by the start of 2000, with 7 leap years in between?",
+      "prompt": "Computers count time in seconds from the start of 1970. How many had passed by the start of 2000, a span with 7 leap years?",
       "unit": "seconds",
       "rounding": "round",
       "roundingNote": "Exact count.",
@@ -49,7 +57,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "(30 * 365 + leap) * 86400"
+      "formula": "(30 * 365 + leap) * 86400",
+      "hints": {
+        "setup": "Count the days: the normal days in each year, plus one for every leap year. Then multiply by the seconds in a day."
+      }
     },
     {
       "id": "marathon-at-bolts-100-m-pace",
@@ -74,7 +85,14 @@
           "source": "World Athletics, Berlin 2009"
         }
       ],
-      "formula": "km * 1000 / 100 * t / 60"
+      "formula": "km * 1000 / 100 * t / 60",
+      "hints": {
+        "numbers": {
+          "factors": ["km"],
+          "conversions": []
+        },
+        "setup": "Work out how many of Bolt’s races make up a marathon, multiply by the time for each, and turn seconds into minutes."
+      }
     },
     {
       "id": "wavelength-of-the-lowest-audible-note",
@@ -92,7 +110,15 @@
           "source": "Dry air at 20 °C"
         }
       ],
-      "formula": "v / 20"
+      "formula": "v / 20",
+      "hints": {
+        "term": "Hertz, or Hz, counts vibrations per second.",
+        "numbers": {
+          "factors": ["v"],
+          "conversions": []
+        },
+        "setup": "Divide the distance sound covers in a second by the number of waves in that second."
+      }
     },
     {
       "id": "apollo-11s-average-speed",
@@ -117,7 +143,14 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "d / t"
+      "formula": "d / t",
+      "hints": {
+        "numbers": {
+          "factors": ["d"],
+          "conversions": []
+        },
+        "setup": "Divide the distance to the Moon by the hours the trip took."
+      }
     }
   ]
 }

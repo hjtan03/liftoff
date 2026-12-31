@@ -1,10 +1,15 @@
 import type { LoadedQuestion, LoadedQuestionSet } from "../questions/source";
-import { type ScoredGuess, scoreGuess } from "./scoring";
+import {
+  HINT_KINDS,
+  type HintKind,
+  type ScoredGuess,
+  scoreGuess,
+} from "./scoring";
 
 type GamePhase = "ask" | "reveal" | "done";
 
-/** A revealed stage: the scored guess and whatever the player jotted on the scratch pad for it. */
-export type StageResult = ScoredGuess & { notes: string };
+/** A revealed stage: the scored guess, whatever the player jotted on the scratch pad for it, and the hints they took. */
+export type StageResult = ScoredGuess & { notes: string; hints: HintKind[] };
 
 export type GameState = {
   launchNumber: string;
@@ -14,6 +19,8 @@ export type GameState = {
   guessText: string;
   /** The scratch pad for the stage being asked; it travels with the stage's result once fired. */
   notes: string;
+  /** The hints taken for the stage being asked, in the order they were; they travel with its result too. */
+  hints: HintKind[];
   stageResults: StageResult[];
   /** The stage whose burn is playing; its result stays hidden until the burn finishes. */
   animatingStageIndex: number | null;
@@ -22,10 +29,16 @@ export type GameState = {
 export type GameAction =
   | { type: "guess-text-changed"; text: string }
   | { type: "notes-changed"; text: string }
+  | { type: "hint-taken"; kind: HintKind }
   | { type: "stage-fired"; guess: number }
   | { type: "reveal-animation-finished" }
   | { type: "next-stage" }
   | { type: "game-restarted" };
+
+/** The hints a question has to offer. */
+export function offeredHints(question: LoadedQuestion): HintKind[] {
+  return HINT_KINDS.filter((kind) => question.hints?.[kind] !== undefined);
+}
 
 /** A run on the pad, before its first stage. */
 export function initialGameState(questionSet: LoadedQuestionSet): GameState {
@@ -36,6 +49,7 @@ export function initialGameState(questionSet: LoadedQuestionSet): GameState {
     phase: "ask",
     guessText: "",
     notes: "",
+    hints: [],
     stageResults: [],
     animatingStageIndex: null,
   };
@@ -48,14 +62,23 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return { ...state, guessText: action.text };
     case "notes-changed":
       return { ...state, notes: action.text };
+    case "hint-taken": {
+      const isOffered = offeredHints(
+        state.questions[state.stageIndex],
+      ).includes(action.kind);
+      if (state.phase !== "ask" || !isOffered) return state;
+      if (state.hints.includes(action.kind)) return state;
+      return { ...state, hints: [...state.hints, action.kind] };
+    }
     case "stage-fired": {
       // A stage fires once: its first guess is the one that counts.
       if (state.phase !== "ask") return state;
       const answer = state.questions[state.stageIndex].answer;
       const stageResults = [...state.stageResults];
       stageResults[state.stageIndex] = {
-        ...scoreGuess({ answer, guess: action.guess }),
+        ...scoreGuess({ answer, guess: action.guess, hints: state.hints }),
         notes: state.notes,
+        hints: state.hints,
       };
       return {
         ...state,
@@ -76,6 +99,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         stageIndex: state.stageIndex + 1,
         phase: "ask",
         notes: "",
+        hints: [],
       };
     }
     case "game-restarted":

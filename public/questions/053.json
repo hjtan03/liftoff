@@ -24,7 +24,15 @@
           "source": "ISO 216"
         }
       ],
-      "formula": "1000000 / (aw * ah)"
+      "formula": "1000000 / (aw * ah)",
+      "hints": {
+        "term": "A4 is the standard paper size outside North America, a little taller and narrower than US Letter.",
+        "numbers": {
+          "factors": ["aw", "ah"],
+          "conversions": ["1 m² = 1,000,000 mm²"]
+        },
+        "setup": "Work out the area of one sheet, then see how many times it goes into a square meter."
+      }
     },
     {
       "id": "weight-of-all-the-rice-on-a-chessboard",
@@ -49,7 +57,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "(2 ^ n - 1) * m / 1000000 / 1000000000"
+      "formula": "(2 ^ n - 1) * m / 1000000 / 1000000000",
+      "hints": {
+        "term": "A tonne is a metric ton, or a thousand kilograms.",
+        "setup": "The whole board holds one grain less than one more square would. So start at one and double it once for each square, multiply by the weight of a grain, and turn grams into tonnes."
+      }
     },
     {
       "id": "strides-in-a-marathon",
@@ -74,7 +86,14 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "km * 1000 / s"
+      "formula": "km * 1000 / s",
+      "hints": {
+        "numbers": {
+          "factors": ["km"],
+          "conversions": []
+        },
+        "setup": "Divide the length of a marathon by the length of a stride, with both in meters."
+      }
     },
     {
       "id": "liters-a-kilowatt-hour-warms",
@@ -92,7 +111,18 @@
           "source": "Thermochemical calorie"
         }
       ],
-      "formula": "3600000 / (cw * 1000 * 50)"
+      "formula": "3600000 / (cw * 1000 * 50)",
+      "hints": {
+        "term": "A kilowatt-hour is the unit on an electricity bill: the energy a 1,000 W heater uses in an hour.",
+        "numbers": {
+          "factors": ["cw"],
+          "conversions": [
+            "1 kilowatt-hour = 3,600,000 joules",
+            "1 liter of water weighs 1,000 g"
+          ]
+        },
+        "setup": "Find the energy it takes to warm one liter by that many degrees. Then divide the energy in a kilowatt-hour by it."
+      }
     },
     {
       "id": "neptunes-year-from-keplers-law",
@@ -110,7 +140,15 @@
           "source": "NASA Neptune Fact Sheet"
         }
       ],
-      "formula": "a ^ 1.5"
+      "formula": "a ^ 1.5",
+      "hints": {
+        "term": "An AU, or astronomical unit, is the average distance from Earth to the Sun.",
+        "numbers": {
+          "factors": ["a"],
+          "conversions": []
+        },
+        "setup": "Raising to that power means cubing the distance and taking the square root. Do that with Neptune’s distance in AU."
+      }
     }
   ]
 }
