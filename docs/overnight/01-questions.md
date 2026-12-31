@@ -1,6 +1,6 @@
 # Job 1: questions
 
-The dates below follow the relaunch: launch #001 is January 1, 2027, so set 100 plays on April 10. The set this job wrote as 070 is now 003 ([reset-2027.md](../reset-2027.md)).
+The dates below follow the relaunch: launch #001 is January 1, 2027, so set 100 plays on April 10. The set this job wrote as 070 is now 001 ([reset-2027.md](../reset-2027.md)).
 
 ## What changed
 

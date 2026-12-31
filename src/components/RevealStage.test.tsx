@@ -47,13 +47,13 @@ describe("RevealStage", () => {
   });
 
   it("shows the working: every factor with its source, the notes, and the answer", () => {
-    render(stage({ result: resultOf(70, " 43 m in 60 s ") }));
+    render(stage({ result: resultOf(180, " 6 months of 30 days ") }));
     for (const factor of question.factors) {
       expect(screen.getAllByText(factor.source).length).toBeGreaterThan(0);
     }
-    expect(screen.getByText("43 m in 60 s")).toBeTruthy();
+    expect(screen.getByText("6 months of 30 days")).toBeTruthy();
     expect(document.querySelector(".round-note")?.textContent).toContain(
-      `72 ${question.unit}`,
+      `184 ${question.unit}`,
     );
   });
 

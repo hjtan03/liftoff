@@ -2,7 +2,7 @@
 
 Launch #001 is Friday, January 1, 2027, at midnight Eastern. Launch numbers start over that day, so the rows the earlier run (from October 2026) left in Supabase would mix with the new launches: anyone who played the old #001 could not record a guess for the new one. These two snippets, for the Supabase SQL Editor, check who is in there and then clear it.
 
-Sets 068, 069 and 070 swapped places with 001, 002 and 003, so the New Year questions play on January 1 to 3. Set N plays on January 1 plus N − 1 days, and set 100 on April 10, 2027.
+Sets 070, 068 and 069 swapped places with 001, 002 and 003, in that order, so the New Year questions play on January 1 to 3, starting with the one about New Year’s Day. Set N plays on January 1 plus N − 1 days, and set 100 on April 10, 2027.
 
 ## 1. Check who has played
 

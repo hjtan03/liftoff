@@ -2,101 +2,115 @@
   "id": "003",
   "questions": [
     {
-      "id": "new-years-day-to-july-4",
+      "id": "minutes-in-a-year",
       "category": "Calendar",
-      "prompt": "In a common year, how many days after New Year’s Day is the Fourth of July?",
-      "unit": "days",
+      "prompt": "How many minutes are in a common year?",
+      "unit": "minutes",
       "rounding": "round",
       "roundingNote": "Exact count.",
       "factors": [
         {
-          "key": "m",
-          "label": "Days from January through June",
+          "key": "d",
+          "label": "Days in a common year",
           "unit": "days",
-          "value": 181,
+          "value": 365,
           "source": "Gregorian calendar"
         }
       ],
-      "formula": "m + 4 - 1"
+      "formula": "d * 24 * 60"
     },
     {
-      "id": "sum-of-a-finished-sudoku",
+      "id": "three-resolutions-from-ten",
       "category": "Games",
-      "prompt": "Each of a sudoku’s 9 rows holds the digits 1 to 9 once. What do all the numbers in a finished grid add up to?",
-      "unit": "total",
+      "prompt": "Picking 3 New Year’s resolutions from a list of 10, in no order, how many different picks are there?",
+      "unit": "picks",
       "rounding": "round",
       "roundingNote": "Exact count.",
       "factors": [
         {
           "key": "n",
-          "label": "Rows, and digits in each",
-          "unit": "",
-          "value": 9,
-          "source": "Standard 9 × 9 sudoku"
+          "label": "Resolutions on the list",
+          "unit": "resolutions",
+          "value": 10,
+          "source": "Given in the question"
         }
       ],
-      "formula": "n * (n * (n + 1) / 2)"
+      "formula": "n * (n - 1) * (n - 2) / 6"
     },
     {
-      "id": "ski-lift-riders-in-an-hour",
+      "id": "marathons-in-a-year-of-5-km-runs",
       "category": "Sport",
-      "prompt": "A ski lift has four-seat chairs, and one leaves every 6 seconds. With every seat full, how many skiers does it carry up in an hour?",
-      "unit": "skiers",
-      "rounding": "round",
-      "roundingNote": "Exact count.",
+      "prompt": "Running 5 km every day of a common year, how many complete marathons’ worth of distance do you cover?",
+      "unit": "marathons",
+      "rounding": "floor",
+      "roundingNote": "Complete marathons only (round down).",
       "factors": [
         {
-          "key": "s",
-          "label": "Seats on a chair",
-          "unit": "seats",
-          "value": 4,
+          "key": "km",
+          "label": "Marathon distance",
+          "unit": "km",
+          "value": 42.195,
+          "source": "World Athletics"
+        }
+      ],
+      "formula": "5 * 365 / km"
+    },
+    {
+      "id": "calories-in-a-flute-of-champagne",
+      "category": "Food",
+      "prompt": "A 150 mL flute of champagne is 12% alcohol by volume. How many food Calories does its alcohol carry?",
+      "unit": "kcal",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest Calorie.",
+      "factors": [
+        {
+          "key": "abv",
+          "label": "Alcohol by volume",
+          "unit": "",
+          "value": 0.12,
           "source": "Given in the question"
         },
         {
-          "key": "t",
-          "label": "Seconds between chairs",
-          "unit": "s",
-          "value": 6,
-          "source": "Given in the question"
-        }
-      ],
-      "formula": "s * 3600 / t"
-    },
-    {
-      "id": "shoveling-a-snowy-driveway",
-      "category": "Science",
-      "prompt": "Fresh snow weighs about a tenth as much as water. How many kilograms of it do you shovel off a 10 × 5 m driveway under 30 cm of snow?",
-      "unit": "kg",
-      "rounding": "round",
-      "roundingNote": "Exact count.",
-      "factors": [
+          "key": "rho",
+          "label": "Density of ethanol",
+          "unit": "g/mL",
+          "value": 0.789,
+          "source": "CRC Handbook, 20 °C"
+        },
         {
-          "key": "r",
-          "label": "Weight of fresh snow",
-          "unit": "kg/m³",
-          "value": 100,
-          "source": "US National Weather Service, 10-to-1 rule of thumb"
+          "key": "alc",
+          "label": "Energy in alcohol",
+          "unit": "kcal/g",
+          "value": 7,
+          "source": "Atwater general factors"
         }
       ],
-      "formula": "10 * 5 * 0.3 * r"
+      "formula": "150 * abv * rho * alc"
     },
     {
-      "id": "birthdays-on-jupiter",
+      "id": "km-earth-travels-in-a-day",
       "category": "Space",
-      "prompt": "Jupiter takes 11.86 Earth years to go round the Sun. How many Jupiter birthdays has someone who is 90 on Earth had?",
-      "unit": "birthdays",
-      "rounding": "floor",
-      "roundingNote": "Complete Jupiter years only (round down).",
+      "prompt": "Treating Earth’s orbit as a circle, how many thousand km does Earth travel around the Sun from one midnight to the next?",
+      "unit": "thousand km",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest thousand km.",
       "factors": [
         {
-          "key": "j",
-          "label": "One year on Jupiter",
-          "unit": "Earth years",
-          "value": 11.86,
-          "source": "NASA Jupiter Fact Sheet"
+          "key": "au",
+          "label": "Astronomical unit",
+          "unit": "km",
+          "value": 149597870.7,
+          "source": "IAU 2012 Resolution B2"
+        },
+        {
+          "key": "y",
+          "label": "Days in a year",
+          "unit": "days",
+          "value": 365.25,
+          "source": "Julian year"
         }
       ],
-      "formula": "90 / j"
+      "formula": "2 * 3.14159265 * au / y / 1000"
     }
   ]
 }

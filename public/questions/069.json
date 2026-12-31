@@ -2,122 +2,122 @@
   "id": "069",
   "questions": [
     {
-      "id": "diagonal-of-an-a4-sheet",
+      "id": "volume-of-a-shipping-container",
       "category": "Everyday",
-      "prompt": "How many millimeters is it from one corner of an A4 sheet to the opposite corner?",
-      "unit": "mm",
+      "prompt": "Measured on the outside, how many cubic meters does a standard 20 ft shipping container enclose?",
+      "unit": "m³",
       "rounding": "round",
-      "roundingNote": "Rounded to the nearest millimeter.",
+      "roundingNote": "Rounded to the nearest cubic meter.",
       "factors": [
         {
           "key": "l",
-          "label": "Long edge of an A4 sheet",
-          "unit": "mm",
-          "value": 297,
-          "source": "ISO 216"
+          "label": "Shipping container length",
+          "unit": "ft",
+          "value": 20,
+          "source": "ISO 668, 20 ft container"
         },
         {
-          "key": "s",
-          "label": "Short edge of an A4 sheet",
-          "unit": "mm",
-          "value": 210,
-          "source": "ISO 216"
+          "key": "w",
+          "label": "Shipping container width",
+          "unit": "ft",
+          "value": 8,
+          "source": "ISO 668"
+        },
+        {
+          "key": "h",
+          "label": "Shipping container height",
+          "unit": "ft",
+          "value": 8.5,
+          "source": "ISO 668, 8 ft 6 in"
         }
       ],
-      "formula": "(l ^ 2 + s ^ 2) ^ 0.5"
+      "formula": "l * w * h * 304.8 ^ 3 / 1000000000"
     },
     {
-      "id": "texas-holdem-starting-hands",
+      "id": "outcomes-of-a-five-dice-roll",
       "category": "Games",
-      "prompt": "Ignoring the order they arrive in, how many different two-card hands can be dealt from a standard deck?",
-      "unit": "hands",
+      "prompt": "Rolling five dice that can be told apart, how many different outcomes are there?",
+      "unit": "outcomes",
       "rounding": "round",
       "roundingNote": "Exact count.",
       "factors": [
         {
-          "key": "n",
-          "label": "Cards in a standard deck",
-          "unit": "cards",
-          "value": 52,
-          "source": "Standard 52-card deck"
+          "key": "f",
+          "label": "Faces on a standard die",
+          "unit": "faces",
+          "value": 6,
+          "source": "Standard cubic die"
         }
       ],
-      "formula": "n * (n - 1) / 2"
+      "formula": "f ^ 5"
     },
     {
-      "id": "pucks-across-a-hockey-rink",
+      "id": "dollar-bills-down-a-football-field",
       "category": "Sport",
-      "prompt": "How many hockey pucks, lying flat edge to edge, span an NHL rink from end to end?",
-      "unit": "pucks",
-      "rounding": "round",
-      "roundingNote": "Exact count.",
+      "prompt": "How many dollar bills, laid end to end, run the full length of a football field, end zones included?",
+      "unit": "bills",
+      "rounding": "ceil",
+      "roundingNote": "Enough to cover the length (round up).",
       "factors": [
         {
           "key": "in",
-          "label": "Puck diameter",
+          "label": "Dollar bill length",
           "unit": "in",
-          "value": 3,
-          "source": "NHL Official Rules"
+          "value": 6.14,
+          "source": "Bureau of Engraving and Printing"
         },
         {
           "key": "ft",
-          "label": "NHL rink length",
+          "label": "Football field length, end zones included",
           "unit": "ft",
-          "value": 200,
-          "source": "NHL Official Rules"
+          "value": 360,
+          "source": "NFL rulebook"
         }
       ],
       "formula": "ft * 12 / in"
     },
     {
-      "id": "area-of-a-badminton-court",
-      "category": "Sport",
-      "prompt": "How many square meters is a badminton doubles court?",
-      "unit": "m²",
+      "id": "seconds-for-a-kettle-to-boil-a-liter",
+      "category": "Science",
+      "prompt": "A 1,000 W kettle with no losses heats 1 L of water from 20 °C to 100 °C. How many seconds does it take?",
+      "unit": "s",
       "rounding": "round",
-      "roundingNote": "Rounded to the nearest square meter.",
+      "roundingNote": "Rounded to the nearest second.",
       "factors": [
         {
-          "key": "l",
-          "label": "Badminton court length",
-          "unit": "m",
-          "value": 13.4,
-          "source": "BWF Laws of Badminton"
-        },
-        {
-          "key": "w",
-          "label": "Badminton doubles court width",
-          "unit": "m",
-          "value": 6.1,
-          "source": "BWF Laws of Badminton"
+          "key": "kcal",
+          "label": "Kilocalorie (food Calorie)",
+          "unit": "J",
+          "value": 4184,
+          "source": "Thermochemical; warms 1 kg of water by 1 °C"
         }
       ],
-      "formula": "l * w"
+      "formula": "80 * kcal / 1000"
     },
     {
-      "id": "troy-ounces-in-a-liter-of-gold",
-      "category": "Science",
-      "prompt": "How many troy ounces of gold fill a one-liter box?",
-      "unit": "troy oz",
-      "rounding": "floor",
-      "roundingNote": "Whole ounces only (round down).",
+      "id": "seconds-for-sunlight-to-reach-earth",
+      "category": "Space",
+      "prompt": "How many seconds does sunlight take to reach Earth?",
+      "unit": "s",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest second.",
       "factors": [
         {
-          "key": "rho",
-          "label": "Density of gold",
-          "unit": "g/cm³",
-          "value": 19.32,
-          "source": "CRC Handbook of Chemistry and Physics"
+          "key": "au",
+          "label": "Astronomical unit",
+          "unit": "km",
+          "value": 149597870.7,
+          "source": "IAU 2012 definition"
         },
         {
-          "key": "oz",
-          "label": "Troy ounce",
-          "unit": "g",
-          "value": 31.103,
-          "source": "International troy ounce"
+          "key": "c",
+          "label": "Speed of light",
+          "unit": "km/s",
+          "value": 299792.458,
+          "source": "SI definition"
         }
       ],
-      "formula": "1000 * rho / oz"
+      "formula": "au / c"
     }
   ]
 }

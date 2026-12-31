@@ -2,115 +2,122 @@
   "id": "068",
   "questions": [
     {
-      "id": "marathon-walk",
+      "id": "diagonal-of-an-a4-sheet",
       "category": "Everyday",
-      "prompt": "Walking at a steady 5 km/h, how many minutes does it take to finish a marathon?",
-      "unit": "min",
+      "prompt": "How many millimeters is it from one corner of an A4 sheet to the opposite corner?",
+      "unit": "mm",
       "rounding": "round",
-      "roundingNote": "Rounded to the nearest minute.",
+      "roundingNote": "Rounded to the nearest millimeter.",
       "factors": [
         {
-          "key": "d",
-          "label": "Marathon distance",
-          "unit": "km",
-          "value": 42.195,
-          "source": "World Athletics standard"
+          "key": "l",
+          "label": "Long edge of an A4 sheet",
+          "unit": "mm",
+          "value": 297,
+          "source": "ISO 216"
+        },
+        {
+          "key": "s",
+          "label": "Short edge of an A4 sheet",
+          "unit": "mm",
+          "value": 210,
+          "source": "ISO 216"
         }
       ],
-      "formula": "d / 5 * 60"
+      "formula": "(l ^ 2 + s ^ 2) ^ 0.5"
     },
     {
-      "id": "letter-sheets-on-a-field",
-      "category": "Sport",
-      "prompt": "How many US Letter sheets, laid long edge to long edge, cover a football field from goal line to goal line?",
-      "unit": "sheets",
-      "rounding": "ceil",
-      "roundingNote": "Partial sheet counts as a whole sheet (round up).",
+      "id": "texas-holdem-starting-hands",
+      "category": "Games",
+      "prompt": "Ignoring the order they arrive in, how many different two-card hands can be dealt from a standard deck?",
+      "unit": "hands",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
       "factors": [
         {
-          "key": "yd",
-          "label": "Goal line to goal line",
-          "unit": "yd",
-          "value": 100,
-          "source": "NFL rulebook"
-        },
+          "key": "n",
+          "label": "Cards in a standard deck",
+          "unit": "cards",
+          "value": 52,
+          "source": "Standard 52-card deck"
+        }
+      ],
+      "formula": "n * (n - 1) / 2"
+    },
+    {
+      "id": "pucks-across-a-hockey-rink",
+      "category": "Sport",
+      "prompt": "How many hockey pucks, lying flat edge to edge, span an NHL rink from end to end?",
+      "unit": "pucks",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
         {
           "key": "in",
-          "label": "Long edge of a Letter sheet",
+          "label": "Puck diameter",
           "unit": "in",
-          "value": 11,
-          "source": "ANSI Letter, 8.5 × 11 in"
-        }
-      ],
-      "formula": "yd * 36 / in"
-    },
-    {
-      "id": "golf-balls-in-a-lane",
-      "category": "Sport",
-      "prompt": "How many golf balls fit in a single touching line along a 100 m sprint lane?",
-      "unit": "balls",
-      "rounding": "floor",
-      "roundingNote": "Complete balls only (round down). Use the minimum legal diameter.",
-      "factors": [
-        {
-          "key": "mm",
-          "label": "Golf ball diameter",
-          "unit": "mm",
-          "value": 42.67,
-          "source": "R&A / USGA minimum, 1.68 in"
-        }
-      ],
-      "formula": "100000 / mm"
-    },
-    {
-      "id": "credit-cards-to-the-rim",
-      "category": "Everyday",
-      "prompt": "How many credit cards would you stack to reach the rim of a regulation basketball hoop?",
-      "unit": "cards",
-      "rounding": "ceil",
-      "roundingNote": "You need to reach the rim (round up).",
-      "factors": [
+          "value": 3,
+          "source": "NHL Official Rules"
+        },
         {
           "key": "ft",
-          "label": "Rim height",
+          "label": "NHL rink length",
           "unit": "ft",
-          "value": 10,
-          "source": "NBA / FIBA regulation"
-        },
-        {
-          "key": "mm",
-          "label": "Credit card thickness",
-          "unit": "mm",
-          "value": 0.76,
-          "source": "ISO/IEC 7810 ID-1"
+          "value": 200,
+          "source": "NHL Official Rules"
         }
       ],
-      "formula": "ft * 304.8 / mm"
+      "formula": "ft * 12 / in"
     },
     {
-      "id": "light-laps-in-a-minute",
-      "category": "Science",
-      "prompt": "How many complete laps of Earth’s equator could a beam of light make in one minute?",
-      "unit": "laps",
-      "rounding": "floor",
-      "roundingNote": "Complete laps only (round down).",
+      "id": "area-of-a-badminton-court",
+      "category": "Sport",
+      "prompt": "How many square meters is a badminton doubles court?",
+      "unit": "m²",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest square meter.",
       "factors": [
         {
-          "key": "c",
-          "label": "Speed of light",
-          "unit": "km/s",
-          "value": 299792.458,
-          "source": "SI definition"
+          "key": "l",
+          "label": "Badminton court length",
+          "unit": "m",
+          "value": 13.4,
+          "source": "BWF Laws of Badminton"
         },
         {
-          "key": "eq",
-          "label": "Equator circumference",
-          "unit": "km",
-          "value": 40075,
-          "source": "WGS 84"
+          "key": "w",
+          "label": "Badminton doubles court width",
+          "unit": "m",
+          "value": 6.1,
+          "source": "BWF Laws of Badminton"
         }
       ],
-      "formula": "c * 60 / eq"
+      "formula": "l * w"
+    },
+    {
+      "id": "troy-ounces-in-a-liter-of-gold",
+      "category": "Science",
+      "prompt": "How many troy ounces of gold fill a one-liter box?",
+      "unit": "troy oz",
+      "rounding": "floor",
+      "roundingNote": "Whole ounces only (round down).",
+      "factors": [
+        {
+          "key": "rho",
+          "label": "Density of gold",
+          "unit": "g/cm³",
+          "value": 19.32,
+          "source": "CRC Handbook of Chemistry and Physics"
+        },
+        {
+          "key": "oz",
+          "label": "Troy ounce",
+          "unit": "g",
+          "value": 31.103,
+          "source": "International troy ounce"
+        }
+      ],
+      "formula": "1000 * rho / oz"
     }
   ]
 }

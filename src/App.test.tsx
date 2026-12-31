@@ -162,7 +162,7 @@ describe("a launch with the server down", () => {
     expect(screen.getByLabelText<HTMLInputElement>("Your answer").value).toBe(
       "12",
     );
-    await flyStage(1, "60");
+    await flyStage(1, "140");
     page.unmount();
     await open();
     expect(screen.getByText("In orbit.")).toBeTruthy();
@@ -184,7 +184,7 @@ describe("a launch with the server down", () => {
   it("flies again from the first question, with the first result kept", async () => {
     await open();
     for (let stage = 1; stage <= 5; stage += 1) {
-      await flyStage(stage, "200");
+      await flyStage(stage, "400");
       await click(/Next stage|Flight report/);
     }
     // The report comes up on the next animation frame, which runs in real time.
