@@ -117,6 +117,9 @@ describe("opening the page", () => {
     vi.setSystemTime(noonOfLaunch(-1));
     await open();
     expect(screen.getByText("T−2 days")).toBeTruthy();
+    expect(document.querySelector(".note")?.textContent).toContain(
+      "lifts off at midnight Eastern on Friday, January 1. Five questions",
+    );
   });
 });
 
@@ -159,7 +162,7 @@ describe("a launch with the server down", () => {
     expect(screen.getByLabelText<HTMLInputElement>("Your answer").value).toBe(
       "12",
     );
-    await flyStage(1, "400");
+    await flyStage(1, "140");
     page.unmount();
     await open();
     expect(screen.getByText("In orbit.")).toBeTruthy();
@@ -195,7 +198,7 @@ describe("a launch with the server down", () => {
   it("keeps a replay out of the history, and its guesses off the server", async () => {
     vi.setSystemTime(noonOfLaunch(3));
     await open("?launch=1");
-    await flyStage(1, "506");
+    await flyStage(1, EXACT_ANSWERS[0]);
     expect(screen.getByText("Docked.")).toBeTruthy();
     expect(requestsTo("/api/guess")).toEqual([]);
     expect(localStorage.getItem(RUN_STORAGE_KEY)).toBeNull();

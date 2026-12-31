@@ -94,7 +94,7 @@ describe("the first published set", () => {
     const loaded = withComputedAnswers(firstPublishedSet as QuestionSet);
     expect(loaded.id).toBe("001");
     expect(loaded.questions.map((question) => question.answer)).toEqual([
-      506, 328, 2343, 4011, 448,
+      184, 405, 2400, 1500, 7,
     ]);
   });
 });
@@ -119,7 +119,7 @@ describe("fetchQuestionSet", () => {
   it("returns the set with its answers", async () => {
     const set = await fetchQuestionSet(URL, serverGiving(ok));
     expect(set.id).toBe("001");
-    expect(set.questions[0].answer).toBe(506);
+    expect(set.questions[0].answer).toBe(184);
   });
 
   it.each([

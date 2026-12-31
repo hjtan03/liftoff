@@ -1,16 +1,18 @@
 # Job 1: questions
 
+The dates below follow the relaunch: launch #001 is January 1, 2027, so set 100 plays on April 10. The set this job wrote as 070 is now 001 ([reset-2027.md](../reset-2027.md)).
+
 ## What changed
 
-- **Sets 070 to 100** (January 1 to 31, 2027): 155 new questions in `public/questions/`. No question id, topic or headline constant repeats one from 001 to 069. Unit conversions and calendar constants (a gallon, 365 days) do come up again, because many estimates need them.
+- **Sets 070 to 100**: 155 new questions in `public/questions/`. No question id, topic or headline constant repeats one from 001 to 069. Unit conversions and calendar constants (a gallon, 365 days) do come up again, because many estimates need them.
 - **A missing set is no longer a raw error.** On a 404 for today's set the game shows "No launch today." with "Check back tomorrow" and a link to the archive. A replay of a launch that doesn't exist says so and links to the archive too.
 - **A 14-day runway test** in `src/questions/sets.test.ts` fails when fewer than 14 days of sets are left after today.
-- **A rounding-margin test** in the same file computes every answer from 070 on with `computeAnswer` and fails if the unrounded result is too close to a rounding boundary.
+- **A rounding-margin test** in the same file computes every answer in the sets this job wrote with `computeAnswer` and fails if the unrounded result is too close to a rounding boundary.
 - `docs/questions.md` describes the runway, the no-launch card and the margin rule.
 
 ## What to know
 
-- **CI starts failing on January 18, 2027** unless sets past 100 are added by then. That is the runway test doing its job, but it blocks every pull request until sets are added.
+- **CI starts failing on March 28, 2027** unless sets past 100 are added by then. That is the runway test doing its job, but it blocks every pull request until sets are added.
 - **The 0.5% margin** is taken as 0.5% of the value for answers under 100. From 100 up that is impossible (0.5% of 200 is a whole unit), so the test asks for 0.05 of a unit instead.
 
 ## Sources

@@ -2,7 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { FIRST_LAUNCH_DATE } from "../src/questions/schedule.ts";
 
 // The five answers follow from the questions' own constants; see public/questions/001.json.
-const EXACT_ANSWERS = ["506", "328", "2343", "4011", "448"];
+const EXACT_ANSWERS = ["184", "405", "2400", "1500", "7"];
 // A stage's result comes up once its burn has played, up to a few seconds for liftoff.
 const AFTER_THE_BURN = { timeout: 10_000 };
 
@@ -50,7 +50,7 @@ test("five exact answers reach Neptune with a full share string", async ({
 
 test("a guess hundreds of times off is scrubbed", async ({ page }) => {
   await page.goto("./");
-  await page.getByLabel("Your answer").fill("1");
+  await page.getByLabel("Your answer").fill("100000");
   await page.getByRole("button", { name: "Fire stage 1" }).click();
   await expect(page.getByRole("heading", { name: "Scrubbed." })).toBeVisible(
     AFTER_THE_BURN,
@@ -73,8 +73,8 @@ test("the fire button waits for a positive number", async ({ page }) => {
 
 test("a guess that misses by a lot still earns some fuel", async ({ page }) => {
   await page.goto("./");
-  // 1,012 minutes for a 506-minute walk: twice the answer.
-  await page.getByLabel("Your answer").fill("1012");
+  // 368 days for a wait of 184: twice the answer.
+  await page.getByLabel("Your answer").fill("368");
   await page.getByRole("button", { name: "Fire stage 1" }).click();
   await expect(page.getByRole("heading", { name: "Suborbital." })).toBeVisible(
     AFTER_THE_BURN,
@@ -100,8 +100,8 @@ test("the calculator's result can be used as the answer, and the answer field ta
   // With the calculator open again, typing in the answer field goes to the answer, not the calculator.
   await page.getByRole("button", { name: "Calculator" }).click();
   await page.getByLabel("Your answer").fill("");
-  await page.getByLabel("Your answer").pressSequentially("506");
-  await expect(page.getByLabel("Your answer")).toHaveValue("506");
+  await page.getByLabel("Your answer").pressSequentially(EXACT_ANSWERS[0]);
+  await expect(page.getByLabel("Your answer")).toHaveValue(EXACT_ANSWERS[0]);
   await expect(page.locator(".calc-main")).toHaveText("42×12");
 });
 
@@ -112,11 +112,11 @@ test("the scratch pad's notes come back beside the real numbers", async ({
   await page.getByRole("button", { name: "Scratch pad" }).click();
   await page
     .getByRole("textbox", { name: "Scratch pad" })
-    .fill("marathon 42 km, 5 km/h");
+    .fill("6 months of 30 days");
   await page.getByLabel("Your answer").fill(EXACT_ANSWERS[0]);
   await page.getByRole("button", { name: "Fire stage 1" }).click();
   await expect(page.locator(".notes")).toContainText(
-    "marathon 42 km, 5 km/h",
+    "6 months of 30 days",
     AFTER_THE_BURN,
   );
 });
@@ -199,7 +199,9 @@ test("a revealed stage is recorded and shows the crowd the server returns", asyn
     "25% of 40 players got within 10%, and you were closer than 90% of them.",
     AFTER_THE_BURN,
   );
-  expect(recorded).toEqual([{ launch: 1, stage: 1, guess: 506 }]);
+  expect(recorded).toEqual([
+    { launch: 1, stage: 1, guess: Number(EXACT_ANSWERS[0]) },
+  ]);
 });
 
 test("without the server the reveal still plays, with no crowd line", async ({
@@ -234,6 +236,9 @@ test("before the first launch the site counts down", async ({ page }) => {
   await page.clock.setFixedTime(dayBefore);
   await page.goto("./");
   await expect(page.getByText("T−1 day")).toBeVisible();
+  await expect(page.locator(".card")).toContainText(
+    "midnight Eastern on Friday, January 1.",
+  );
   await expect(page.getByLabel("Your answer")).toHaveCount(0);
 });
 
@@ -342,8 +347,8 @@ test("Enter moves on to the next stage once the result is up", async ({
     await page.getByLabel("Your answer").tap();
   }
   await expect(page.getByLabel("Your answer")).toBeFocused();
-  await page.keyboard.type("328");
-  await expect(page.getByLabel("Your answer")).toHaveValue("328");
+  await page.keyboard.type(EXACT_ANSWERS[1]);
+  await expect(page.getByLabel("Your answer")).toHaveValue(EXACT_ANSWERS[1]);
 });
 
 test("a slow font server does not stop the scene from being drawn", async ({
@@ -496,7 +501,7 @@ test.describe("a reload", () => {
       await route.fulfill({ status: 500 });
     });
     await page.goto("./");
-    await page.getByLabel("Your answer").fill("400");
+    await page.getByLabel("Your answer").fill("140");
     await page.getByRole("button", { name: "Fire stage 1" }).click();
     await page.reload();
     await expect(

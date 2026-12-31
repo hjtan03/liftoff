@@ -10,11 +10,11 @@ import {
 /** Launch 1 as published, whose exact answers are EXACT_ANSWERS. */
 export const PUBLISHED_SET = firstPublishedSet as QuestionSet;
 export const LOADED_SET: LoadedQuestionSet = withComputedAnswers(PUBLISHED_SET);
-export const EXACT_ANSWERS = ["506", "328", "2343", "4011", "448"];
+export const EXACT_ANSWERS = ["184", "405", "2400", "1500", "7"];
 
 /** Noon Eastern on the day of a launch. */
 export const noonOfLaunch = (launch: number) =>
-  new Date(Date.UTC(2026, 9, 23 + launch, 17));
+  new Date(Date.UTC(2027, 0, launch, 17));
 
 /**
  * What jsdom lacks and the game asks a browser for, set up afresh for each

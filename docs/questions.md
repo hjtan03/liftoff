@@ -44,6 +44,6 @@ Launch 001 plays on the first launch date in `src/questions/schedule.ts`, and ea
 
 Rule for every question: each input is either a canonical, sourced constant or stated in the prompt. No pure-trivia numbers.
 
-Rules for sets from 070 on, checked by the same test: no question id is used twice, and the unrounded result keeps clear of the point where the rounding would tip to the next whole number (by 0.5% of its value, or by 0.05 for results of 100 and more, where whole numbers sit closer together than that).
+Checked by the same test: no question id is used twice in any set. In 001 and from 070 on, the unrounded result also keeps clear of the point where the rounding would tip to the next whole number (by 0.5% of its value, or by 0.05 for results of 100 and more, where whole numbers sit closer together than that).
 
 Because a guess is scored by its ratio to the answer, avoid questions whose answer is a calendar year or anything else where every sensible guess is within a few percent.

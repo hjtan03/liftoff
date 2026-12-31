@@ -5,7 +5,7 @@
  * the same launch at the same moment and the API agrees with the game about
  * which launch is today.
  */
-export const FIRST_LAUNCH_DATE = "2026-10-24";
+export const FIRST_LAUNCH_DATE = "2027-01-01";
 
 /** The time zone whose midnight starts each launch. It follows daylight saving, so the reset is always 12:00 a.m. on the East Coast. */
 const LAUNCH_TIME_ZONE = "America/New_York";
@@ -45,17 +45,34 @@ export function launchNumberAt(time: Date): number {
   );
 }
 
-/** The calendar date a launch plays on, like "Sat, Oct 24". */
-export function launchDateLabel(launchNumber: number): string {
+/**
+ * The Eastern calendar date a launch plays on, written with names this long.
+ * FIRST_LAUNCH_DATE is already an Eastern date and parses as midnight UTC, so
+ * it is written out in UTC: in Eastern time that moment is the evening before.
+ */
+function writeLaunchDate(
+  launchNumber: number,
+  nameLength: "short" | "long",
+): string {
   const date = new Date(
     Date.parse(FIRST_LAUNCH_DATE) + (launchNumber - 1) * MILLISECONDS_PER_DAY,
   );
   return date.toLocaleDateString("en-US", {
-    weekday: "short",
-    month: "short",
+    weekday: nameLength,
+    month: nameLength,
     day: "numeric",
     timeZone: "UTC",
   });
+}
+
+/** The calendar date a launch plays on, like "Fri, Jan 1". */
+export function launchDateLabel(launchNumber: number): string {
+  return writeLaunchDate(launchNumber, "short");
+}
+
+/** The first launch's calendar date in full, like "Friday, January 1", for the countdown. */
+export function firstLaunchDateInFull(): string {
+  return writeLaunchDate(1, "long");
 }
 
 /** The id of a launch's question set, which names its published file: the number padded to three digits. */

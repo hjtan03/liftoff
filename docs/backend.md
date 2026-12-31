@@ -44,7 +44,7 @@ Never prefix these with `VITE_`. Vite bundles every `VITE_*` variable into the J
 A launch is one day's set of five questions.
 
 - `launch = daysBetween(FIRST_LAUNCH_DATE, easternDate) + 1`, where `easternDate` is the calendar date in `America/New_York`. Every player rolls over to the next launch at the same moment, midnight Eastern (daylight saving included), and the API computes the same number as the game.
-- `FIRST_LAUNCH_DATE`, `LAUNCH_TIME_ZONE` and `launchNumberAt` live in `src/questions/schedule.ts`; the API imports them rather than repeating the date. Launch #001 is **Saturday, October 24, 2026**. Changing the date now renumbers every puzzle players have played. Before that date the game shows a countdown. `?launch=N` replays a past launch from the archive without recording guesses; a future launch needs `?launch=N&test`, for checking a set on a preview.
+- `FIRST_LAUNCH_DATE`, `LAUNCH_TIME_ZONE` and `launchNumberAt` live in `src/questions/schedule.ts`; the API imports them rather than repeating the date. Launch #001 is **Friday, January 1, 2027**. Changing the date now renumbers every puzzle players have played. Before that date the game shows a countdown. `?launch=N` replays a past launch from the archive without recording guesses; a future launch needs `?launch=N&test`, for checking a set on a preview.
 - The game fetches `/questions/NNN.json`, where `NNN` is the zero-padded launch number. The set's `id` equals the file name, which a test already enforces.
 
 ## Scoring
@@ -67,7 +67,7 @@ Request:
 {
   "launch": 1,
   "stage": 1,
-  "guess": 506
+  "guess": 184
 }
 ```
 

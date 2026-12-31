@@ -6,8 +6,8 @@ import { type Question, QuestionSetSchema } from "./schema";
 
 /** How many days of sets must be left after today; fewer fails CI while there is still time to write more. */
 const DAYS_OF_SETS_KEPT_READY = 14;
-/** Sets from this launch on were written with a margin around the rounding, so an answer never turns on a constant's last digit. */
-const FIRST_LAUNCH_WITH_ROUNDING_MARGIN = 70;
+/** Sets from 070 on, and 001, which was 070 until the relaunch swapped them, keep a margin around the rounding, so an answer never turns on a constant's last digit. */
+const hasRoundingMargin = (launch: number) => launch >= 70 || launch === 1;
 
 const publishedSets = import.meta.glob("/public/questions/*.json", {
   eager: true,
@@ -45,10 +45,10 @@ describe("published question sets", () => {
     );
     expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([]);
   });
-  it(`keep answers clear of a rounding boundary from ${formatQuestionSetId(FIRST_LAUNCH_WITH_ROUNDING_MARGIN)} on`, () => {
+  it("keep answers clear of a rounding boundary in 001 and from 070 on", () => {
     const tooClose = Object.values(publishedSets)
       .map((document) => QuestionSetSchema.parse(document))
-      .filter((set) => Number(set.id) >= FIRST_LAUNCH_WITH_ROUNDING_MARGIN)
+      .filter((set) => hasRoundingMargin(Number(set.id)))
       .flatMap((set) =>
         set.questions
           .filter((question) => !isClearOfRoundingBoundary(question))

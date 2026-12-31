@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { isOutOfDate, routeFor } from "./route";
 
-// Noon Eastern on October 26, 2026: launch 3.
-const LAUNCH_3 = new Date("2026-10-26T16:00:00Z");
+// Noon Eastern on January 3, 2027: launch 3.
+const LAUNCH_3 = new Date("2027-01-03T17:00:00Z");
 // Noon Eastern two days before launch 1.
-const BEFORE_LAUNCH = new Date("2026-10-22T16:00:00Z");
+const BEFORE_LAUNCH = new Date("2026-12-30T17:00:00Z");
 
 describe("routeFor", () => {
   it("plays today's launch with no address", () => {
@@ -55,9 +55,9 @@ describe("routeFor", () => {
 });
 
 describe("isOutOfDate", () => {
-  const JUST_BEFORE_MIDNIGHT = new Date("2026-10-27T03:59:59Z");
-  const MIDNIGHT = new Date("2026-10-27T04:00:00Z");
-  const TWO_DAYS_ON = new Date("2026-10-28T04:00:00Z");
+  const JUST_BEFORE_MIDNIGHT = new Date("2027-01-04T04:59:59Z");
+  const MIDNIGHT = new Date("2027-01-04T05:00:00Z");
+  const TWO_DAYS_ON = new Date("2027-01-05T05:00:00Z");
   const today = routeFor("", LAUNCH_3);
 
   it("keeps today's launch until midnight Eastern", () => {

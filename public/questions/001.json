@@ -2,115 +2,101 @@
   "id": "001",
   "questions": [
     {
-      "id": "marathon-walk",
-      "category": "Everyday",
-      "prompt": "Walking at a steady 5 km/h, how many minutes does it take to finish a marathon?",
-      "unit": "min",
+      "id": "new-years-day-to-july-4",
+      "category": "Calendar",
+      "prompt": "In a common year, how many days after New Year’s Day is the Fourth of July?",
+      "unit": "days",
       "rounding": "round",
-      "roundingNote": "Rounded to the nearest minute.",
+      "roundingNote": "Exact count.",
       "factors": [
         {
-          "key": "d",
-          "label": "Marathon distance",
-          "unit": "km",
-          "value": 42.195,
-          "source": "World Athletics standard"
+          "key": "m",
+          "label": "Days from January through June",
+          "unit": "days",
+          "value": 181,
+          "source": "Gregorian calendar"
         }
       ],
-      "formula": "d / 5 * 60"
+      "formula": "m + 4 - 1"
     },
     {
-      "id": "letter-sheets-on-a-field",
-      "category": "Sport",
-      "prompt": "How many US Letter sheets, laid long edge to long edge, cover a football field from goal line to goal line?",
-      "unit": "sheets",
-      "rounding": "ceil",
-      "roundingNote": "Partial sheet counts as a whole sheet (round up).",
+      "id": "sum-of-a-finished-sudoku",
+      "category": "Games",
+      "prompt": "Each of a sudoku’s 9 rows holds the digits 1 to 9 once. What do all the numbers in a finished grid add up to?",
+      "unit": "total",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
       "factors": [
         {
-          "key": "yd",
-          "label": "Goal line to goal line",
-          "unit": "yd",
-          "value": 100,
-          "source": "NFL rulebook"
+          "key": "n",
+          "label": "Rows, and digits in each",
+          "unit": "",
+          "value": 9,
+          "source": "Standard 9 × 9 sudoku"
+        }
+      ],
+      "formula": "n * (n * (n + 1) / 2)"
+    },
+    {
+      "id": "ski-lift-riders-in-an-hour",
+      "category": "Sport",
+      "prompt": "A ski lift has four-seat chairs, and one leaves every 6 seconds. With every seat full, how many skiers does it carry up in an hour?",
+      "unit": "skiers",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "s",
+          "label": "Seats on a chair",
+          "unit": "seats",
+          "value": 4,
+          "source": "Given in the question"
         },
         {
-          "key": "in",
-          "label": "Long edge of a Letter sheet",
-          "unit": "in",
-          "value": 11,
-          "source": "ANSI Letter, 8.5 × 11 in"
+          "key": "t",
+          "label": "Seconds between chairs",
+          "unit": "s",
+          "value": 6,
+          "source": "Given in the question"
         }
       ],
-      "formula": "yd * 36 / in"
+      "formula": "s * 3600 / t"
     },
     {
-      "id": "golf-balls-in-a-lane",
-      "category": "Sport",
-      "prompt": "How many golf balls fit in a single touching line along a 100 m sprint lane?",
-      "unit": "balls",
-      "rounding": "floor",
-      "roundingNote": "Complete balls only (round down). Use the minimum legal diameter.",
-      "factors": [
-        {
-          "key": "mm",
-          "label": "Golf ball diameter",
-          "unit": "mm",
-          "value": 42.67,
-          "source": "R&A / USGA minimum, 1.68 in"
-        }
-      ],
-      "formula": "100000 / mm"
-    },
-    {
-      "id": "credit-cards-to-the-rim",
-      "category": "Everyday",
-      "prompt": "How many credit cards would you stack to reach the rim of a regulation basketball hoop?",
-      "unit": "cards",
-      "rounding": "ceil",
-      "roundingNote": "You need to reach the rim (round up).",
-      "factors": [
-        {
-          "key": "ft",
-          "label": "Rim height",
-          "unit": "ft",
-          "value": 10,
-          "source": "NBA / FIBA regulation"
-        },
-        {
-          "key": "mm",
-          "label": "Credit card thickness",
-          "unit": "mm",
-          "value": 0.76,
-          "source": "ISO/IEC 7810 ID-1"
-        }
-      ],
-      "formula": "ft * 304.8 / mm"
-    },
-    {
-      "id": "light-laps-in-a-minute",
+      "id": "shoveling-a-snowy-driveway",
       "category": "Science",
-      "prompt": "How many complete laps of Earth’s equator could a beam of light make in one minute?",
-      "unit": "laps",
-      "rounding": "floor",
-      "roundingNote": "Complete laps only (round down).",
+      "prompt": "Fresh snow weighs about a tenth as much as water. How many kilograms of it do you shovel off a 10 × 5 m driveway under 30 cm of snow?",
+      "unit": "kg",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
       "factors": [
         {
-          "key": "c",
-          "label": "Speed of light",
-          "unit": "km/s",
-          "value": 299792.458,
-          "source": "SI definition"
-        },
-        {
-          "key": "eq",
-          "label": "Equator circumference",
-          "unit": "km",
-          "value": 40075,
-          "source": "WGS 84"
+          "key": "r",
+          "label": "Weight of fresh snow",
+          "unit": "kg/m³",
+          "value": 100,
+          "source": "US National Weather Service, 10-to-1 rule of thumb"
         }
       ],
-      "formula": "c * 60 / eq"
+      "formula": "10 * 5 * 0.3 * r"
+    },
+    {
+      "id": "birthdays-on-jupiter",
+      "category": "Space",
+      "prompt": "Jupiter takes 11.86 Earth years to go round the Sun. How many Jupiter birthdays has someone who is 90 on Earth had?",
+      "unit": "birthdays",
+      "rounding": "floor",
+      "roundingNote": "Complete Jupiter years only (round down).",
+      "factors": [
+        {
+          "key": "j",
+          "label": "One year on Jupiter",
+          "unit": "Earth years",
+          "value": 11.86,
+          "source": "NASA Jupiter Fact Sheet"
+        }
+      ],
+      "formula": "90 / j"
     }
   ]
 }

@@ -2,122 +2,115 @@
   "id": "003",
   "questions": [
     {
-      "id": "volume-of-a-shipping-container",
-      "category": "Everyday",
-      "prompt": "Measured on the outside, how many cubic meters does a standard 20 ft shipping container enclose?",
-      "unit": "m³",
-      "rounding": "round",
-      "roundingNote": "Rounded to the nearest cubic meter.",
-      "factors": [
-        {
-          "key": "l",
-          "label": "Shipping container length",
-          "unit": "ft",
-          "value": 20,
-          "source": "ISO 668, 20 ft container"
-        },
-        {
-          "key": "w",
-          "label": "Shipping container width",
-          "unit": "ft",
-          "value": 8,
-          "source": "ISO 668"
-        },
-        {
-          "key": "h",
-          "label": "Shipping container height",
-          "unit": "ft",
-          "value": 8.5,
-          "source": "ISO 668, 8 ft 6 in"
-        }
-      ],
-      "formula": "l * w * h * 304.8 ^ 3 / 1000000000"
-    },
-    {
-      "id": "outcomes-of-a-five-dice-roll",
-      "category": "Games",
-      "prompt": "Rolling five dice that can be told apart, how many different outcomes are there?",
-      "unit": "outcomes",
+      "id": "minutes-in-a-year",
+      "category": "Calendar",
+      "prompt": "How many minutes are in a common year?",
+      "unit": "minutes",
       "rounding": "round",
       "roundingNote": "Exact count.",
       "factors": [
         {
-          "key": "f",
-          "label": "Faces on a standard die",
-          "unit": "faces",
-          "value": 6,
-          "source": "Standard cubic die"
+          "key": "d",
+          "label": "Days in a common year",
+          "unit": "days",
+          "value": 365,
+          "source": "Gregorian calendar"
         }
       ],
-      "formula": "f ^ 5"
+      "formula": "d * 24 * 60"
     },
     {
-      "id": "dollar-bills-down-a-football-field",
-      "category": "Sport",
-      "prompt": "How many dollar bills, laid end to end, run the full length of a football field, end zones included?",
-      "unit": "bills",
-      "rounding": "ceil",
-      "roundingNote": "Enough to cover the length (round up).",
+      "id": "three-resolutions-from-ten",
+      "category": "Games",
+      "prompt": "Picking 3 New Year’s resolutions from a list of 10, in no order, how many different picks are there?",
+      "unit": "picks",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
       "factors": [
         {
-          "key": "in",
-          "label": "Dollar bill length",
-          "unit": "in",
-          "value": 6.14,
-          "source": "Bureau of Engraving and Printing"
+          "key": "n",
+          "label": "Resolutions on the list",
+          "unit": "resolutions",
+          "value": 10,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "n * (n - 1) * (n - 2) / 6"
+    },
+    {
+      "id": "marathons-in-a-year-of-5-km-runs",
+      "category": "Sport",
+      "prompt": "Running 5 km every day of a common year, how many complete marathons’ worth of distance do you cover?",
+      "unit": "marathons",
+      "rounding": "floor",
+      "roundingNote": "Complete marathons only (round down).",
+      "factors": [
+        {
+          "key": "km",
+          "label": "Marathon distance",
+          "unit": "km",
+          "value": 42.195,
+          "source": "World Athletics"
+        }
+      ],
+      "formula": "5 * 365 / km"
+    },
+    {
+      "id": "calories-in-a-flute-of-champagne",
+      "category": "Food",
+      "prompt": "A 150 mL flute of champagne is 12% alcohol by volume. How many food Calories does its alcohol carry?",
+      "unit": "kcal",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest Calorie.",
+      "factors": [
+        {
+          "key": "abv",
+          "label": "Alcohol by volume",
+          "unit": "",
+          "value": 0.12,
+          "source": "Given in the question"
         },
         {
-          "key": "ft",
-          "label": "Football field length, end zones included",
-          "unit": "ft",
-          "value": 360,
-          "source": "NFL rulebook"
-        }
-      ],
-      "formula": "ft * 12 / in"
-    },
-    {
-      "id": "seconds-for-a-kettle-to-boil-a-liter",
-      "category": "Science",
-      "prompt": "A 1,000 W kettle with no losses heats 1 L of water from 20 °C to 100 °C. How many seconds does it take?",
-      "unit": "s",
-      "rounding": "round",
-      "roundingNote": "Rounded to the nearest second.",
-      "factors": [
+          "key": "rho",
+          "label": "Density of ethanol",
+          "unit": "g/mL",
+          "value": 0.789,
+          "source": "CRC Handbook, 20 °C"
+        },
         {
-          "key": "kcal",
-          "label": "Kilocalorie (food Calorie)",
-          "unit": "J",
-          "value": 4184,
-          "source": "Thermochemical; warms 1 kg of water by 1 °C"
+          "key": "alc",
+          "label": "Energy in alcohol",
+          "unit": "kcal/g",
+          "value": 7,
+          "source": "Atwater general factors"
         }
       ],
-      "formula": "80 * kcal / 1000"
+      "formula": "150 * abv * rho * alc"
     },
     {
-      "id": "seconds-for-sunlight-to-reach-earth",
+      "id": "km-earth-travels-in-a-day",
       "category": "Space",
-      "prompt": "How many seconds does sunlight take to reach Earth?",
-      "unit": "s",
+      "prompt": "Treating Earth’s orbit as a circle, how many thousand km does Earth travel around the Sun from one midnight to the next?",
+      "unit": "thousand km",
       "rounding": "round",
-      "roundingNote": "Rounded to the nearest second.",
+      "roundingNote": "Rounded to the nearest thousand km.",
       "factors": [
         {
           "key": "au",
           "label": "Astronomical unit",
           "unit": "km",
           "value": 149597870.7,
-          "source": "IAU 2012 definition"
+          "source": "IAU 2012 Resolution B2"
         },
         {
-          "key": "c",
-          "label": "Speed of light",
-          "unit": "km/s",
-          "value": 299792.458,
-          "source": "SI definition"
+          "key": "y",
+          "label": "Days in a year",
+          "unit": "days",
+          "value": 365.25,
+          "source": "Julian year"
         }
       ],
-      "formula": "au / c"
+      "formula": "2 * 3.14159265 * au / y / 1000"
     }
   ]
 }

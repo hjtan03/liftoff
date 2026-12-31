@@ -2,122 +2,108 @@
   "id": "002",
   "questions": [
     {
-      "id": "diagonal-of-an-a4-sheet",
+      "id": "speed-of-the-times-square-ball",
       "category": "Everyday",
-      "prompt": "How many millimeters is it from one corner of an A4 sheet to the opposite corner?",
-      "unit": "mm",
+      "prompt": "On New Year’s Eve the Times Square ball drops 43 m in 60 seconds. How many centimeters a second is that?",
+      "unit": "cm/s",
       "rounding": "round",
-      "roundingNote": "Rounded to the nearest millimeter.",
+      "roundingNote": "Rounded to the nearest cm/s.",
       "factors": [
         {
-          "key": "l",
-          "label": "Long edge of an A4 sheet",
-          "unit": "mm",
-          "value": 297,
-          "source": "ISO 216"
-        },
-        {
-          "key": "s",
-          "label": "Short edge of an A4 sheet",
-          "unit": "mm",
-          "value": 210,
-          "source": "ISO 216"
-        }
-      ],
-      "formula": "(l ^ 2 + s ^ 2) ^ 0.5"
-    },
-    {
-      "id": "texas-holdem-starting-hands",
-      "category": "Games",
-      "prompt": "Ignoring the order they arrive in, how many different two-card hands can be dealt from a standard deck?",
-      "unit": "hands",
-      "rounding": "round",
-      "roundingNote": "Exact count.",
-      "factors": [
-        {
-          "key": "n",
-          "label": "Cards in a standard deck",
-          "unit": "cards",
-          "value": 52,
-          "source": "Standard 52-card deck"
-        }
-      ],
-      "formula": "n * (n - 1) / 2"
-    },
-    {
-      "id": "pucks-across-a-hockey-rink",
-      "category": "Sport",
-      "prompt": "How many hockey pucks, lying flat edge to edge, span an NHL rink from end to end?",
-      "unit": "pucks",
-      "rounding": "round",
-      "roundingNote": "Exact count.",
-      "factors": [
-        {
-          "key": "in",
-          "label": "Puck diameter",
-          "unit": "in",
-          "value": 3,
-          "source": "NHL Official Rules"
-        },
-        {
-          "key": "ft",
-          "label": "NHL rink length",
-          "unit": "ft",
-          "value": 200,
-          "source": "NHL Official Rules"
-        }
-      ],
-      "formula": "ft * 12 / in"
-    },
-    {
-      "id": "area-of-a-badminton-court",
-      "category": "Sport",
-      "prompt": "How many square meters is a badminton doubles court?",
-      "unit": "m²",
-      "rounding": "round",
-      "roundingNote": "Rounded to the nearest square meter.",
-      "factors": [
-        {
-          "key": "l",
-          "label": "Badminton court length",
+          "key": "h",
+          "label": "Drop",
           "unit": "m",
-          "value": 13.4,
-          "source": "BWF Laws of Badminton"
-        },
-        {
-          "key": "w",
-          "label": "Badminton doubles court width",
-          "unit": "m",
-          "value": 6.1,
-          "source": "BWF Laws of Badminton"
+          "value": 43,
+          "source": "Given in the question"
         }
       ],
-      "formula": "l * w"
+      "formula": "h * 100 / 60"
     },
     {
-      "id": "troy-ounces-in-a-liter-of-gold",
+      "id": "ipv4-addresses",
+      "category": "Tech",
+      "prompt": "IPv4 addresses are 32 bits long. How many million different addresses can there be?",
+      "unit": "million",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest million.",
+      "factors": [
+        {
+          "key": "b",
+          "label": "Address length",
+          "unit": "bits",
+          "value": 32,
+          "source": "IETF RFC 791"
+        }
+      ],
+      "formula": "2 ^ b / 1000000"
+    },
+    {
+      "id": "drives-to-cover-a-marathon",
+      "category": "Sport",
+      "prompt": "How many 300-yard golf drives, end to end, would cover a marathon?",
+      "unit": "drives",
+      "rounding": "ceil",
+      "roundingNote": "Enough to finish (round up).",
+      "factors": [
+        {
+          "key": "km",
+          "label": "Marathon distance",
+          "unit": "km",
+          "value": 42.195,
+          "source": "World Athletics"
+        },
+        {
+          "key": "yd",
+          "label": "Yard",
+          "unit": "m",
+          "value": 0.9144,
+          "source": "International yard, 1959"
+        }
+      ],
+      "formula": "km * 1000 / (300 * yd)"
+    },
+    {
+      "id": "days-a-lightning-bolt-runs-a-bulb",
       "category": "Science",
-      "prompt": "How many troy ounces of gold fill a one-liter box?",
-      "unit": "troy oz",
-      "rounding": "floor",
-      "roundingNote": "Whole ounces only (round down).",
+      "prompt": "A lightning bolt releases about a billion joules. How many days could that run a 60 W bulb?",
+      "unit": "days",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest day.",
       "factors": [
         {
-          "key": "rho",
-          "label": "Density of gold",
-          "unit": "g/cm³",
-          "value": 19.32,
-          "source": "CRC Handbook of Chemistry and Physics"
-        },
-        {
-          "key": "oz",
-          "label": "Troy ounce",
-          "unit": "g",
-          "value": 31.103,
-          "source": "International troy ounce"
+          "key": "e",
+          "label": "Energy in the bolt",
+          "unit": "J",
+          "value": 1000000000,
+          "source": "Given in the question"
         }
       ],
-      "formula": "1000 * rho / oz"
+      "formula": "e / 60 / 86400"
+    },
+    {
+      "id": "years-to-drive-to-the-sun",
+      "category": "Space",
+      "prompt": "Driving nonstop at 100 km/h, how many years would it take to reach the Sun?",
+      "unit": "years",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest year.",
+      "factors": [
+        {
+          "key": "au",
+          "label": "Astronomical unit",
+          "unit": "km",
+          "value": 149597870.7,
+          "source": "IAU 2012 Resolution B2"
+        },
+        {
+          "key": "y",
+          "label": "Hours in a Julian year",
+          "unit": "h",
+          "value": 8766,
+          "source": "IAU: 365.25 days"
+        }
+      ],
+      "formula": "au / 100 / y"
     }
   ]
 }
