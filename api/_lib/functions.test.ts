@@ -114,7 +114,7 @@ vi.mock("@supabase/supabase-js", () => {
 
 const PLAYER = "11111111-1111-4111-8111-111111111111";
 const OTHER_PLAYER = "22222222-2222-4222-8222-222222222222";
-const LAUNCH_3 = new Date("2026-10-26T16:00:00Z");
+const LAUNCH_3 = new Date("2027-01-03T17:00:00Z");
 
 const post = (body: unknown, playerId: string | null = PLAYER) =>
   new Request("https://liftoff.test/api", {

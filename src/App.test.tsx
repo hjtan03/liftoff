@@ -117,6 +117,9 @@ describe("opening the page", () => {
     vi.setSystemTime(noonOfLaunch(-1));
     await open();
     expect(screen.getByText("T−2 days")).toBeTruthy();
+    expect(document.querySelector(".note")?.textContent).toContain(
+      "lifts off at midnight Eastern on Friday, January 1. Five questions",
+    );
   });
 });
 

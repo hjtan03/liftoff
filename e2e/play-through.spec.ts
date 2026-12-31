@@ -234,6 +234,9 @@ test("before the first launch the site counts down", async ({ page }) => {
   await page.clock.setFixedTime(dayBefore);
   await page.goto("./");
   await expect(page.getByText("T−1 day")).toBeVisible();
+  await expect(page.locator(".card")).toContainText(
+    "midnight Eastern on Friday, January 1.",
+  );
   await expect(page.getByLabel("Your answer")).toHaveCount(0);
 });
 

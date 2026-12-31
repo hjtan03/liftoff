@@ -14,7 +14,7 @@ export const EXACT_ANSWERS = ["72", "4295", "154", "193", "171"];
 
 /** Noon Eastern on the day of a launch. */
 export const noonOfLaunch = (launch: number) =>
-  new Date(Date.UTC(2026, 9, 23 + launch, 17));
+  new Date(Date.UTC(2027, 0, launch, 17));
 
 /**
  * What jsdom lacks and the game asks a browser for, set up afresh for each
