@@ -2,22 +2,22 @@
   "id": "087",
   "questions": [
     {
-      "id": "hours-of-school-in-a-year",
-      "category": "Everyday",
-      "prompt": "Most US states set a school year of 180 days. At 6.5 hours a day, how many hours is that?",
-      "unit": "hours",
+      "id": "marshmallow-chicks-a-minute",
+      "category": "Food",
+      "prompt": "The factory that makes Peeps, the marshmallow Easter chicks, turns out about 5.5 million a day. If it runs around the clock, how many is that a minute?",
+      "unit": "Peeps",
       "rounding": "round",
-      "roundingNote": "Exact count.",
+      "roundingNote": "Rounded to the nearest one.",
       "factors": [
         {
-          "key": "d",
-          "label": "School days in a year",
-          "unit": "days",
-          "value": 180,
-          "source": "Education Commission of the States"
+          "key": "n",
+          "label": "Peeps made in a day",
+          "unit": "million",
+          "value": 5.5,
+          "source": "WHYY, inside the Just Born factory"
         }
       ],
-      "formula": "d * 6.5"
+      "formula": "n * 1000000 / (24 * 60)"
     },
     {
       "id": "hours-spent-brushing-teeth",

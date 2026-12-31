@@ -20,29 +20,22 @@
       "formula": "n * (n + 1) / 2"
     },
     {
-      "id": "white-keys-across-a-piano",
-      "category": "Music",
-      "prompt": "A full piano has 52 white keys, each 23.5 mm wide. How many millimeters wide is the keyboard?",
-      "unit": "mm",
+      "id": "crust-around-a-pie",
+      "category": "Food",
+      "prompt": "For Pi Day you bake a round pie, 9 inches across. How many inches of crust run around its edge?",
+      "unit": "in",
       "rounding": "round",
-      "roundingNote": "Exact count.",
+      "roundingNote": "Rounded to the nearest inch.",
       "factors": [
         {
-          "key": "n",
-          "label": "White keys",
-          "unit": "keys",
-          "value": 52,
-          "source": "Standard 88-key piano"
-        },
-        {
-          "key": "w",
-          "label": "White key width",
-          "unit": "mm",
-          "value": 23.5,
-          "source": "Standard modern piano keyboard"
+          "key": "d",
+          "label": "Width of the pie",
+          "unit": "in",
+          "value": 9,
+          "source": "Given in the question"
         }
       ],
-      "formula": "n * w"
+      "formula": "3.14159265 * d"
     },
     {
       "id": "ten-free-throws-in-a-row",

@@ -27,22 +27,29 @@
       "formula": "big ^ 2 / (2 * small ^ 2) * 100"
     },
     {
-      "id": "chess-positions-after-one-move-each",
-      "category": "Games",
-      "prompt": "Each side has 20 legal first moves in chess. How many different positions can the board show after White and Black have each moved once?",
-      "unit": "positions",
+      "id": "trips-at-lunar-new-year",
+      "category": "Travel",
+      "prompt": "For Lunar New Year 2025, people in China made about 9 billion trips in 40 days, many of them home to family. How many million trips a day is that?",
+      "unit": "million",
       "rounding": "round",
       "roundingNote": "Exact count.",
       "factors": [
         {
-          "key": "m",
-          "label": "Legal first moves per side",
-          "unit": "moves",
-          "value": 20,
-          "source": "FIDE Laws of Chess: 16 pawn moves and 4 knight moves"
+          "key": "t",
+          "label": "Trips in the season",
+          "unit": "billion",
+          "value": 9,
+          "source": "China’s Ministry of Transport, 2025"
+        },
+        {
+          "key": "d",
+          "label": "Length of the travel season",
+          "unit": "days",
+          "value": 40,
+          "source": "China’s Ministry of Transport, 2025"
         }
       ],
-      "formula": "m * m"
+      "formula": "t * 1000 / d"
     },
     {
       "id": "f1-laps-at-silverstone",

@@ -45,29 +45,29 @@
       "formula": "c ^ p"
     },
     {
-      "id": "outs-in-a-baseball-game",
+      "id": "the-april-fools-fastball",
       "category": "Sport",
-      "prompt": "A full baseball game is nine innings, and each team gets three outs in each. How many outs is that in all?",
-      "unit": "outs",
+      "prompt": "For April Fools’ Day 1985, Sports Illustrated made up a pitcher who could throw 168 miles an hour. How many feet a second is that?",
+      "unit": "ft/s",
       "rounding": "round",
-      "roundingNote": "Exact count.",
+      "roundingNote": "Rounded to the nearest foot per second.",
       "factors": [
         {
-          "key": "i",
-          "label": "Innings",
-          "unit": "innings",
-          "value": 9,
-          "source": "Official Baseball Rules"
+          "key": "v",
+          "label": "The made-up fastball",
+          "unit": "mph",
+          "value": 168,
+          "source": "Sports Illustrated, April 1, 1985"
         },
         {
-          "key": "o",
-          "label": "Outs per team per inning",
-          "unit": "outs",
-          "value": 3,
-          "source": "Official Baseball Rules"
+          "key": "mi",
+          "label": "Mile",
+          "unit": "ft",
+          "value": 5280,
+          "source": "US customary units"
         }
       ],
-      "formula": "i * 2 * o"
+      "formula": "v * mi / 3600"
     },
     {
       "id": "ice-above-the-water",
