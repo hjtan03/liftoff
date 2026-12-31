@@ -67,7 +67,7 @@ Request:
 {
   "launch": 1,
   "stage": 1,
-  "guess": 506
+  "guess": 72
 }
 ```
 

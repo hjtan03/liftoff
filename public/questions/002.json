@@ -2,122 +2,115 @@
   "id": "002",
   "questions": [
     {
-      "id": "diagonal-of-an-a4-sheet",
-      "category": "Everyday",
-      "prompt": "How many millimeters is it from one corner of an A4 sheet to the opposite corner?",
-      "unit": "mm",
+      "id": "minutes-in-a-year",
+      "category": "Calendar",
+      "prompt": "How many minutes are in a common year?",
+      "unit": "minutes",
       "rounding": "round",
-      "roundingNote": "Rounded to the nearest millimeter.",
+      "roundingNote": "Exact count.",
       "factors": [
         {
-          "key": "l",
-          "label": "Long edge of an A4 sheet",
-          "unit": "mm",
-          "value": 297,
-          "source": "ISO 216"
-        },
-        {
-          "key": "s",
-          "label": "Short edge of an A4 sheet",
-          "unit": "mm",
-          "value": 210,
-          "source": "ISO 216"
+          "key": "d",
+          "label": "Days in a common year",
+          "unit": "days",
+          "value": 365,
+          "source": "Gregorian calendar"
         }
       ],
-      "formula": "(l ^ 2 + s ^ 2) ^ 0.5"
+      "formula": "d * 24 * 60"
     },
     {
-      "id": "texas-holdem-starting-hands",
+      "id": "three-resolutions-from-ten",
       "category": "Games",
-      "prompt": "Ignoring the order they arrive in, how many different two-card hands can be dealt from a standard deck?",
-      "unit": "hands",
+      "prompt": "Picking 3 New Year’s resolutions from a list of 10, in no order, how many different picks are there?",
+      "unit": "picks",
       "rounding": "round",
       "roundingNote": "Exact count.",
       "factors": [
         {
           "key": "n",
-          "label": "Cards in a standard deck",
-          "unit": "cards",
-          "value": 52,
-          "source": "Standard 52-card deck"
+          "label": "Resolutions on the list",
+          "unit": "resolutions",
+          "value": 10,
+          "source": "Given in the question"
         }
       ],
-      "formula": "n * (n - 1) / 2"
+      "formula": "n * (n - 1) * (n - 2) / 6"
     },
     {
-      "id": "pucks-across-a-hockey-rink",
+      "id": "marathons-in-a-year-of-5-km-runs",
       "category": "Sport",
-      "prompt": "How many hockey pucks, lying flat edge to edge, span an NHL rink from end to end?",
-      "unit": "pucks",
-      "rounding": "round",
-      "roundingNote": "Exact count.",
-      "factors": [
-        {
-          "key": "in",
-          "label": "Puck diameter",
-          "unit": "in",
-          "value": 3,
-          "source": "NHL Official Rules"
-        },
-        {
-          "key": "ft",
-          "label": "NHL rink length",
-          "unit": "ft",
-          "value": 200,
-          "source": "NHL Official Rules"
-        }
-      ],
-      "formula": "ft * 12 / in"
-    },
-    {
-      "id": "area-of-a-badminton-court",
-      "category": "Sport",
-      "prompt": "How many square meters is a badminton doubles court?",
-      "unit": "m²",
-      "rounding": "round",
-      "roundingNote": "Rounded to the nearest square meter.",
-      "factors": [
-        {
-          "key": "l",
-          "label": "Badminton court length",
-          "unit": "m",
-          "value": 13.4,
-          "source": "BWF Laws of Badminton"
-        },
-        {
-          "key": "w",
-          "label": "Badminton doubles court width",
-          "unit": "m",
-          "value": 6.1,
-          "source": "BWF Laws of Badminton"
-        }
-      ],
-      "formula": "l * w"
-    },
-    {
-      "id": "troy-ounces-in-a-liter-of-gold",
-      "category": "Science",
-      "prompt": "How many troy ounces of gold fill a one-liter box?",
-      "unit": "troy oz",
+      "prompt": "Running 5 km every day of a common year, how many complete marathons’ worth of distance do you cover?",
+      "unit": "marathons",
       "rounding": "floor",
-      "roundingNote": "Whole ounces only (round down).",
+      "roundingNote": "Complete marathons only (round down).",
       "factors": [
+        {
+          "key": "km",
+          "label": "Marathon distance",
+          "unit": "km",
+          "value": 42.195,
+          "source": "World Athletics"
+        }
+      ],
+      "formula": "5 * 365 / km"
+    },
+    {
+      "id": "calories-in-a-flute-of-champagne",
+      "category": "Food",
+      "prompt": "A 150 mL flute of champagne is 12% alcohol by volume. How many food Calories does its alcohol carry?",
+      "unit": "kcal",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest Calorie.",
+      "factors": [
+        {
+          "key": "abv",
+          "label": "Alcohol by volume",
+          "unit": "",
+          "value": 0.12,
+          "source": "Given in the question"
+        },
         {
           "key": "rho",
-          "label": "Density of gold",
-          "unit": "g/cm³",
-          "value": 19.32,
-          "source": "CRC Handbook of Chemistry and Physics"
+          "label": "Density of ethanol",
+          "unit": "g/mL",
+          "value": 0.789,
+          "source": "CRC Handbook, 20 °C"
         },
         {
-          "key": "oz",
-          "label": "Troy ounce",
-          "unit": "g",
-          "value": 31.103,
-          "source": "International troy ounce"
+          "key": "alc",
+          "label": "Energy in alcohol",
+          "unit": "kcal/g",
+          "value": 7,
+          "source": "Atwater general factors"
         }
       ],
-      "formula": "1000 * rho / oz"
+      "formula": "150 * abv * rho * alc"
+    },
+    {
+      "id": "km-earth-travels-in-a-day",
+      "category": "Space",
+      "prompt": "Treating Earth’s orbit as a circle, how many thousand km does Earth travel around the Sun from one midnight to the next?",
+      "unit": "thousand km",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest thousand km.",
+      "factors": [
+        {
+          "key": "au",
+          "label": "Astronomical unit",
+          "unit": "km",
+          "value": 149597870.7,
+          "source": "IAU 2012 Resolution B2"
+        },
+        {
+          "key": "y",
+          "label": "Days in a year",
+          "unit": "days",
+          "value": 365.25,
+          "source": "Julian year"
+        }
+      ],
+      "formula": "2 * 3.14159265 * au / y / 1000"
     }
   ]
 }

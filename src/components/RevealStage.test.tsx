@@ -47,13 +47,13 @@ describe("RevealStage", () => {
   });
 
   it("shows the working: every factor with its source, the notes, and the answer", () => {
-    render(stage({ result: resultOf(500, " 42 km at 5 km/h ") }));
+    render(stage({ result: resultOf(70, " 43 m in 60 s ") }));
     for (const factor of question.factors) {
       expect(screen.getAllByText(factor.source).length).toBeGreaterThan(0);
     }
-    expect(screen.getByText("42 km at 5 km/h")).toBeTruthy();
+    expect(screen.getByText("43 m in 60 s")).toBeTruthy();
     expect(document.querySelector(".round-note")?.textContent).toContain(
-      `506 ${question.unit}`,
+      `72 ${question.unit}`,
     );
   });
 

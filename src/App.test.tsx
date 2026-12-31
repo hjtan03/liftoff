@@ -159,7 +159,7 @@ describe("a launch with the server down", () => {
     expect(screen.getByLabelText<HTMLInputElement>("Your answer").value).toBe(
       "12",
     );
-    await flyStage(1, "400");
+    await flyStage(1, "60");
     page.unmount();
     await open();
     expect(screen.getByText("In orbit.")).toBeTruthy();
@@ -181,7 +181,7 @@ describe("a launch with the server down", () => {
   it("flies again from the first question, with the first result kept", async () => {
     await open();
     for (let stage = 1; stage <= 5; stage += 1) {
-      await flyStage(stage, "400");
+      await flyStage(stage, "200");
       await click(/Next stage|Flight report/);
     }
     // The report comes up on the next animation frame, which runs in real time.
@@ -195,7 +195,7 @@ describe("a launch with the server down", () => {
   it("keeps a replay out of the history, and its guesses off the server", async () => {
     vi.setSystemTime(noonOfLaunch(3));
     await open("?launch=1");
-    await flyStage(1, "506");
+    await flyStage(1, EXACT_ANSWERS[0]);
     expect(screen.getByText("Docked.")).toBeTruthy();
     expect(requestsTo("/api/guess")).toEqual([]);
     expect(localStorage.getItem(RUN_STORAGE_KEY)).toBeNull();
