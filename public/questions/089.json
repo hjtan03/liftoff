@@ -88,22 +88,29 @@
       "formula": "100 * 1000 / v / 3600"
     },
     {
-      "id": "shooting-star",
+      "id": "telescope-against-the-eye",
       "category": "Space",
-      "prompt": "A Perseid meteor hits the air at 59 km a second. How many milliseconds does it take to streak 80 km across the sky?",
-      "unit": "ms",
+      "prompt": "In the dark your pupil opens to about 7 mm across. How many times as much light does a telescope with a lens 100 mm across take in?",
+      "unit": "times",
       "rounding": "round",
-      "roundingNote": "Rounded to the nearest millisecond.",
+      "roundingNote": "Rounded to the nearest whole number.",
       "factors": [
         {
-          "key": "v",
-          "label": "Speed of a Perseid",
-          "unit": "km/s",
-          "value": 59,
-          "source": "NASA Perseids Facts"
+          "key": "p",
+          "label": "Pupil in the dark",
+          "unit": "mm",
+          "value": 7,
+          "source": "Astronomers’ standard for a dark-adapted eye"
+        },
+        {
+          "key": "t",
+          "label": "Telescope’s lens",
+          "unit": "mm",
+          "value": 100,
+          "source": "Given in the question"
         }
       ],
-      "formula": "80 / v * 1000"
+      "formula": "(t / p) ^ 2"
     }
   ]
 }
