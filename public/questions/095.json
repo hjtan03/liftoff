@@ -2,22 +2,29 @@
   "id": "095",
   "questions": [
     {
-      "id": "space-heater-in-a-cold-month",
-      "category": "Everyday",
-      "prompt": "A 1,500 W space heater runs 8 hours a day for 30 days. How many kilowatt-hours does it use?",
-      "unit": "kWh",
+      "id": "riding-the-longest-escalator",
+      "category": "Travel",
+      "prompt": "The longest escalator in the Americas, at Wheaton station near Washington, DC, is 230 feet long and moves 90 feet a minute. How many seconds is the ride?",
+      "unit": "seconds",
       "rounding": "round",
-      "roundingNote": "Exact count.",
+      "roundingNote": "Rounded to the nearest second.",
       "factors": [
         {
-          "key": "w",
-          "label": "Heater power",
-          "unit": "W",
-          "value": 1500,
-          "source": "Given in the question"
+          "key": "l",
+          "label": "Length of the escalator",
+          "unit": "ft",
+          "value": 230,
+          "source": "Washington Metropolitan Area Transit Authority"
+        },
+        {
+          "key": "v",
+          "label": "Speed of the escalator",
+          "unit": "ft/min",
+          "value": 90,
+          "source": "Maryland Association of Counties, 2021"
         }
       ],
-      "formula": "w * 8 * 30 / 1000"
+      "formula": "l / v * 60"
     },
     {
       "id": "opening-moves-in-go",

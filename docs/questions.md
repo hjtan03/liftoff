@@ -47,3 +47,100 @@ Rule for every question: each input is either a canonical, sourced constant or s
 Checked by the same test: no question id is used twice in any set. In 001 and from 070 on, the unrounded result also keeps clear of the point where the rounding would tip to the next whole number (by 0.5% of its value, or by 0.05 for results of 100 and more, where whole numbers sit closer together than that).
 
 Because a guess is scored by its ratio to the answer, avoid questions whose answer is a calendar year or anything else where every sensible guess is within a few percent.
+
+## Seasonal questions
+
+Players like a question that matches a holiday coming up, so this is a standing rule for every new batch:
+
+1. **Start with the calendar.** List the US holidays and big cultural days in the batch's dates, and check each date: many move from year to year. Set N plays on the first launch date plus N − 1 days.
+2. **Give each one or two themed questions**, on the day itself or up to two days before. The other questions stay general.
+3. **Themed questions follow every other rule**: sourced constants, no repeated id or topic, the rounding margin. They must also still make sense in the archive months later, so name the day in the question ("For Pi Day you bake…") rather than saying "today" or "this weekend".
+4. **If `FIRST_LAUNCH_DATE` changes, match the themed sets to their days again.** A test in `src/questions/sets.test.ts` holds the list below and fails until that is done; add each new themed set to it.
+
+The next batch starts at set 101, on April 11, 2027. CI starts failing on March 28 if it isn't written by then.
+
+| Set | Plays on    | Day                                  |
+| --- | ----------- | ------------------------------------ |
+| 001 | January 1   | New Year's Day                       |
+| 002 | January 2   | the New Year (the Times Square ball) |
+| 003 | January 3   | the New Year (resolutions)           |
+| 033 | February 2  | Groundhog Day                        |
+| 037 | February 6  | Lunar New Year                       |
+| 045 | February 14 | Valentine's Day                      |
+| 073 | March 14    | Pi Day                               |
+| 076 | March 17    | St. Patrick's Day                    |
+| 087 | March 28    | Easter                               |
+| 091 | April 1     | April Fools' Day                     |
+
+### Waiting for their season
+
+These were taken out because they would have played at the wrong time of year. Use each in a set that plays in its season, then take it off this list.
+
+**Thanksgiving, late November** (was in 034):
+
+```json
+{
+  "id": "minutes-to-roast-a-turkey",
+  "category": "Food",
+  "prompt": "A common rule of thumb roasts a turkey 15 minutes per pound. How many minutes for a 16 lb bird?",
+  "unit": "minutes",
+  "rounding": "round",
+  "roundingNote": "Exact count.",
+  "factors": [
+    {
+      "key": "r",
+      "label": "Roasting time",
+      "unit": "min/lb",
+      "value": 15,
+      "source": "Given in the question"
+    }
+  ],
+  "formula": "16 * r"
+}
+```
+
+**The Perseid meteor shower, around August 12** (was in 089):
+
+```json
+{
+  "id": "shooting-star",
+  "category": "Space",
+  "prompt": "A Perseid meteor hits the air at 59 km a second. How many milliseconds does it take to streak 80 km across the sky?",
+  "unit": "ms",
+  "rounding": "round",
+  "roundingNote": "Rounded to the nearest millisecond.",
+  "factors": [
+    {
+      "key": "v",
+      "label": "Speed of a Perseid",
+      "unit": "km/s",
+      "value": 59,
+      "source": "NASA Perseids Facts"
+    }
+  ],
+  "formula": "80 / v * 1000"
+}
+```
+
+**Winter, December to February** (was in 095):
+
+```json
+{
+  "id": "space-heater-in-a-cold-month",
+  "category": "Everyday",
+  "prompt": "A 1,500 W space heater runs 8 hours a day for 30 days. How many kilowatt-hours does it use?",
+  "unit": "kWh",
+  "rounding": "round",
+  "roundingNote": "Exact count.",
+  "factors": [
+    {
+      "key": "w",
+      "label": "Heater power",
+      "unit": "W",
+      "value": 1500,
+      "source": "Given in the question"
+    }
+  ],
+  "formula": "w * 8 * 30 / 1000"
+}
+```
