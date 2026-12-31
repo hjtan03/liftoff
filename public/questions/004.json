@@ -24,7 +24,14 @@
           "source": "US customary definition"
         }
       ],
-      "formula": "mi * 12 / in"
+      "formula": "mi * 12 / in",
+      "hints": {
+        "numbers": {
+          "factors": ["in", "mi"],
+          "conversions": []
+        },
+        "setup": "Divide the length of a mile by the long edge of a sheet, with both in inches."
+      }
     },
     {
       "id": "pocket-pairs-in-holdem",
@@ -49,12 +56,20 @@
           "source": "Standard 52-card deck"
         }
       ],
-      "formula": "r * s * (s - 1) / 2"
+      "formula": "r * s * (s - 1) / 2",
+      "hints": {
+        "term": "A card’s rank is its number or letter, such as nine or king. Its suit is hearts, spades, diamonds or clubs.",
+        "numbers": {
+          "factors": ["r", "s"],
+          "conversions": []
+        },
+        "setup": "Each rank has one card in every suit. Count the different pairs you can make from those cards, then multiply by the number of ranks."
+      }
     },
     {
       "id": "table-tennis-balls-down-a-cricket-pitch",
       "category": "Sport",
-      "prompt": "How many table tennis balls in a touching line span a cricket pitch from wicket to wicket?",
+      "prompt": "How many table tennis balls, touching in a line, fit along a cricket pitch from wicket to wicket?",
       "unit": "balls",
       "rounding": "floor",
       "roundingNote": "Complete balls only (round down).",
@@ -74,7 +89,15 @@
           "source": "MCC Laws of Cricket"
         }
       ],
-      "formula": "yd * 914.4 / mm"
+      "formula": "yd * 914.4 / mm",
+      "hints": {
+        "term": "The wickets are the sets of wooden stumps at each end of a cricket pitch, the strip the ball is bowled along.",
+        "numbers": {
+          "factors": ["mm", "yd"],
+          "conversions": ["1 yard = 914.4 mm"]
+        },
+        "setup": "Divide the distance between the wickets by the width of a ball, with both in the same unit."
+      }
     },
     {
       "id": "percent-of-carbon-14-left-after-10000-years",
@@ -92,19 +115,27 @@
           "source": "Cambridge half-life"
         }
       ],
-      "formula": "100 / 2 ^ (10000 / t)"
+      "formula": "100 / 2 ^ (10000 / t)",
+      "hints": {
+        "term": "Carbon-14 is a slightly radioactive kind of carbon. Its half-life is how long it takes for half of it to decay.",
+        "numbers": {
+          "factors": ["t"],
+          "conversions": []
+        },
+        "setup": "Divide the time by carbon-14’s half-life to see how many times the sample has halved, which won’t be a whole number. Raise two to that power and divide the full amount by it."
+      }
     },
     {
       "id": "suns-between-the-sun-and-earth",
       "category": "Space",
-      "prompt": "How many Suns, side by side, would bridge the distance from the Sun to Earth?",
+      "prompt": "How many Suns, side by side, fit in the average distance from the Sun to Earth?",
       "unit": "Suns",
       "rounding": "floor",
       "roundingNote": "Complete Suns only (round down).",
       "factors": [
         {
           "key": "au",
-          "label": "Astronomical unit",
+          "label": "Average distance from Earth to the Sun",
           "unit": "km",
           "value": 149597870.7,
           "source": "IAU 2012 definition"
@@ -117,7 +148,14 @@
           "source": "IAU 2015 nominal value"
         }
       ],
-      "formula": "au / (2 * r)"
+      "formula": "au / (2 * r)",
+      "hints": {
+        "numbers": {
+          "factors": ["au", "r"],
+          "conversions": []
+        },
+        "setup": "Divide the distance from the Sun to Earth by the width of the Sun, which is twice its radius."
+      }
     }
   ]
 }

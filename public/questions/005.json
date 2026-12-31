@@ -24,7 +24,15 @@
           "source": "NFL rulebook"
         }
       ],
-      "formula": "yd * 914.4 / mm"
+      "formula": "yd * 914.4 / mm",
+      "hints": {
+        "term": "A EUR pallet is the standard wooden shipping pallet used across Europe.",
+        "numbers": {
+          "factors": ["mm"],
+          "conversions": ["1 yard = 914.4 mm"]
+        },
+        "setup": "Divide the length between the goal lines by the long side of a pallet, with both in the same unit."
+      }
     },
     {
       "id": "streaming-a-terabyte",
@@ -42,7 +50,15 @@
           "source": "SI prefix: 10¹² bytes"
         }
       ],
-      "formula": "tb * 8 / 25000000 / 3600"
+      "formula": "tb * 8 / 25000000 / 3600",
+      "hints": {
+        "term": "A bit is the smallest piece of digital data, and a megabit is a million of them. File sizes are counted in bytes, which are bigger than bits, and a terabyte is a huge number of bytes.",
+        "numbers": {
+          "factors": ["tb"],
+          "conversions": ["1 byte = 8 bits", "1 megabit = 1,000,000 bits"]
+        },
+        "setup": "Turn the terabyte into bits, then divide by the bits that arrive each second. That gives seconds, so turn them into hours."
+      }
     },
     {
       "id": "tennis-balls-across-an-nba-court",
@@ -67,7 +83,14 @@
           "source": "ITF ball specification, 6.54–6.86 cm"
         }
       ],
-      "formula": "ft * 30.48 / cm"
+      "formula": "ft * 30.48 / cm",
+      "hints": {
+        "numbers": {
+          "factors": ["ft", "cm"],
+          "conversions": ["1 foot = 30.48 cm"]
+        },
+        "setup": "Divide the length of the court by the width of a ball, with both in the same unit."
+      }
     },
     {
       "id": "meters-a-kilowatt-hour-lifts-a-car",
@@ -86,13 +109,21 @@
         },
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
         }
       ],
-      "formula": "e / (1000 * g)"
+      "formula": "e / (1000 * g)",
+      "hints": {
+        "term": "A kilowatt-hour is the unit on an electricity bill: the energy a 1,000 W heater uses in an hour.",
+        "numbers": {
+          "factors": ["e", "g"],
+          "conversions": []
+        },
+        "setup": "Turn the kilowatt-hour into joules: multiply its watts by the seconds in an hour. Lifting takes mass times gravity times height, so divide the joules by the mass and by gravity."
+      }
     },
     {
       "id": "radio-to-mars",
@@ -110,7 +141,14 @@
           "source": "SI definition"
         }
       ],
-      "formula": "225000000 / c / 60"
+      "formula": "225000000 / c / 60",
+      "hints": {
+        "numbers": {
+          "factors": ["c"],
+          "conversions": []
+        },
+        "setup": "Divide the distance by the speed of light to get seconds, then turn them into minutes."
+      }
     }
   ]
 }

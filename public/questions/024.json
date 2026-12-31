@@ -17,7 +17,10 @@
           "source": "SI day, 24 × 60 × 60"
         }
       ],
-      "formula": "1000000000 / s"
+      "formula": "1000000000 / s",
+      "hints": {
+        "setup": "Divide the seconds by the number of seconds in a day."
+      }
     },
     {
       "id": "steps-to-walk-a-mile",
@@ -35,7 +38,14 @@
           "source": "International mile, 1959"
         }
       ],
-      "formula": "mi / 0.75"
+      "formula": "mi / 0.75",
+      "hints": {
+        "numbers": {
+          "factors": ["mi"],
+          "conversions": []
+        },
+        "setup": "Divide the length of a mile in meters by the length of one step."
+      }
     },
     {
       "id": "milliseconds-for-a-tennis-serve",
@@ -53,7 +63,19 @@
           "source": "ITF Rules of Tennis"
         }
       ],
-      "formula": "ft * 304.8 / (200 / 3.6)"
+      "formula": "ft * 304.8 / (200 / 3.6)",
+      "hints": {
+        "term": "A millisecond is a thousandth of a second.",
+        "numbers": {
+          "factors": ["ft"],
+          "conversions": [
+            "1 foot = 0.3048 m",
+            "1 second = 1,000 milliseconds",
+            "1 m/s = 3.6 km/h"
+          ]
+        },
+        "setup": "Turn the speed into meters per second and the court’s length into meters, then divide the length by the speed. Count the answer in thousandths of a second."
+      }
     },
     {
       "id": "years-until-an-eighth-of-carbon-14-is-left",
@@ -71,7 +93,15 @@
           "source": "Cambridge half-life"
         }
       ],
-      "formula": "3 * t"
+      "formula": "3 * t",
+      "hints": {
+        "term": "Carbon-14 is a slightly radioactive kind of carbon. Its half-life is how long it takes for half of it to decay.",
+        "numbers": {
+          "factors": ["t"],
+          "conversions": []
+        },
+        "setup": "Count how many times you halve the whole sample to get down to one-eighth. Multiply that by carbon-14’s half-life."
+      }
     },
     {
       "id": "jupiters-spin-speed",
@@ -89,7 +119,14 @@
           "source": "IAU 2015 nominal value"
         }
       ],
-      "formula": "2 * 3.14159265 * j / 10"
+      "formula": "2 * 3.14159265 * j / 10",
+      "hints": {
+        "numbers": {
+          "factors": ["j"],
+          "conversions": []
+        },
+        "setup": "Jupiter’s equator is two pi times its radius long. Divide that by the hours in one turn."
+      }
     }
   ]
 }

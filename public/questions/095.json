@@ -24,7 +24,10 @@
           "source": "Maryland Association of Counties, 2021"
         }
       ],
-      "formula": "l / v * 60"
+      "formula": "l / v * 60",
+      "hints": {
+        "setup": "Divide the length of the escalator by its speed to get minutes, then turn them into seconds."
+      }
     },
     {
       "id": "opening-moves-in-go",
@@ -42,7 +45,11 @@
           "source": "Standard Go board"
         }
       ],
-      "formula": "n ^ 2 * (n ^ 2 - 1)"
+      "formula": "n ^ 2 * (n ^ 2 - 1)",
+      "hints": {
+        "term": "Go is an ancient board game in which players place stones to surround territory.",
+        "setup": "The first stone can go on any point. Multiply the number of points by the number still empty for the second."
+      }
     },
     {
       "id": "running-in-a-decathlon",
@@ -50,7 +57,7 @@
       "prompt": "A decathlon’s running events are the 100 m, 400 m, 1,500 m and 110 m hurdles. How many meters of racing is that?",
       "unit": "m",
       "rounding": "round",
-      "roundingNote": "Exact count.",
+      "roundingNote": "Exact.",
       "factors": [
         {
           "key": "a",
@@ -67,7 +74,11 @@
           "source": "World Athletics, decathlon"
         }
       ],
-      "formula": "a + b + 100 + 110"
+      "formula": "a + b + 100 + 110",
+      "hints": {
+        "term": "A decathlon is a track and field contest of ten events, scored together.",
+        "setup": "Add up the length of all the races."
+      }
     },
     {
       "id": "flights-of-the-arctic-tern",
@@ -85,7 +96,11 @@
           "source": "Egevang et al., PNAS, 2010"
         }
       ],
-      "formula": "d / 365"
+      "formula": "d / 365",
+      "hints": {
+        "term": "A tern is a slim seabird, a bit like a small gull.",
+        "setup": "Divide the distance in a year by the days in a year."
+      }
     },
     {
       "id": "darkness-in-an-eclipse",
@@ -110,7 +125,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "w / v * 3600"
+      "formula": "w / v * 3600",
+      "hints": {
+        "term": "In a total solar eclipse, the Moon passes in front of the Sun and hides it completely.",
+        "setup": "Divide the width of the shadow by its speed to get hours, then turn them into seconds."
+      }
     }
   ]
 }

@@ -17,7 +17,15 @@
           "source": "LEGO system: three 3.2 mm plates"
         }
       ],
-      "formula": "1000 / h"
+      "formula": "1000 / h",
+      "hints": {
+        "term": "The studs are the round bumps on top of a brick.",
+        "numbers": {
+          "factors": ["h"],
+          "conversions": []
+        },
+        "setup": "Divide a meter by the height of a brick, with both in millimeters."
+      }
     },
     {
       "id": "license-plates-from-three-letters-and-four-digits",
@@ -42,7 +50,10 @@
           "source": "0 through 9"
         }
       ],
-      "formula": "l ^ 3 * dg ^ 4"
+      "formula": "l ^ 3 * dg ^ 4",
+      "hints": {
+        "setup": "Every position can be anything, whatever the others are. Multiply the choices for each position together: letters for the first ones, digits for the rest."
+      }
     },
     {
       "id": "games-in-an-nba-season",
@@ -67,7 +78,10 @@
           "source": "NBA"
         }
       ],
-      "formula": "t * gp / 2"
+      "formula": "t * gp / 2",
+      "hints": {
+        "setup": "Multiply the teams by the games each plays. Every game has two teams in it, so that counts each game twice: halve it."
+      }
     },
     {
       "id": "energy-to-boil-away-a-liter",
@@ -92,7 +106,18 @@
           "source": "Latent heat of vaporization of water"
         }
       ],
-      "formula": "cw * 80 + lv"
+      "formula": "cw * 80 + lv",
+      "hints": {
+        "term": "A kilojoule is a unit of energy: about what a 1,000 W kettle uses in a second.",
+        "numbers": {
+          "factors": ["cw", "lv"],
+          "conversions": [
+            "1 kilojoule = 1,000 joules",
+            "1 liter of water weighs 1,000 g"
+          ]
+        },
+        "setup": "Multiply the water’s grams by the degrees it has to warm to reach boiling, and by the energy that warms one gram by a degree. Add the grams times the energy that boils one gram away, and count it in kilojoules."
+      }
     },
     {
       "id": "moon-in-arcminutes",
@@ -117,7 +142,15 @@
           "source": "NASA Moon Fact Sheet"
         }
       ],
-      "formula": "moon / d * 180 / 3.14159265 * 60"
+      "formula": "moon / d * 180 / 3.14159265 * 60",
+      "hints": {
+        "term": "An arcminute is a small slice of an angle, used for things in the sky. It is to a degree what a minute is to an hour.",
+        "numbers": {
+          "factors": ["moon", "d"],
+          "conversions": ["1 degree = 60 arcminutes", "1 radian = 57.3 degrees"]
+        },
+        "setup": "Divide the Moon’s width by its distance to get an angle in radians. Turn that into degrees, then into arcminutes."
+      }
     }
   ]
 }

@@ -44,13 +44,15 @@ Launch 001 plays on the first launch date in `src/questions/schedule.ts`, and ea
 
 Rule for every question: each input is either a canonical, sourced constant or stated in the prompt. No pure-trivia numbers.
 
-Checked by the same test: no question id is used twice in any set. In 001 and from 070 on, the unrounded result also keeps clear of the point where the rounding would tip to the next whole number (by 0.5% of its value, or by 0.05 for results of 100 and more, where whole numbers sit closer together than that).
+Rule for every question: it comes with hints, written by hand along with it (see [Hints](#hints)), and its prompt is one a typical adult reads once and understands. Explain or avoid jargon and unusual units.
+
+Checked by the same test: every question has a `setup` hint, and no question id is used twice in any set. In 001 and from 070 on, the unrounded result also keeps clear of the point where the rounding would tip to the next whole number (by 0.5% of its value, or by 0.05 for results of 100 and more, where whole numbers sit closer together than that).
 
 Because a guess is scored by its ratio to the answer, avoid questions whose answer is a calendar year or anything else where every sensible guess is within a few percent.
 
 ## Hints
 
-A question can offer up to three hints, each of which costs the player a share of the stage's fuel (`HINTS` in `src/game/scoring.ts`). They go in an optional `hints` object:
+A question offers up to three hints, each of which costs the player a share of the stage's fuel (`HINTS` in `src/game/scoring.ts`). They go in a `hints` object, and a test requires every published question to have at least the `setup` one:
 
 ```json
 {
@@ -70,6 +72,14 @@ A question can offer up to three hints, each of which costs the player a share o
 | `setup`   | Method   | Says in words how to work it out, with no values. Always there when a question has hints.                                                                                                              | 50%, no exact bonus |
 
 The schema refuses a hint that names a factor the question doesn't have, a `term` or `setup` that says the answer or a factor the prompt doesn't state (a round figure for it counts too), and a `setup` with any number in digits. The game offers only the hints a question has.
+
+What to write:
+
+- `setup`, for every question: one or two short sentences saying which steps to take, in order. A player who reads it should know what to do but still have to find or guess the numbers. Don't use a symbol or a name the prompt hasn't explained.
+- `term`, only when a typical American adult might not know a word or a unit in the prompt. Explain only words the prompt uses.
+- `numbers`, only for constants that the prompt doesn't state and that aren't common knowledge. Leave out things like 24 hours in a day, 12 inches in a foot or 52 cards in a deck. Include conversions between metric and US units, and put the ones written into the formula under `conversions`.
+
+Write each hint after reading the question and its formula, never from a template. Before publishing a batch, have someone who didn't write it read a sample and ask of each hint: does it give away too much, is it wrong, or is it useless? If more than 3 of 60 fail, check them all. What the first review found is in [hints-review.md](hints-review.md).
 
 ![The hints on a phone: offered, one taken, the reveal and the report](images/hints-phone.png)
 

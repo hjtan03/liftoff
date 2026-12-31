@@ -17,7 +17,11 @@
           "source": "Braille Authority of North America"
         }
       ],
-      "formula": "2 ^ d - 1"
+      "formula": "2 ^ d - 1",
+      "hints": {
+        "term": "Braille is writing made of raised dots, read by touch. A cell is the small block of dots for one letter.",
+        "setup": "Each dot can be one of two things, so every dot doubles the number of patterns. Start at one, double it once for each dot, then take away the pattern with nothing raised."
+      }
     },
     {
       "id": "pizza-topping-combinations",
@@ -35,12 +39,15 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "2 ^ t"
+      "formula": "2 ^ t",
+      "hints": {
+        "setup": "Each topping is either on or off, so every topping doubles the number of pizzas. Start at one and double it once for each topping."
+      }
     },
     {
       "id": "wheel-turns-on-a-bike",
       "category": "Sport",
-      "prompt": "A bike’s front gear has 50 teeth and its back gear 16, so each turn of the pedals turns the wheel 50 ÷ 16 times. Pedaling 90 turns a minute, how many times does the wheel turn in a minute?",
+      "prompt": "A bike’s front gear has 50 teeth and its back gear 16. Pedaling 90 turns a minute, how many times does the back wheel turn in a minute?",
       "unit": "turns",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest turn.",
@@ -60,7 +67,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "90 * a / b"
+      "formula": "90 * a / b",
+      "hints": {
+        "setup": "Divide the front teeth by the back teeth to get the wheel turns for one turn of the pedals. Then multiply by the pedal turns in a minute."
+      }
     },
     {
       "id": "cooler-on-mont-blanc",
@@ -85,7 +95,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "l * h / 1000"
+      "formula": "l * h / 1000",
+      "hints": {
+        "term": "Mont Blanc, on the border of France and Italy, is the highest mountain in the Alps.",
+        "setup": "Turn the height into kilometers, then multiply by the cooling for each one."
+      }
     },
     {
       "id": "andromeda-on-its-way",
@@ -93,7 +107,7 @@
       "prompt": "The Andromeda galaxy is heading toward ours at about 110 km a second. How many km/h is that?",
       "unit": "km/h",
       "rounding": "round",
-      "roundingNote": "Exact count.",
+      "roundingNote": "Exact.",
       "factors": [
         {
           "key": "v",
@@ -103,7 +117,11 @@
           "source": "NASA Hubble"
         }
       ],
-      "formula": "v * 3600"
+      "formula": "v * 3600",
+      "hints": {
+        "term": "A galaxy is a giant group of stars. Andromeda is the nearest large one to our own, the Milky Way.",
+        "setup": "Multiply the distance in a second by the seconds in an hour."
+      }
     }
   ]
 }

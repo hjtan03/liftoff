@@ -24,7 +24,14 @@
           "source": "International foot, 1959"
         }
       ],
-      "formula": "ft * 1000 / d"
+      "formula": "ft * 1000 / d",
+      "hints": {
+        "numbers": {
+          "factors": ["d"],
+          "conversions": ["1 foot = 0.3048 m"]
+        },
+        "setup": "Divide the length of a foot by the width of a quarter, with both in millimeters."
+      }
     },
     {
       "id": "tiles-in-a-double-six-domino-set",
@@ -42,7 +49,11 @@
           "source": "Double-six domino set"
         }
       ],
-      "formula": "n * (n + 1) / 2"
+      "formula": "n * (n + 1) / 2",
+      "hints": {
+        "term": "A double is a tile with the same number of spots on both halves.",
+        "setup": "Pair every spot count with every other one, then halve that, because each tile gets counted twice. Then add the doubles, one for each spot count."
+      }
     },
     {
       "id": "basketballs-along-an-nba-court",
@@ -67,7 +78,14 @@
           "source": "NBA official ball, size 7"
         }
       ],
-      "formula": "len * 12 / (circ / 3.14159265)"
+      "formula": "len * 12 / (circ / 3.14159265)",
+      "hints": {
+        "numbers": {
+          "factors": ["len", "circ"],
+          "conversions": []
+        },
+        "setup": "Divide the ball’s circumference by pi to get its width. Then divide the length of the court by it, in the same unit."
+      }
     },
     {
       "id": "echo-from-a-cliff",
@@ -85,12 +103,19 @@
           "source": "Dry air at 20 °C"
         }
       ],
-      "formula": "v * 2 / 2"
+      "formula": "v * 2 / 2",
+      "hints": {
+        "numbers": {
+          "factors": ["v"],
+          "conversions": []
+        },
+        "setup": "Multiply the speed of sound by the time. The sound went there and back, so the cliff is only half that far."
+      }
     },
     {
       "id": "earths-between-earth-and-the-moon",
       "category": "Space",
-      "prompt": "How many Earths, side by side, fit in the gap between Earth and the Moon at their average distance?",
+      "prompt": "Side by side, how many Earths fit in the average distance from Earth to the Moon?",
       "unit": "Earths",
       "rounding": "floor",
       "roundingNote": "Complete Earths only (round down).",
@@ -110,7 +135,14 @@
           "source": "IUGG mean radius × 2"
         }
       ],
-      "formula": "d / de"
+      "formula": "d / de",
+      "hints": {
+        "numbers": {
+          "factors": ["d", "de"],
+          "conversions": []
+        },
+        "setup": "Divide the distance to the Moon by Earth’s width, and keep only the whole Earths."
+      }
     }
   ]
 }

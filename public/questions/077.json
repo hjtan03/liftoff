@@ -17,7 +17,10 @@
           "source": "Standard 12-hour clock"
         }
       ],
-      "formula": "2 * h * (h + 1) / 2"
+      "formula": "2 * h * (h + 1) / 2",
+      "hints": {
+        "setup": "Add up the strikes for every hour on the clock face. The hands go around twice a day, so double it."
+      }
     },
     {
       "id": "video-uploaded-every-minute",
@@ -35,7 +38,10 @@
           "source": "YouTube press figures"
         }
       ],
-      "formula": "h / 24"
+      "formula": "h / 24",
+      "hints": {
+        "setup": "The hours uploaded are the hours you have to watch. Divide by the hours in a day."
+      }
     },
     {
       "id": "pickleball-courts-on-a-tennis-court",
@@ -60,7 +66,11 @@
           "source": "USA Pickleball rulebook"
         }
       ],
-      "formula": "60 * 120 / (w * l)"
+      "formula": "60 * 120 / (w * l)",
+      "hints": {
+        "term": "Pickleball is a paddle game a bit like tennis, played on a smaller court.",
+        "setup": "Work out the area of the big space and of a pickleball court, then divide."
+      }
     },
     {
       "id": "tree-height-from-its-shadow",
@@ -68,7 +78,7 @@
       "prompt": "A person 1.8 m tall casts a shadow 2.4 m long. At the same moment a tree’s shadow is 20 m long. How many meters tall is the tree?",
       "unit": "m",
       "rounding": "round",
-      "roundingNote": "Exact, by matching triangles.",
+      "roundingNote": "Exact.",
       "factors": [
         {
           "key": "p",
@@ -85,7 +95,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "20 * p / s"
+      "formula": "20 * p / s",
+      "hints": {
+        "setup": "At the same moment, everything’s height compares with its shadow in the same way. Divide the person’s height by their shadow, then multiply by the tree’s shadow."
+      }
     },
     {
       "id": "halleys-comet-since-1066",
@@ -103,7 +116,11 @@
           "source": "NASA, 1P/Halley"
         }
       ],
-      "formula": "(1986 - 1066) / p"
+      "formula": "(1986 - 1066) / p",
+      "hints": {
+        "term": "The Bayeux Tapestry is a long embroidered cloth that tells the story of the Norman conquest of England.",
+        "setup": "Count the years between the two visits, then divide by the time the comet takes to come back."
+      }
     }
   ]
 }

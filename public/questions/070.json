@@ -17,12 +17,19 @@
           "source": "World Athletics standard"
         }
       ],
-      "formula": "d / 5 * 60"
+      "formula": "d / 5 * 60",
+      "hints": {
+        "numbers": {
+          "factors": ["d"],
+          "conversions": []
+        },
+        "setup": "Divide the length of a marathon by the walking speed to get hours, then turn them into minutes."
+      }
     },
     {
       "id": "letter-sheets-on-a-field",
       "category": "Sport",
-      "prompt": "How many US Letter sheets, laid long edge to long edge, cover a football field from goal line to goal line?",
+      "prompt": "How many US Letter sheets, laid end to end the long way, reach from goal line to goal line on a football field?",
       "unit": "sheets",
       "rounding": "ceil",
       "roundingNote": "Partial sheet counts as a whole sheet (round up).",
@@ -42,7 +49,14 @@
           "source": "ANSI Letter, 8.5 × 11 in"
         }
       ],
-      "formula": "yd * 36 / in"
+      "formula": "yd * 36 / in",
+      "hints": {
+        "numbers": {
+          "factors": ["in"],
+          "conversions": []
+        },
+        "setup": "Turn the length between the goal lines into inches, then divide by the long edge of a sheet."
+      }
     },
     {
       "id": "golf-balls-in-a-lane",
@@ -60,7 +74,14 @@
           "source": "R&A / USGA minimum, 1.68 in"
         }
       ],
-      "formula": "100000 / mm"
+      "formula": "100000 / mm",
+      "hints": {
+        "numbers": {
+          "factors": ["mm"],
+          "conversions": []
+        },
+        "setup": "Divide the length of the lane by the width of a golf ball, with both in millimeters."
+      }
     },
     {
       "id": "credit-cards-to-the-rim",
@@ -85,7 +106,14 @@
           "source": "ISO/IEC 7810 ID-1"
         }
       ],
-      "formula": "ft * 304.8 / mm"
+      "formula": "ft * 304.8 / mm",
+      "hints": {
+        "numbers": {
+          "factors": ["ft", "mm"],
+          "conversions": ["1 foot = 304.8 mm"]
+        },
+        "setup": "Divide the height of the rim by the thickness of a card, with both in millimeters."
+      }
     },
     {
       "id": "light-laps-in-a-minute",
@@ -110,7 +138,14 @@
           "source": "WGS 84"
         }
       ],
-      "formula": "c * 60 / eq"
+      "formula": "c * 60 / eq",
+      "hints": {
+        "numbers": {
+          "factors": ["c", "eq"],
+          "conversions": []
+        },
+        "setup": "Work out how far light goes in a minute, then divide by the distance around the equator."
+      }
     }
   ]
 }

@@ -40,9 +40,9 @@ const SCALES: Record<string, number> = {
   trillion: 1e12,
 };
 const words = (record: Record<string, number>) => Object.keys(record).join("|");
-/** Digits not attached to a word, as in "IPv4", or a number word, with a scale after it if there is one. */
+/** Digits not part of a name, as in "IPv4" and "carbon-14", or a number word, with a scale after it if there is one. */
 const NUMBER = new RegExp(
-  `(?<![\\p{L}\\d.])(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)(?:[ -]?(${words(SCALES)})\\b|\\s?(%))?` +
+  `(?<![\\p{L}\\d.]|\\p{L}-)(\\d[\\d,]*(?:\\.\\d+)?|\\.\\d+)(?:[ -]?(${words(SCALES)})\\b|\\s?(%))?` +
     `|\\b(${words(NUMBER_WORDS)})(?:-(${words(NUMBER_WORDS)}))?(?: (${words(SCALES)}))?\\b`,
   "giu",
 );

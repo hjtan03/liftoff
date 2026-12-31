@@ -17,7 +17,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "p * 12 * 10"
+      "formula": "p * 12 * 10",
+      "hints": {
+        "setup": "Multiply the monthly price by the months in a year, then by the years."
+      }
     },
     {
       "id": "losing-slowly-at-roulette",
@@ -42,7 +45,11 @@
           "source": "American double-zero roulette"
         }
       ],
-      "formula": "500 * ((p - r) - r) / p"
+      "formula": "500 * ((p - r) - r) / p",
+      "hints": {
+        "term": "Roulette is a casino game in which a ball lands in a numbered pocket of a spinning wheel.",
+        "setup": "On average, you win on the red pockets and lose on all the others. Find how many more ways there are to lose than to win, divide by all the pockets, and multiply by the bets."
+      }
     },
     {
       "id": "tennis-balls-at-wimbledon",
@@ -67,7 +74,11 @@
           "source": "The Championships, Wimbledon"
         }
       ],
-      "formula": "b / d"
+      "formula": "b / d",
+      "hints": {
+        "term": "Wimbledon is the famous tennis tournament held in London every summer.",
+        "setup": "Divide the balls by the days."
+      }
     },
     {
       "id": "growing-a-stalactite",
@@ -85,7 +96,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "1000 / g"
+      "formula": "1000 / g",
+      "hints": {
+        "term": "A stalactite is a stone icicle that hangs from the roof of a cave, built up by dripping water.",
+        "setup": "Divide a meter by the growth in a year, with both in millimeters."
+      }
     },
     {
       "id": "hydrogen-burned-by-the-sun",
@@ -103,7 +118,11 @@
           "source": "NASA Sun-Earth Day"
         }
       ],
-      "formula": "h * 86400 / 1000000"
+      "formula": "h * 86400 / 1000000",
+      "hints": {
+        "term": "To fuse is to squeeze small atoms together into bigger ones, which is what makes the Sun shine. A tonne is a metric ton, or a thousand kilograms.",
+        "setup": "Multiply the tonnes in a second by the seconds in a day, then count the result in trillions."
+      }
     }
   ]
 }

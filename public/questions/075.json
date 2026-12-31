@@ -17,7 +17,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "1000 * (1 + r) ^ 30"
+      "formula": "1000 * (1 + r) ^ 30",
+      "hints": {
+        "setup": "Each year the money is multiplied by one plus the growth rate. Do that once for every year."
+      }
     },
     {
       "id": "cuts-on-a-painted-cube",
@@ -25,7 +28,7 @@
       "prompt": "A big wooden cube is painted, then sawn into 10 × 10 × 10 small cubes. How many small cubes have paint on at least one side?",
       "unit": "cubes",
       "rounding": "round",
-      "roundingNote": "Exact count: all of them, less the unpainted 8 × 8 × 8 core.",
+      "roundingNote": "Exact count.",
       "factors": [
         {
           "key": "n",
@@ -35,7 +38,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "n ^ 3 - (n - 2) ^ 3"
+      "formula": "n ^ 3 - (n - 2) ^ 3",
+      "hints": {
+        "setup": "The unpainted cubes form a smaller cube hidden inside, one layer in from every side. Take that away from all the small cubes."
+      }
     },
     {
       "id": "stones-in-a-curling-game",
@@ -60,7 +66,11 @@
           "source": "World Curling, Rules of Curling"
         }
       ],
-      "formula": "e * 2 * s"
+      "formula": "e * 2 * s",
+      "hints": {
+        "term": "In curling, players slide heavy polished stones down the ice toward a target.",
+        "setup": "Multiply the rounds by the stones each team slides, then double it for both teams."
+      }
     },
     {
       "id": "one-bacterium-after-five-hours",
@@ -78,7 +88,10 @@
           "source": "USDA Food Safety and Inspection Service"
         }
       ],
-      "formula": "2 ^ (5 * 60 / t)"
+      "formula": "2 ^ (5 * 60 / t)",
+      "hints": {
+        "setup": "Work out how many times the bacteria double in that time. Then start from a single one and double it that many times."
+      }
     },
     {
       "id": "moon-rocks-per-moonwalker",
@@ -103,7 +116,10 @@
           "source": "NASA, Apollo program"
         }
       ],
-      "formula": "r / w"
+      "formula": "r / w",
+      "hints": {
+        "setup": "Divide the weight of the rock by the number of people."
+      }
     }
   ]
 }

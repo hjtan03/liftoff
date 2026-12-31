@@ -31,7 +31,14 @@
           "source": "US customary units (231 in³)"
         }
       ],
-      "formula": "acre / 12 * (ft * 10) ^ 3 / gal"
+      "formula": "acre / 12 * (ft * 10) ^ 3 / gal",
+      "hints": {
+        "numbers": {
+          "factors": ["acre", "gal"],
+          "conversions": ["1 m³ = 1,000 liters", "1 foot = 0.3048 m"]
+        },
+        "setup": "Picture the rain as a sheet of water covering the acre, an inch deep. Work out its volume, then turn it into gallons."
+      }
     },
     {
       "id": "moores-law-over-20-years",
@@ -49,7 +56,11 @@
           "source": "Moore’s law, 1975 revision"
         }
       ],
-      "formula": "2 ^ (20 / p)"
+      "formula": "2 ^ (20 / p)",
+      "hints": {
+        "term": "A transistor is a tiny electronic switch. A chip’s power comes from how many it has.",
+        "setup": "Work out how many times the count doubles in that time, then multiply that many twos together."
+      }
     },
     {
       "id": "games-in-an-nfl-season",
@@ -74,7 +85,10 @@
           "source": "NFL, since 2021"
         }
       ],
-      "formula": "t * gp / 2"
+      "formula": "t * gp / 2",
+      "hints": {
+        "setup": "Multiply the teams by the games each plays. Every game has two teams in it, so that counts each game twice: halve it."
+      }
     },
     {
       "id": "kinetic-energy-of-a-car",
@@ -92,12 +106,20 @@
           "source": "3,600 s per hour ÷ 1,000 m per km"
         }
       ],
-      "formula": "0.5 * 1500 * (100 / kmh) ^ 2 / 1000"
+      "formula": "0.5 * 1500 * (100 / kmh) ^ 2 / 1000",
+      "hints": {
+        "term": "Kinetic energy is the energy something has because it is moving. A kilojoule is a unit of energy: about what a 1,000 W kettle uses in a second.",
+        "numbers": {
+          "factors": ["kmh"],
+          "conversions": ["1 kilojoule = 1,000 joules"]
+        },
+        "setup": "Turn the speed into meters per second. Kinetic energy is half the mass times that speed squared, which gives joules, so count them in thousands."
+      }
     },
     {
       "id": "how-much-shorter-a-turn-of-earth-is",
       "category": "Space",
-      "prompt": "Earth turns 366.2422 times against the stars in a 365.2422-day year. How many seconds shorter than 24 hours is one turn?",
+      "prompt": "In a year of 365.2422 days, Earth really spins 366.2422 times. How many seconds shorter than 24 hours is one spin?",
       "unit": "seconds",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest second.",
@@ -110,7 +132,10 @@
           "source": "IERS"
         }
       ],
-      "formula": "86400 / (y + 1)"
+      "formula": "86400 / (y + 1)",
+      "hints": {
+        "setup": "Divide the time in the year by the number of turns to get the length of one turn. Then see how far short of a full day that falls."
+      }
     }
   ]
 }

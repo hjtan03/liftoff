@@ -17,7 +17,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "1000000 / rate / 86400"
+      "formula": "1000000 / rate / 86400",
+      "hints": {
+        "setup": "Every dollar takes a second, so divide by the number of seconds in a day."
+      }
     },
     {
       "id": "minutes-to-read-a-terabyte",
@@ -35,12 +38,20 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "1000000 / rate / 60"
+      "formula": "1000000 / rate / 60",
+      "hints": {
+        "term": "MB and TB are megabytes and terabytes, measures of how much data there is. A terabyte is much bigger than a megabyte.",
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 terabyte = 1,000,000 megabytes"]
+        },
+        "setup": "Turn the drive’s terabyte into megabytes and divide by the megabytes read each second. Then turn seconds into minutes."
+      }
     },
     {
       "id": "minutes-an-nhl-team-plays",
       "category": "Sport",
-      "prompt": "An NHL game has three 20-minute periods. How many minutes of regulation play does a team have in an 82-game season?",
+      "prompt": "An NHL game has three 20-minute periods. How many minutes of regulation play did a team have in the 82-game 2025–26 season?",
       "unit": "minutes",
       "rounding": "round",
       "roundingNote": "Exact count.",
@@ -60,7 +71,11 @@
           "source": "NHL"
         }
       ],
-      "formula": "3 * p * gp"
+      "formula": "3 * p * gp",
+      "hints": {
+        "term": "Regulation play is the normal length of a game, without overtime.",
+        "setup": "Multiply the periods by their length to get the minutes in a game. Then multiply by the games in a season."
+      }
     },
     {
       "id": "a-degree-of-longitude-at-60-north",
@@ -78,7 +93,15 @@
           "source": "WGS 84 ellipsoid"
         }
       ],
-      "formula": "eq / 2 / 360"
+      "formula": "eq / 2 / 360",
+      "hints": {
+        "term": "Latitude is how far north or south you are, and longitude how far east or west. A circle of latitude is a ring around Earth, parallel to the equator.",
+        "numbers": {
+          "factors": ["eq"],
+          "conversions": []
+        },
+        "setup": "Halve the distance around the equator, then divide by the degrees in a full circle."
+      }
     },
     {
       "id": "gravity-aboard-the-iss",
@@ -96,7 +119,15 @@
           "source": "IUGG mean radius"
         }
       ],
-      "formula": "(r / (r + 400)) ^ 2 * 100"
+      "formula": "(r / (r + 400)) ^ 2 * 100",
+      "hints": {
+        "term": "The ISS is the International Space Station.",
+        "numbers": {
+          "factors": ["r"],
+          "conversions": []
+        },
+        "setup": "Measure both distances from Earth’s center: the surface, and the surface plus the height. Divide the smaller by the larger, square it, and make it a percentage."
+      }
     }
   ]
 }

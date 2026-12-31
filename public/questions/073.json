@@ -17,7 +17,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "n * (n + 1) / 2"
+      "formula": "n * (n + 1) / 2",
+      "hints": {
+        "setup": "Pair the first cake with the last, the second with the one before the last, and so on: every pair has the same total. Multiply that total by the number of pairs."
+      }
     },
     {
       "id": "crust-around-a-pie",
@@ -35,7 +38,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "3.14159265 * d"
+      "formula": "3.14159265 * d",
+      "hints": {
+        "setup": "The crust is a circle, so multiply the width of the pie by pi."
+      }
     },
     {
       "id": "ten-free-throws-in-a-row",
@@ -53,7 +59,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "100 * p ^ 10"
+      "formula": "100 * p ^ 10",
+      "hints": {
+        "term": "A free throw is an unguarded shot from a line, given after a foul.",
+        "setup": "Start with the chance of making one, and multiply by it again for every other throw. Make the result a percentage."
+      }
     },
     {
       "id": "balloons-to-lift-a-cat",
@@ -71,7 +81,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "4000 / b"
+      "formula": "4000 / b",
+      "hints": {
+        "setup": "Turn the cat’s weight into grams, then divide by what one balloon lifts."
+      }
     },
     {
       "id": "saturn-v-first-stage",
@@ -96,7 +109,11 @@
           "source": "Rocketdyne F-1, five engines"
         }
       ],
-      "formula": "p / b"
+      "formula": "p / b",
+      "hints": {
+        "term": "Propellant is a rocket’s fuel plus the oxygen to burn it. A tonne is a metric ton, or a thousand kilograms.",
+        "setup": "Divide the propellant by the amount burned each second."
+      }
     }
   ]
 }

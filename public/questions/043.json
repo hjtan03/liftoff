@@ -17,7 +17,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "(60 - 9) * h * 365 / 1000"
+      "formula": "(60 - 9) * h * 365 / 1000",
+      "hints": {
+        "term": "A kilowatt-hour is the unit on an electricity bill: the energy a 1,000 W heater uses in an hour. A common year is any year that isn’t a leap year.",
+        "setup": "Find how many watts the LED saves, then multiply by the hours it is on in a year. Count the result in thousands."
+      }
     },
     {
       "id": "bridge-hands",
@@ -35,7 +39,11 @@
           "source": "Standard 52-card deck"
         }
       ],
-      "formula": "n * (n - 1) * (n - 2) * (n - 3) * (n - 4) * (n - 5) * (n - 6) * (n - 7) * (n - 8) * (n - 9) * (n - 10) * (n - 11) * (n - 12) / 6227020800 / 1000000000"
+      "formula": "n * (n - 1) * (n - 2) * (n - 3) * (n - 4) * (n - 5) * (n - 6) * (n - 7) * (n - 8) * (n - 9) * (n - 10) * (n - 11) * (n - 12) / 6227020800 / 1000000000",
+      "hints": {
+        "term": "Bridge is a card game in which the whole deck is dealt out to four players.",
+        "setup": "Multiply the choices for each card in turn. Divide by the number of orders the cards of one hand could come in, which you count the same way: any of them could come first, any of the rest second, and so on."
+      }
     },
     {
       "id": "pool-lengths-to-swim-the-channel",
@@ -60,7 +68,14 @@
           "source": "World Aquatics"
         }
       ],
-      "formula": "21 * mile / pool"
+      "formula": "21 * mile / pool",
+      "hints": {
+        "numbers": {
+          "factors": ["mile"],
+          "conversions": []
+        },
+        "setup": "Turn the miles into meters, then divide by the length of the pool."
+      }
     },
     {
       "id": "distance-to-the-horizon-on-a-beach",
@@ -78,7 +93,15 @@
           "source": "IUGG mean radius"
         }
       ],
-      "formula": "(2 * r * 1.7) ^ 0.5"
+      "formula": "(2 * r * 1.7) ^ 0.5",
+      "hints": {
+        "term": "Refraction is the way air bends light, which lets you see slightly past the true horizon.",
+        "numbers": {
+          "factors": ["r"],
+          "conversions": []
+        },
+        "setup": "Double Earth’s radius and multiply it by your eye height, both in meters. The distance to the horizon is very close to the square root of that."
+      }
     },
     {
       "id": "gps-signal-delay",
@@ -103,7 +126,15 @@
           "source": "SI definition of the meter"
         }
       ],
-      "formula": "h / c * 1000"
+      "formula": "h / c * 1000",
+      "hints": {
+        "term": "A millisecond is a thousandth of a second.",
+        "numbers": {
+          "factors": ["c"],
+          "conversions": ["1 second = 1,000 milliseconds"]
+        },
+        "setup": "Divide the distance by the speed of light, then count the answer in thousandths of a second."
+      }
     }
   ]
 }

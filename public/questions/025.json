@@ -17,7 +17,10 @@
           "source": "Gregorian calendar"
         }
       ],
-      "formula": "(21 * d + 5) * 24"
+      "formula": "(21 * d + 5) * 24",
+      "hints": {
+        "setup": "Multiply your age in years by the days in a normal year and add the leap days. Then turn days into hours."
+      }
     },
     {
       "id": "hours-to-drive-around-the-equator",
@@ -35,7 +38,14 @@
           "source": "WGS 84"
         }
       ],
-      "formula": "eq / 100"
+      "formula": "eq / 100",
+      "hints": {
+        "numbers": {
+          "factors": ["eq"],
+          "conversions": []
+        },
+        "setup": "Divide the distance around the equator by the speed."
+      }
     },
     {
       "id": "meters-run-on-a-home-run",
@@ -53,7 +63,14 @@
           "source": "MLB Official Baseball Rules"
         }
       ],
-      "formula": "4 * ft * 304.8 / 1000"
+      "formula": "4 * ft * 304.8 / 1000",
+      "hints": {
+        "numbers": {
+          "factors": ["ft"],
+          "conversions": ["1 foot = 0.3048 m"]
+        },
+        "setup": "Add up the distances between the bases, all the way back to home plate, and turn the total into meters."
+      }
     },
     {
       "id": "how-many-times-faster-light-is-than-sound",
@@ -78,7 +95,14 @@
           "source": "Dry air at 20 °C"
         }
       ],
-      "formula": "c * 1000 / v"
+      "formula": "c * 1000 / v",
+      "hints": {
+        "numbers": {
+          "factors": ["c", "v"],
+          "conversions": []
+        },
+        "setup": "Divide the speed of light by the speed of sound, with both in meters per second."
+      }
     },
     {
       "id": "surface-area-of-the-moon",
@@ -96,7 +120,14 @@
           "source": "NASA Moon fact sheet"
         }
       ],
-      "formula": "4 * 3.14159265 * r ^ 2"
+      "formula": "4 * 3.14159265 * r ^ 2",
+      "hints": {
+        "numbers": {
+          "factors": ["r"],
+          "conversions": []
+        },
+        "setup": "A sphere’s surface is four times pi times its radius squared."
+      }
     }
   ]
 }

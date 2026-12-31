@@ -24,7 +24,15 @@
           "source": "ISO 216"
         }
       ],
-      "formula": "(l ^ 2 + s ^ 2) ^ 0.5"
+      "formula": "(l ^ 2 + s ^ 2) ^ 0.5",
+      "hints": {
+        "term": "A4 is the standard paper size outside North America, a little taller and narrower than US Letter.",
+        "numbers": {
+          "factors": ["l", "s"],
+          "conversions": []
+        },
+        "setup": "The two edges and the diagonal make a right triangle. Square the edges, add them, and take the square root."
+      }
     },
     {
       "id": "texas-holdem-starting-hands",
@@ -42,7 +50,10 @@
           "source": "Standard 52-card deck"
         }
       ],
-      "formula": "n * (n - 1) / 2"
+      "formula": "n * (n - 1) / 2",
+      "hints": {
+        "setup": "Multiply the choices for the first card by the choices for the second. The order doesn’t matter, so halve it."
+      }
     },
     {
       "id": "pucks-across-a-hockey-rink",
@@ -67,7 +78,14 @@
           "source": "NHL Official Rules"
         }
       ],
-      "formula": "ft * 12 / in"
+      "formula": "ft * 12 / in",
+      "hints": {
+        "numbers": {
+          "factors": ["in", "ft"],
+          "conversions": []
+        },
+        "setup": "Turn the length of the rink into inches, then divide by the width of a puck."
+      }
     },
     {
       "id": "area-of-a-badminton-court",
@@ -92,7 +110,15 @@
           "source": "BWF Laws of Badminton"
         }
       ],
-      "formula": "l * w"
+      "formula": "l * w",
+      "hints": {
+        "term": "A doubles court is the full width of a badminton court, including the strips down each side.",
+        "numbers": {
+          "factors": ["l", "w"],
+          "conversions": []
+        },
+        "setup": "Multiply the length of the court by its width."
+      }
     },
     {
       "id": "troy-ounces-in-a-liter-of-gold",
@@ -117,7 +143,15 @@
           "source": "International troy ounce"
         }
       ],
-      "formula": "1000 * rho / oz"
+      "formula": "1000 * rho / oz",
+      "hints": {
+        "term": "A troy ounce is the ounce used for precious metals, a bit heavier than a kitchen ounce.",
+        "numbers": {
+          "factors": ["rho", "oz"],
+          "conversions": ["1 liter = 1,000 cm³"]
+        },
+        "setup": "Multiply the volume of the box by the density of gold to get its weight in grams. Then divide by the weight of a troy ounce."
+      }
     }
   ]
 }

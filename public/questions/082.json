@@ -17,15 +17,23 @@
           "source": "US EPA, Facts and Figures, 2018"
         }
       ],
-      "formula": "t * 0.45359237 * 365"
+      "formula": "t * 0.45359237 * 365",
+      "hints": {
+        "term": "A common year is any year that isn’t a leap year.",
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 pound = 0.45359 kg"]
+        },
+        "setup": "Multiply the pounds in a day by the days in a year, then turn pounds into kilograms."
+      }
     },
     {
       "id": "sos-in-morse-code",
       "category": "Tech",
-      "prompt": "In Morse code a dash lasts as long as three dots, with one dot of silence inside a letter and three between letters. How many dots long is SOS (three dots, three dashes, three dots)?",
+      "prompt": "In Morse code a dash lasts as long as three dots, with one dot of silence between the signals in a letter and three between letters. How many dots long is SOS (three dots, three dashes, three dots)?",
       "unit": "dots",
       "rounding": "round",
-      "roundingNote": "Exact count: each S lasts 5, the O lasts 11, and the gaps add 6.",
+      "roundingNote": "Exact count.",
       "factors": [
         {
           "key": "d",
@@ -42,7 +50,11 @@
           "source": "ITU-R M.1677-1"
         }
       ],
-      "formula": "2 * (3 + 2) + (3 * d + 2) + 2 * g"
+      "formula": "2 * (3 + 2) + (3 * d + 2) + 2 * g",
+      "hints": {
+        "term": "Morse code spells out letters as short and long signals, called dots and dashes.",
+        "setup": "Work out how long an S and an O last, counting the silences inside each. Add up the letters, then add the gaps between them."
+      }
     },
     {
       "id": "size-of-a-sumo-ring",
@@ -60,7 +72,10 @@
           "source": "Japan Sumo Association"
         }
       ],
-      "formula": "3.14159265 * (d / 2) ^ 2"
+      "formula": "3.14159265 * (d / 2) ^ 2",
+      "hints": {
+        "setup": "Halve the width of the circle to get its radius. Square that and multiply by pi."
+      }
     },
     {
       "id": "carving-the-grand-canyon",
@@ -85,7 +100,10 @@
           "source": "US National Park Service"
         }
       ],
-      "formula": "d * 100 / (t * 1000000) * 100"
+      "formula": "d * 100 / (t * 1000000) * 100",
+      "hints": {
+        "setup": "Work out how many centuries the river took, then divide the depth by that. Count it in centimeters."
+      }
     },
     {
       "id": "spins-of-saturn-in-a-week",
@@ -103,7 +121,10 @@
           "source": "NASA Saturn Facts"
         }
       ],
-      "formula": "7 * 24 / s"
+      "formula": "7 * 24 / s",
+      "hints": {
+        "setup": "Work out the hours in a week, then divide by the length of a spin. Keep only the whole spins."
+      }
     }
   ]
 }

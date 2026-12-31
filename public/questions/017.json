@@ -17,7 +17,11 @@
           "source": "Gregorian calendar"
         }
       ],
-      "formula": "60 * 24 * d / 1000"
+      "formula": "60 * 24 * d / 1000",
+      "hints": {
+        "term": "A kilowatt-hour is the unit on an electricity bill: the energy a 1,000 W heater uses in an hour. A common year is any year that isn’t a leap year.",
+        "setup": "Multiply the bulb’s watts by the hours in a year, then count the result in thousands."
+      }
     },
     {
       "id": "frequency-of-middle-c",
@@ -35,7 +39,15 @@
           "source": "ISO 16"
         }
       ],
-      "formula": "a / 2 ^ (9 / 12)"
+      "formula": "a / 2 ^ (9 / 12)",
+      "hints": {
+        "term": "Hertz counts vibrations per second. A semitone is the step from one piano key to the very next, black or white. Concert A is the note orchestras tune to.",
+        "numbers": {
+          "factors": ["a"],
+          "conversions": ["1 octave = 12 semitones"]
+        },
+        "setup": "An octave down would halve the pitch. Work out what share of an octave you go down, raise two to that power, and divide concert A by it: the result is between concert A and half of it."
+      }
     },
     {
       "id": "table-tennis-tables-around-a-track",
@@ -60,7 +72,14 @@
           "source": "World Athletics rules"
         }
       ],
-      "formula": "m / t"
+      "formula": "m / t",
+      "hints": {
+        "numbers": {
+          "factors": ["t", "m"],
+          "conversions": []
+        },
+        "setup": "Divide the length of a lap by the length of a table."
+      }
     },
     {
       "id": "speed-of-the-ground-at-the-equator",
@@ -78,7 +97,14 @@
           "source": "WGS 84"
         }
       ],
-      "formula": "eq / 24"
+      "formula": "eq / 24",
+      "hints": {
+        "numbers": {
+          "factors": ["eq"],
+          "conversions": []
+        },
+        "setup": "Divide the distance around the equator by the hours in a day."
+      }
     },
     {
       "id": "sunlight-to-neptune",
@@ -103,7 +129,15 @@
           "source": "SI definition"
         }
       ],
-      "formula": "30 * au / c / 60"
+      "formula": "30 * au / c / 60",
+      "hints": {
+        "term": "An AU, or astronomical unit, is the average distance from Earth to the Sun.",
+        "numbers": {
+          "factors": ["au", "c"],
+          "conversions": []
+        },
+        "setup": "Turn the astronomical units into kilometers and divide by the speed of light. Then turn seconds into minutes."
+      }
     }
   ]
 }

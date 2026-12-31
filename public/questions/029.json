@@ -24,7 +24,14 @@
           "source": "World Athletics standard"
         }
       ],
-      "formula": "d * 1000000 / mm"
+      "formula": "d * 1000000 / mm",
+      "hints": {
+        "numbers": {
+          "factors": ["mm", "d"],
+          "conversions": []
+        },
+        "setup": "Divide the length of a marathon by the length of a battery, with both in millimeters."
+      }
     },
     {
       "id": "rice-on-the-thirty-second-square",
@@ -42,7 +49,10 @@
           "source": "FIDE Laws of Chess"
         }
       ],
-      "formula": "2 ^ (sq / 2 - 1)"
+      "formula": "2 ^ (sq / 2 - 1)",
+      "hints": {
+        "setup": "The first square has a single grain, and every square after it doubles the one before. Count the squares in half the board and double once fewer than that."
+      }
     },
     {
       "id": "calories-in-a-liter-of-olive-oil",
@@ -60,12 +70,19 @@
           "source": "Atwater general factors"
         }
       ],
-      "formula": "920 * fat"
+      "formula": "920 * fat",
+      "hints": {
+        "numbers": {
+          "factors": ["fat"],
+          "conversions": ["1 kcal = 1 food Calorie"]
+        },
+        "setup": "Multiply the grams of fat by the food Calories in each gram."
+      }
     },
     {
       "id": "credit-cards-to-cover-a-soccer-goal",
       "category": "Sport",
-      "prompt": "How many credit cards, laid flat, would cover the opening of a soccer goal?",
+      "prompt": "By area, how many credit cards would cover the opening of a soccer goal?",
       "unit": "cards",
       "rounding": "ceil",
       "roundingNote": "Partial card counts as a whole card (round up).",
@@ -99,7 +116,14 @@
           "source": "ISO/IEC 7810 ID-1"
         }
       ],
-      "formula": "w * h * 1000000 / (cl * cs)"
+      "formula": "w * h * 1000000 / (cl * cs)",
+      "hints": {
+        "numbers": {
+          "factors": ["w", "h", "cl", "cs"],
+          "conversions": ["1 m² = 1,000,000 mm²"]
+        },
+        "setup": "Work out the area of the goal’s opening and the area of a card, in the same unit, then divide."
+      }
     },
     {
       "id": "milliseconds-for-sound-to-cross-a-football-field",
@@ -124,7 +148,15 @@
           "source": "Dry air at 20 °C"
         }
       ],
-      "formula": "ft * 304.8 / v"
+      "formula": "ft * 304.8 / v",
+      "hints": {
+        "term": "A millisecond is a thousandth of a second.",
+        "numbers": {
+          "factors": ["ft", "v"],
+          "conversions": ["1 foot = 0.3048 m", "1 second = 1,000 milliseconds"]
+        },
+        "setup": "Turn the length of the field into meters and divide by the speed of sound. Then count the answer in thousandths of a second."
+      }
     }
   ]
 }

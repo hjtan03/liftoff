@@ -17,7 +17,10 @@
           "source": "US Fair Labor Standards Act, hours before overtime"
         }
       ],
-      "formula": "w * 50 * 40"
+      "formula": "w * 50 * 40",
+      "hints": {
+        "setup": "Multiply the hours in a week by the working weeks in a year, then by the years."
+      }
     },
     {
       "id": "mastermind-codes",
@@ -42,7 +45,11 @@
           "source": "Mastermind, original rules"
         }
       ],
-      "formula": "c ^ p"
+      "formula": "c ^ p",
+      "hints": {
+        "term": "Mastermind is a board game of working out a hidden row of colored pegs.",
+        "setup": "Each peg can be any color, whatever the others are. Start with the number of colors, and multiply by it again for every further peg."
+      }
     },
     {
       "id": "the-april-fools-fastball",
@@ -67,7 +74,14 @@
           "source": "US customary units"
         }
       ],
-      "formula": "v * mi / 3600"
+      "formula": "v * mi / 3600",
+      "hints": {
+        "numbers": {
+          "factors": ["mi"],
+          "conversions": []
+        },
+        "setup": "Turn the miles into feet, then divide by the seconds in an hour."
+      }
     },
     {
       "id": "ice-above-the-water",
@@ -85,7 +99,10 @@
           "source": "CRC Handbook, ice at 0 °C"
         }
       ],
-      "formula": "100 * (1 - i / 1)"
+      "formula": "100 * (1 - i / 1)",
+      "hints": {
+        "setup": "Floating ice pushes aside its own weight of water, so the share underwater is the ice’s density divided by the water’s. The rest is above."
+      }
     },
     {
       "id": "speeding-up-to-orbit",
@@ -110,7 +127,10 @@
           "source": "NASA Space Shuttle facts"
         }
       ],
-      "formula": "v / (t * 60)"
+      "formula": "v / (t * 60)",
+      "hints": {
+        "setup": "Turn the minutes into seconds, then divide the final speed by them."
+      }
     }
   ]
 }

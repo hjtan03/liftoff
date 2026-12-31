@@ -17,7 +17,14 @@
           "source": "US customary definition"
         }
       ],
-      "formula": "150000 / (12 * oz)"
+      "formula": "150000 / (12 * oz)",
+      "hints": {
+        "numbers": {
+          "factors": ["oz"],
+          "conversions": []
+        },
+        "setup": "Turn the bathtub’s volume into milliliters and divide by what one can holds, also in milliliters."
+      }
     },
     {
       "id": "fiber-delay-over-1000-km",
@@ -35,7 +42,15 @@
           "source": "SI definition"
         }
       ],
-      "formula": "1000 / (c * 2 / 3) * 1000000"
+      "formula": "1000 / (c * 2 / 3) * 1000000",
+      "hints": {
+        "term": "A vacuum is empty space, where light moves fastest. A microsecond is a millionth of a second.",
+        "numbers": {
+          "factors": ["c"],
+          "conversions": ["1 second = 1,000,000 microseconds"]
+        },
+        "setup": "Take two-thirds of the speed of light, then divide the distance by it. Count the answer in millionths of a second."
+      }
     },
     {
       "id": "milliseconds-for-a-fastball",
@@ -53,7 +68,19 @@
           "source": "MLB Official Baseball Rules, 60 ft 6 in"
         }
       ],
-      "formula": "ft * 304.8 / (95 * 1609.344 / 3600)"
+      "formula": "ft * 304.8 / (95 * 1609.344 / 3600)",
+      "hints": {
+        "term": "The pitching rubber is the slab on the mound that the pitcher pushes off from. A millisecond is a thousandth of a second.",
+        "numbers": {
+          "factors": ["ft"],
+          "conversions": [
+            "1 foot = 0.3048 m",
+            "1 mile = 1,609.344 m",
+            "1 second = 1,000 milliseconds"
+          ]
+        },
+        "setup": "Turn the speed into meters per second and the distance into meters, then divide the distance by the speed. Count the answer in thousandths of a second."
+      }
     },
     {
       "id": "liters-of-air-that-weigh-as-much-as-a-liter-of-water",
@@ -78,7 +105,14 @@
           "source": "Near 4 °C; the kilogram’s original definition"
         }
       ],
-      "formula": "kg * 1000 / rho"
+      "formula": "kg * 1000 / rho",
+      "hints": {
+        "numbers": {
+          "factors": ["rho", "kg"],
+          "conversions": []
+        },
+        "setup": "Divide the weight of a liter of water by the weight of a liter of air. Air is usually listed by the cubic meter, which holds a thousand liters."
+      }
     },
     {
       "id": "one-iss-orbit",
@@ -96,7 +130,15 @@
           "source": "IUGG mean radius"
         }
       ],
-      "formula": "2 * 3.14159265 * (r + 408) / 7.66 / 60"
+      "formula": "2 * 3.14159265 * (r + 408) / 7.66 / 60",
+      "hints": {
+        "term": "The ISS is the International Space Station.",
+        "numbers": {
+          "factors": ["r"],
+          "conversions": []
+        },
+        "setup": "The station circles at Earth’s radius plus its height, and a lap is two pi times that. Divide the lap by the speed, then turn seconds into minutes."
+      }
     }
   ]
 }

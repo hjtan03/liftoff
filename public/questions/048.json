@@ -24,7 +24,15 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "c / (f * 1000000000) * 1000"
+      "formula": "c / (f * 1000000000) * 1000",
+      "hints": {
+        "term": "A gigahertz, or GHz, is a billion waves a second. Microwaves travel at the speed of light.",
+        "numbers": {
+          "factors": ["c"],
+          "conversions": ["1 gigahertz = 1,000,000,000 waves a second"]
+        },
+        "setup": "Divide the distance the waves cover in a second by the number of waves in that second. Then turn meters into millimeters."
+      }
     },
     {
       "id": "characters-typed-in-an-hour",
@@ -49,12 +57,19 @@
           "source": "Typing-test convention, spaces included"
         }
       ],
-      "formula": "wpm * cpw * 60"
+      "formula": "wpm * cpw * 60",
+      "hints": {
+        "numbers": {
+          "factors": ["cpw"],
+          "conversions": []
+        },
+        "setup": "Multiply the words in a minute by the characters in a word, then by the minutes in an hour. Typing speed counts every word as the same length, its space included."
+      }
     },
     {
       "id": "deliveries-in-a-one-day-international",
       "category": "Sport",
-      "prompt": "A one-day international is 50 overs a side, six balls an over. How many legal deliveries are bowled if both innings go the distance?",
+      "prompt": "In a one-day cricket match, each team bats for up to 50 overs of six balls. How many balls is that if both teams use every over?",
       "unit": "deliveries",
       "rounding": "round",
       "roundingNote": "Exact count.",
@@ -74,7 +89,11 @@
           "source": "MCC Laws of Cricket"
         }
       ],
-      "formula": "2 * ov * b"
+      "formula": "2 * ov * b",
+      "hints": {
+        "term": "In cricket, the ball is bowled in sets called overs. A one-day match gives each team the same number of them.",
+        "setup": "Multiply the overs by the balls in each, then double it, since both teams bat."
+      }
     },
     {
       "id": "pitch-of-a-guitars-low-e",
@@ -92,7 +111,15 @@
           "source": "ISO 16"
         }
       ],
-      "formula": "a / 2 ^ (29 / 12)"
+      "formula": "a / 2 ^ (29 / 12)",
+      "hints": {
+        "term": "Hertz counts vibrations per second. A semitone is one fret on a guitar. Concert A is the note orchestras tune to.",
+        "numbers": {
+          "factors": ["a"],
+          "conversions": ["1 octave = 12 semitones"]
+        },
+        "setup": "Every octave down halves the pitch. Work out how many octaves you go down, which won’t be a whole number; raise two to that power and divide concert A by it."
+      }
     },
     {
       "id": "earths-that-fit-inside-jupiter",
@@ -117,7 +144,14 @@
           "source": "IUGG mean radius"
         }
       ],
-      "formula": "(rj / r) ^ 3"
+      "formula": "(rj / r) ^ 3",
+      "hints": {
+        "numbers": {
+          "factors": ["rj", "r"],
+          "conversions": []
+        },
+        "setup": "Divide Jupiter’s radius by Earth’s to see how many times wider it is, then cube that."
+      }
     }
   ]
 }

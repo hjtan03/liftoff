@@ -24,7 +24,15 @@
           "source": "Thermochemical; warms 1 kg of water by 1 °C"
         }
       ],
-      "formula": "e * kcal / 60 / 60"
+      "formula": "e * kcal / 60 / 60",
+      "hints": {
+        "term": "A watt is a rate of using energy: one joule every second. A joule is a small unit of energy.",
+        "numbers": {
+          "factors": ["kcal"],
+          "conversions": ["1 watt = 1 joule every second"]
+        },
+        "setup": "Turn the banana’s food Calories into joules and divide by the joules the bulb uses each second. Then turn seconds into minutes."
+      }
     },
     {
       "id": "six-character-codes",
@@ -42,7 +50,10 @@
           "source": "26 letters + 10 digits"
         }
       ],
-      "formula": "n ^ 6 / 1000000"
+      "formula": "n ^ 6 / 1000000",
+      "hints": {
+        "setup": "Add up the letters and digits to get the choices for one character. Start with that number, and multiply by it again for every further character."
+      }
     },
     {
       "id": "length-of-bolts-stride",
@@ -60,7 +71,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "100 * 100 / s"
+      "formula": "100 * 100 / s",
+      "hints": {
+        "setup": "Divide the length of the race by the number of strides, then turn meters into centimeters."
+      }
     },
     {
       "id": "distance-covered-while-reacting",
@@ -78,7 +92,14 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "100 / 3.6 * t"
+      "formula": "100 / 3.6 * t",
+      "hints": {
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 m/s = 3.6 km/h"]
+        },
+        "setup": "Turn the speed into meters per second, then multiply by the time."
+      }
     },
     {
       "id": "length-of-the-moons-orbit",
@@ -96,7 +117,14 @@
           "source": "NASA Moon Fact Sheet"
         }
       ],
-      "formula": "2 * 3.14159265 * d / 1000"
+      "formula": "2 * 3.14159265 * d / 1000",
+      "hints": {
+        "numbers": {
+          "factors": ["d"],
+          "conversions": []
+        },
+        "setup": "The Moon’s distance is the radius of the circle, and the way around is two pi times that. Count it in thousands of km."
+      }
     }
   ]
 }

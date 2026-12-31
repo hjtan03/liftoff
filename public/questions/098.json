@@ -17,7 +17,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "5 * 8 * 144 / t ^ 2"
+      "formula": "5 * 8 * 144 / t ^ 2",
+      "hints": {
+        "setup": "Work out the area of the floor and of a tile in the same unit, then divide."
+      }
     },
     {
       "id": "dna-in-one-cell",
@@ -42,7 +45,15 @@
           "source": "Watson and Crick, 1953"
         }
       ],
-      "formula": "n * 1000000000 * s / 10000000"
+      "formula": "n * 1000000000 * s / 10000000",
+      "hints": {
+        "term": "A nanometer is a billionth of a meter.",
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 cm = 10,000,000 nm"]
+        },
+        "setup": "Multiply the rungs by the space between them, then turn nanometers into centimeters."
+      }
     },
     {
       "id": "footsteps-along-a-balance-beam",
@@ -67,7 +78,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "b * 100 / s"
+      "formula": "b * 100 / s",
+      "hints": {
+        "setup": "Divide the length of the beam by the length of a shoe, with both in centimeters. Keep only the full footsteps."
+      }
     },
     {
       "id": "grams-in-the-biggest-diamond",
@@ -92,12 +106,20 @@
           "source": "Metric carat, 1907"
         }
       ],
-      "formula": "c * g"
+      "formula": "c * g",
+      "hints": {
+        "term": "A carat is the small unit of weight used for diamonds and other gems.",
+        "numbers": {
+          "factors": ["g"],
+          "conversions": []
+        },
+        "setup": "Multiply the carats by the weight of one carat."
+      }
     },
     {
       "id": "opportunitys-daily-drive",
       "category": "Space",
-      "prompt": "NASA’s Opportunity rover drove 45,160 m across Mars over 5,111 Martian days. How many meters a day did it average?",
+      "prompt": "NASA’s Opportunity rover drove 45,160 m across Mars over 5,111 Martian days. How many meters did it average per Martian day?",
       "unit": "m",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest meter.",
@@ -117,7 +139,11 @@
           "source": "NASA Mars Exploration Rovers"
         }
       ],
-      "formula": "d / s"
+      "formula": "d / s",
+      "hints": {
+        "term": "A rover is a robotic vehicle that explores the ground. A Martian day is slightly longer than one on Earth.",
+        "setup": "Divide the distance by the number of days."
+      }
     }
   ]
 }

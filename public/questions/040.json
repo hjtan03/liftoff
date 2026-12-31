@@ -24,7 +24,14 @@
           "source": "Atwater general factors"
         }
       ],
-      "formula": "m * 0.81 * fat"
+      "formula": "m * 0.81 * fat",
+      "hints": {
+        "numbers": {
+          "factors": ["fat"],
+          "conversions": ["1 kcal = 1 food Calorie"]
+        },
+        "setup": "Take the fat’s share of the butter’s weight, then multiply by the food Calories in a gram of fat."
+      }
     },
     {
       "id": "new-bitcoins-per-day",
@@ -49,7 +56,11 @@
           "source": "Bitcoin protocol, after the April 2024 halving"
         }
       ],
-      "formula": "24 * 60 / t * sub"
+      "formula": "24 * 60 / t * sub",
+      "hints": {
+        "term": "Bitcoin keeps its records in batches called blocks. Whoever adds the next one is paid in new coins.",
+        "setup": "Work out how many blocks are made in a day, then multiply by the coins in each."
+      }
     },
     {
       "id": "matches-in-a-premier-league-season",
@@ -67,12 +78,16 @@
           "source": "Premier League"
         }
       ],
-      "formula": "n * (n - 1)"
+      "formula": "n * (n - 1)",
+      "hints": {
+        "term": "The Premier League is England’s top soccer league.",
+        "setup": "Each club hosts every other club once. Multiply the clubs by the number of opponents each has."
+      }
     },
     {
       "id": "width-of-a-time-zone",
       "category": "Earth",
-      "prompt": "If Earth’s 24 hour-wide time zones split the globe evenly, how many km wide is one at the equator?",
+      "prompt": "If 24 equal time zones split up the globe, how many km wide is each one at the equator?",
       "unit": "km",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest kilometer.",
@@ -85,7 +100,14 @@
           "source": "WGS 84 ellipsoid"
         }
       ],
-      "formula": "eq / 24"
+      "formula": "eq / 24",
+      "hints": {
+        "numbers": {
+          "factors": ["eq"],
+          "conversions": []
+        },
+        "setup": "Divide the distance around the equator by the number of zones."
+      }
     },
     {
       "id": "light-year-in-laps-of-the-equator",
@@ -110,7 +132,15 @@
           "source": "WGS 84 ellipsoid"
         }
       ],
-      "formula": "ly / eq / 1000000"
+      "formula": "ly / eq / 1000000",
+      "hints": {
+        "term": "A light-year is a distance: how far light travels in a year.",
+        "numbers": {
+          "factors": ["ly", "eq"],
+          "conversions": []
+        },
+        "setup": "Divide the length of a light-year by the distance around the equator, then count the answer in millions."
+      }
     }
   ]
 }

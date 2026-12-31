@@ -11,6 +11,7 @@ describe("numbersInText", () => {
     ["two hundred steps", [2, 200]],
     ["An IPv4 address, one of many", []],
     ["often weighted", []],
+    ["Carbon-14 and a 300-yard drive", [300]],
   ])("reads %s", (text, numbers) => {
     expect(numbersInText(text)).toEqual(numbers);
   });

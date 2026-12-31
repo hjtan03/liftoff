@@ -17,7 +17,14 @@
           "source": "US Mint specifications"
         }
       ],
-      "formula": "1000 / w"
+      "formula": "1000 / w",
+      "hints": {
+        "numbers": {
+          "factors": ["w"],
+          "conversions": []
+        },
+        "setup": "Divide a kilogram by the weight of a penny, with both in grams."
+      }
     },
     {
       "id": "lowercase-passwords",
@@ -35,7 +42,10 @@
           "source": "ISO basic Latin alphabet"
         }
       ],
-      "formula": "n ^ 8 / 1000000000"
+      "formula": "n ^ 8 / 1000000000",
+      "hints": {
+        "setup": "Each character can be any letter, whatever the others are. Start with the number of letters in the alphabet, and multiply by it again for every further character."
+      }
     },
     {
       "id": "laps-of-a-track-in-a-marathon",
@@ -60,7 +70,14 @@
           "source": "World Athletics"
         }
       ],
-      "formula": "km * 1000 / lap"
+      "formula": "km * 1000 / lap",
+      "hints": {
+        "numbers": {
+          "factors": ["km", "lap"],
+          "conversions": []
+        },
+        "setup": "Divide the length of a marathon by the length of a lap. The last lap counts even if it isn’t a full one."
+      }
     },
     {
       "id": "six-more-weeks-of-winter",
@@ -78,7 +95,10 @@
           "source": "Groundhog Day tradition"
         }
       ],
-      "formula": "w * 7 * 24"
+      "formula": "w * 7 * 24",
+      "hints": {
+        "setup": "Turn the weeks into days, then the days into hours."
+      }
     },
     {
       "id": "moons-from-earth-to-the-moon",
@@ -103,7 +123,14 @@
           "source": "NASA Moon Fact Sheet"
         }
       ],
-      "formula": "d / moon"
+      "formula": "d / moon",
+      "hints": {
+        "numbers": {
+          "factors": ["d", "moon"],
+          "conversions": []
+        },
+        "setup": "Divide the distance to the Moon by the Moon’s width."
+      }
     }
   ]
 }

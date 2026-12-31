@@ -24,7 +24,14 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "mile / 1000 / v * 60"
+      "formula": "mile / 1000 / v * 60",
+      "hints": {
+        "numbers": {
+          "factors": ["mile"],
+          "conversions": []
+        },
+        "setup": "Turn the mile into kilometers and divide by the walking speed. Then turn hours into minutes."
+      }
     },
     {
       "id": "turns-of-a-hard-drive-in-an-hour",
@@ -42,12 +49,16 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "rpm * 60"
+      "formula": "rpm * 60",
+      "hints": {
+        "term": "A platter is the spinning disk inside a hard drive that holds the data. Rpm means revolutions, or full turns, per minute.",
+        "setup": "Multiply the turns in a minute by the minutes in an hour."
+      }
     },
     {
       "id": "games-in-an-nhl-season",
       "category": "Sport",
-      "prompt": "Each of the NHL’s 32 teams plays 82 regular-season games. How many games are played in all?",
+      "prompt": "In the 2025–26 season, each of the NHL’s 32 teams played 82 regular-season games. How many games were played in all?",
       "unit": "games",
       "rounding": "round",
       "roundingNote": "Exact count.",
@@ -67,12 +78,15 @@
           "source": "NHL"
         }
       ],
-      "formula": "t * gp / 2"
+      "formula": "t * gp / 2",
+      "hints": {
+        "setup": "Multiply the teams by the games each plays. Every game has two teams in it, so that counts each game twice: halve it."
+      }
     },
     {
       "id": "minutes-of-sunlight-to-match-a-year-of-human-power",
       "category": "Earth",
-      "prompt": "Humanity uses energy at about 19 TW. How many minutes of the sunlight Earth catches would match a whole year of that use?",
+      "prompt": "Humanity uses about 19 TW of power. How many minutes of all the sunlight reaching Earth would supply a whole year of that?",
       "unit": "minutes",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest minute.",
@@ -106,7 +120,15 @@
           "source": "IAU: 365.25 days of 86,400 s"
         }
       ],
-      "formula": "use * 1000000000000 * yr / (s * 3.14159265 * r ^ 2) / 60"
+      "formula": "use * 1000000000000 * yr / (s * 3.14159265 * r ^ 2) / 60",
+      "hints": {
+        "term": "TW stands for terawatt, a trillion watts. A watt is a rate of using energy.",
+        "numbers": {
+          "factors": ["s", "r"],
+          "conversions": ["1 terawatt (TW) = 1,000,000,000,000 watts"]
+        },
+        "setup": "Work out the energy we use in a year. Earth catches sunlight like a flat disk of its own width, so divide by pi times its radius squared and by the sunlight on each square meter; then turn seconds into minutes."
+      }
     },
     {
       "id": "mercurys-year-from-keplers-law",
@@ -131,7 +153,15 @@
           "source": "Julian year"
         }
       ],
-      "formula": "a ^ 1.5 * y"
+      "formula": "a ^ 1.5 * y",
+      "hints": {
+        "term": "An AU, or astronomical unit, is the average distance from Earth to the Sun.",
+        "numbers": {
+          "factors": ["a"],
+          "conversions": []
+        },
+        "setup": "Raising to that power means cubing the distance and taking the square root. That gives the planet’s year in Earth years, so turn it into days."
+      }
     }
   ]
 }

@@ -24,7 +24,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "p * 365 / b"
+      "formula": "p * 365 / b",
+      "hints": {
+        "term": "A common year is any year that isn’t a leap year.",
+        "setup": "Multiply the pages in a day by the days in a year, then divide by the pages in a book. Keep only the finished ones."
+      }
     },
     {
       "id": "pixels-in-a-photo-print",
@@ -42,7 +46,11 @@
           "source": "Common photo-printing standard"
         }
       ],
-      "formula": "8 * d * 10 * d"
+      "formula": "8 * d * 10 * d",
+      "hints": {
+        "term": "A pixel is a single dot of a digital picture.",
+        "setup": "Work out how many pixels run along each side of the print, then multiply the two."
+      }
     },
     {
       "id": "three-point-lines-compared",
@@ -67,7 +75,14 @@
           "source": "FIBA Official Basketball Rules"
         }
       ],
-      "formula": "n * 30.48 - f * 100"
+      "formula": "n * 30.48 - f * 100",
+      "hints": {
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 foot = 30.48 cm"]
+        },
+        "setup": "Turn the NBA’s distance into centimeters, then take the international one away from it."
+      }
     },
     {
       "id": "eruptions-of-old-faithful",
@@ -85,7 +100,11 @@
           "source": "US National Park Service, 2025 median"
         }
       ],
-      "formula": "365 * 24 * 60 / m"
+      "formula": "365 * 24 * 60 / m",
+      "hints": {
+        "term": "A geyser is a hot spring that shoots water into the air. A common year is any year that isn’t a leap year.",
+        "setup": "Work out the minutes in a year, then divide by the time between eruptions."
+      }
     },
     {
       "id": "speed-of-the-pluto-probe",
@@ -110,7 +129,11 @@
           "source": "NASA, January 2006 to July 2015"
         }
       ],
-      "formula": "d * 1000000000 / (t * 24)"
+      "formula": "d * 1000000000 / (t * 24)",
+      "hints": {
+        "term": "New Horizons is a NASA spacecraft, the first to fly past Pluto.",
+        "setup": "Turn the days into hours, then divide the distance by them."
+      }
     }
   ]
 }

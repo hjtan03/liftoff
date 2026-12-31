@@ -17,7 +17,10 @@
           "source": "US Federal Highway Administration, 2024"
         }
       ],
-      "formula": "m / 52"
+      "formula": "m / 52",
+      "hints": {
+        "setup": "Divide the miles in a year by the number of weeks."
+      }
     },
     {
       "id": "laptop-battery-minutes",
@@ -42,7 +45,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "b / p * 60"
+      "formula": "b / p * 60",
+      "hints": {
+        "term": "A watt-hour is the energy used by drawing one watt for an hour.",
+        "setup": "Divide the battery’s watt-hours by the watts the laptop draws to get hours. Then turn them into minutes."
+      }
     },
     {
       "id": "bench-in-the-big-house",
@@ -67,7 +74,14 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "n * w * 0.0254 / 1000"
+      "formula": "n * w * 0.0254 / 1000",
+      "hints": {
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 inch = 0.0254 m"]
+        },
+        "setup": "Multiply the seats by the width of each to get inches, then turn them into kilometers."
+      }
     },
     {
       "id": "walking-the-golden-gate",
@@ -85,7 +99,10 @@
           "source": "Golden Gate Bridge District"
         }
       ],
-      "formula": "l / 5000 * 60"
+      "formula": "l / 5000 * 60",
+      "hints": {
+        "setup": "Turn the speed into meters an hour and divide the length of the bridge by it. Then turn hours into minutes."
+      }
     },
     {
       "id": "plutos-first-lap",
@@ -103,7 +120,10 @@
           "source": "NASA Pluto Facts"
         }
       ],
-      "formula": "(2027 - 1930) / p * 100"
+      "formula": "(2027 - 1930) / p * 100",
+      "hints": {
+        "setup": "Count the years since Pluto was discovered, divide by the length of its year, and make it a percentage."
+      }
     }
   ]
 }

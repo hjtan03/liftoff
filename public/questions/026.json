@@ -4,7 +4,7 @@
     {
       "id": "weeks-in-a-century",
       "category": "Calendar",
-      "prompt": "How many complete weeks are in an average Gregorian century?",
+      "prompt": "Counting the leap years, how many complete weeks are in an average century?",
       "unit": "weeks",
       "rounding": "floor",
       "roundingNote": "Complete weeks only (round down).",
@@ -17,7 +17,14 @@
           "source": "Gregorian calendar rules"
         }
       ],
-      "formula": "d / 4 / 7"
+      "formula": "d / 4 / 7",
+      "hints": {
+        "numbers": {
+          "factors": ["d"],
+          "conversions": []
+        },
+        "setup": "Leap years follow a pattern that repeats every four centuries. Take the days in that whole cycle, divide by the centuries in it, then by the days in a week."
+      }
     },
     {
       "id": "new-york-to-london",
@@ -35,7 +42,14 @@
           "source": "International mile, 1959"
         }
       ],
-      "formula": "3460 * mi / 1000 / 900 * 60"
+      "formula": "3460 * mi / 1000 / 900 * 60",
+      "hints": {
+        "numbers": {
+          "factors": ["mi"],
+          "conversions": []
+        },
+        "setup": "Turn the miles into kilometers and divide by the speed. Then turn hours into minutes."
+      }
     },
     {
       "id": "milliseconds-for-a-dart",
@@ -53,19 +67,27 @@
           "source": "WDF rules, 7 ft 9¼ in"
         }
       ],
-      "formula": "m * 1000 / 15"
+      "formula": "m * 1000 / 15",
+      "hints": {
+        "term": "The throw line is where a darts player has to stand. A millisecond is a thousandth of a second.",
+        "numbers": {
+          "factors": ["m"],
+          "conversions": ["1 second = 1,000 milliseconds"]
+        },
+        "setup": "Divide the distance to the board by the speed of the dart, then count the answer in thousandths of a second."
+      }
     },
     {
       "id": "calories-to-lift-a-climber-up-everest",
       "category": "Science",
-      "prompt": "Against gravity alone, how many food Calories of work does it take to lift a 70 kg climber from sea level to the summit of Everest?",
+      "prompt": "Counting only the lift itself, how many food Calories does it take to raise a 70 kg climber from sea level to the summit of Everest?",
       "unit": "kcal",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest Calorie.",
       "factors": [
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
@@ -85,7 +107,14 @@
           "source": "Thermochemical; warms 1 kg of water by 1 °C"
         }
       ],
-      "formula": "70 * g * h / kcal"
+      "formula": "70 * g * h / kcal",
+      "hints": {
+        "numbers": {
+          "factors": ["g", "h", "kcal"],
+          "conversions": []
+        },
+        "setup": "The work is the climber’s mass times gravity times the height, which gives joules. Turn those into food Calories."
+      }
     },
     {
       "id": "milliseconds-for-light-to-cross-the-sun",
@@ -110,7 +139,15 @@
           "source": "SI definition"
         }
       ],
-      "formula": "2 * r / c * 1000"
+      "formula": "2 * r / c * 1000",
+      "hints": {
+        "term": "A millisecond is a thousandth of a second.",
+        "numbers": {
+          "factors": ["r", "c"],
+          "conversions": ["1 second = 1,000 milliseconds"]
+        },
+        "setup": "Double the Sun’s radius to get its width, then divide by the speed of light. Count the answer in thousandths of a second."
+      }
     }
   ]
 }

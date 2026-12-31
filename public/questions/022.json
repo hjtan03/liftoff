@@ -17,7 +17,15 @@
           "source": "ISO 16"
         }
       ],
-      "formula": "1000000 / a"
+      "formula": "1000000 / a",
+      "hints": {
+        "term": "Concert A is the note orchestras tune to. A microsecond is a millionth of a second.",
+        "numbers": {
+          "factors": ["a"],
+          "conversions": ["1 second = 1,000,000 microseconds"]
+        },
+        "setup": "Divide a second by the number of vibrations in it, then count the answer in millionths."
+      }
     },
     {
       "id": "years-to-drive-a-light-year",
@@ -42,7 +50,15 @@
           "source": "Julian year, IAU"
         }
       ],
-      "formula": "ly / 100 / 24 / y"
+      "formula": "ly / 100 / 24 / y",
+      "hints": {
+        "term": "A light-year is a distance: how far light travels in a year.",
+        "numbers": {
+          "factors": ["ly", "y"],
+          "conversions": []
+        },
+        "setup": "Divide a light-year by the speed to get hours, then turn hours into days and days into years."
+      }
     },
     {
       "id": "tennis-courts-in-an-acre",
@@ -74,7 +90,15 @@
           "source": "International acre"
         }
       ],
-      "formula": "ac / (l * w)"
+      "formula": "ac / (l * w)",
+      "hints": {
+        "term": "A doubles court is the full width of a tennis court, including the strips down each side.",
+        "numbers": {
+          "factors": ["l", "w", "ac"],
+          "conversions": []
+        },
+        "setup": "Multiply the court’s length by its width, then see how many times that area goes into an acre."
+      }
     },
     {
       "id": "kilograms-of-air-on-a-square-meter",
@@ -86,20 +110,27 @@
       "factors": [
         {
           "key": "p",
-          "label": "Standard atmosphere",
+          "label": "Air pressure at sea level",
           "unit": "Pa",
           "value": 101325,
           "source": "CGPM, 1954"
         },
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
         }
       ],
-      "formula": "p / g"
+      "formula": "p / g",
+      "hints": {
+        "numbers": {
+          "factors": ["p", "g"],
+          "conversions": ["1 pascal (Pa) = 1 newton on every square meter"]
+        },
+        "setup": "Air pressure is the weight of the air on each square meter. Divide it by gravity to turn that weight into kilograms."
+      }
     },
     {
       "id": "moons-orbital-speed",
@@ -124,7 +155,14 @@
           "source": "NASA"
         }
       ],
-      "formula": "2 * 3.14159265 * d / (m * 24)"
+      "formula": "2 * 3.14159265 * d / (m * 24)",
+      "hints": {
+        "numbers": {
+          "factors": ["d", "m"],
+          "conversions": []
+        },
+        "setup": "One lap is two pi times the distance to the Moon. Divide it by the hours the Moon takes to go around once."
+      }
     }
   ]
 }

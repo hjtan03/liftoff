@@ -24,7 +24,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "1000 / (mah / 1000 * volt)"
+      "formula": "1000 / (mah / 1000 * volt)",
+      "hints": {
+        "term": "A milliamp-hour, or mAh, is a thousandth of an amp-hour: a measure of how much charge a battery holds. A kilowatt-hour is a thousand watt-hours of energy.",
+        "setup": "Turn the milliamp-hours into amp-hours, then multiply by the volts to get watt-hours. See how many whole times that goes into a kilowatt-hour."
+      }
     },
     {
       "id": "handshakes-among-thirty",
@@ -42,7 +46,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "n * (n - 1) / 2"
+      "formula": "n * (n - 1) / 2",
+      "hints": {
+        "setup": "Multiply the number of people by the number each one shakes hands with, which is everyone but themselves. Halve it, because each handshake takes two people."
+      }
     },
     {
       "id": "matches-at-the-2026-world-cup",
@@ -74,7 +81,11 @@
           "source": "FIFA World Cup 2026 format"
         }
       ],
-      "formula": "gr * n * (n - 1) / 2 + (k - 1) + 1"
+      "formula": "gr * n * (n - 1) / 2 + (k - 1) + 1",
+      "hints": {
+        "term": "In a round robin, every team plays every other team in its group once. In a knockout, the loser goes home.",
+        "setup": "Work out the games in a group where everyone meets once, then multiply by the groups. In a knockout, every match sends one team home until a single winner is left; then add the third-place match."
+      }
     },
     {
       "id": "liters-of-air-breathed-in-a-day",
@@ -99,7 +110,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "b * v * 60 * 24"
+      "formula": "b * v * 60 * 24",
+      "hints": {
+        "setup": "Multiply the breaths in a minute by the air in each, then by the minutes in a day."
+      }
     },
     {
       "id": "mass-the-sun-turns-into-light",
@@ -124,7 +138,15 @@
           "source": "SI definition of the meter"
         }
       ],
-      "formula": "L * 1000000000000000 / c ^ 2"
+      "formula": "L * 1000000000000000 / c ^ 2",
+      "hints": {
+        "term": "A tonne is a metric ton, or a thousand kilograms. In E = mc², E is energy, m is mass and c is the speed of light.",
+        "numbers": {
+          "factors": ["c"],
+          "conversions": ["1 tonne = 1,000 kg"]
+        },
+        "setup": "Divide the energy the Sun gives out each second by the speed of light squared. That gives kilograms, so turn them into millions of tonnes."
+      }
     }
   ]
 }

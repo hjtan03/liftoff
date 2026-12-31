@@ -24,7 +24,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "e * m * 250 / 60"
+      "formula": "e * m * 250 / 60",
+      "hints": {
+        "setup": "Multiply the emails by the minutes each takes and by the workdays, then turn minutes into hours."
+      }
     },
     {
       "id": "scoops-in-a-tub",
@@ -42,7 +45,14 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "1000 / (4 / 3 * 3.14159265 * (d / 2) ^ 3)"
+      "formula": "1000 / (4 / 3 * 3.14159265 * (d / 2) ^ 3)",
+      "hints": {
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 liter = 1,000 cm³"]
+        },
+        "setup": "A ball’s volume is four-thirds of pi times its radius cubed. Work that out for a scoop, then see how many times it goes into the tub."
+      }
     },
     {
       "id": "long-jumps-in-a-sprint",
@@ -60,7 +70,10 @@
           "source": "World Athletics, Tokyo 1991"
         }
       ],
-      "formula": "100 / j"
+      "formula": "100 / j",
+      "hints": {
+        "setup": "Divide the distance by the length of a jump. The last jump counts even if it goes past the end."
+      }
     },
     {
       "id": "wingbeats-of-a-hummingbird",
@@ -78,7 +91,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "w * 3600"
+      "formula": "w * 3600",
+      "hints": {
+        "setup": "Multiply the beats in a second by the seconds in an hour."
+      }
     },
     {
       "id": "hubbles-thirty-years-of-laps",
@@ -96,7 +112,10 @@
           "source": "NASA Hubble facts"
         }
       ],
-      "formula": "30 * 365.25 * 24 * 60 / o"
+      "formula": "30 * 365.25 * 24 * 60 / o",
+      "hints": {
+        "setup": "Work out the minutes in all those years, allowing for leap days, then divide by the minutes in a lap."
+      }
     }
   ]
 }

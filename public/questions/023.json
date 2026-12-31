@@ -17,7 +17,10 @@
           "source": "SI hour"
         }
       ],
-      "formula": "1000000 / hr"
+      "formula": "1000000 / hr",
+      "hints": {
+        "setup": "One number takes one second, so you count for that many seconds. Divide by the seconds in an hour."
+      }
     },
     {
       "id": "minutes-for-a-1000-km-trip-at-70-mph",
@@ -35,7 +38,14 @@
           "source": "International mile, 1959"
         }
       ],
-      "formula": "1000000 / (70 * mi) * 60"
+      "formula": "1000000 / (70 * mi) * 60",
+      "hints": {
+        "numbers": {
+          "factors": ["mi"],
+          "conversions": []
+        },
+        "setup": "Turn the miles per hour into kilometers per hour and divide the distance by it. Then turn hours into minutes."
+      }
     },
     {
       "id": "basketball-courts-in-a-hectare",
@@ -67,7 +77,15 @@
           "source": "SI-accepted unit"
         }
       ],
-      "formula": "ha / (l * w * 304.8 ^ 2 / 1000000)"
+      "formula": "ha / (l * w * 304.8 ^ 2 / 1000000)",
+      "hints": {
+        "term": "A hectare is a metric unit for land, about the size of a couple of football fields.",
+        "numbers": {
+          "factors": ["l", "w", "ha"],
+          "conversions": ["1 foot = 0.3048 m"]
+        },
+        "setup": "Work out the court’s area in square meters, then see how many times it goes into a hectare."
+      }
     },
     {
       "id": "moles-in-a-liter-of-water",
@@ -92,7 +110,15 @@
           "source": "IUPAC atomic weights"
         }
       ],
-      "formula": "kg * 1000 / m"
+      "formula": "kg * 1000 / m",
+      "hints": {
+        "term": "A mole is a chemist’s fixed count of molecules, a bit like a dozen but enormously bigger.",
+        "numbers": {
+          "factors": ["kg", "m"],
+          "conversions": []
+        },
+        "setup": "Find what a liter of water weighs in grams, then divide by what one mole of water weighs."
+      }
     },
     {
       "id": "marathons-to-the-moon",
@@ -117,7 +143,14 @@
           "source": "World Athletics standard"
         }
       ],
-      "formula": "d / m"
+      "formula": "d / m",
+      "hints": {
+        "numbers": {
+          "factors": ["d", "m"],
+          "conversions": []
+        },
+        "setup": "Divide the distance to the Moon by the length of a marathon."
+      }
     }
   ]
 }

@@ -17,7 +17,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "2 * (12 + 15) * h"
+      "formula": "2 * (12 + 15) * h",
+      "hints": {
+        "setup": "Add up the length of all four walls, then multiply by their height."
+      }
     },
     {
       "id": "toe-to-brain",
@@ -25,7 +28,7 @@
       "prompt": "The body’s fastest nerves carry signals at about 120 m/s. How many milliseconds does one take to go 1.8 m from toe to brain?",
       "unit": "ms",
       "rounding": "round",
-      "roundingNote": "Exact count.",
+      "roundingNote": "Exact.",
       "factors": [
         {
           "key": "v",
@@ -35,7 +38,11 @@
           "source": "Nature Scitable, myelinated axons"
         }
       ],
-      "formula": "1.8 / v * 1000"
+      "formula": "1.8 / v * 1000",
+      "hints": {
+        "term": "A millisecond is a thousandth of a second.",
+        "setup": "Divide the distance by the speed, then count the answer in thousandths of a second."
+      }
     },
     {
       "id": "treadmill-mountain",
@@ -53,7 +60,14 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "3 * 0.5 * 5280 * s"
+      "formula": "3 * 0.5 * 5280 * s",
+      "hints": {
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 mile = 5,280 feet"]
+        },
+        "setup": "Work out how far you walk in feet, then take the slope’s share of it."
+      }
     },
     {
       "id": "a-tsunami-crossing-the-pacific",
@@ -71,7 +85,11 @@
           "source": "NOAA Tsunami Program"
         }
       ],
-      "formula": "6200 / v"
+      "formula": "6200 / v",
+      "hints": {
+        "term": "A tsunami is a series of huge waves set off by something like an undersea earthquake.",
+        "setup": "Divide the distance by the speed."
+      }
     },
     {
       "id": "fastest-spinning-star",
@@ -89,7 +107,11 @@
           "source": "Hessels et al., Science, 2006"
         }
       ],
-      "formula": "s * 60"
+      "formula": "s * 60",
+      "hints": {
+        "term": "A pulsar is the tiny, crushed core of a dead star, spinning very fast and sending out a beam like a lighthouse.",
+        "setup": "Multiply the turns in a second by the seconds in a minute."
+      }
     }
   ]
 }

@@ -4,7 +4,7 @@
     {
       "id": "one-16-inch-pizza-vs-two-12s",
       "category": "Food",
-      "prompt": "What percentage of the pizza in two 12-inch pizzas do you get in one 16-inch pizza?",
+      "prompt": "How much pizza is in one 16-inch pizza, as a percentage of two 12-inch pizzas?",
       "unit": "%",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest percent.",
@@ -24,7 +24,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "big ^ 2 / (2 * small ^ 2) * 100"
+      "formula": "big ^ 2 / (2 * small ^ 2) * 100",
+      "hints": {
+        "setup": "A pizza’s size grows with the square of its width. Square the big one’s width, divide by twice the square of a small one’s, and make it a percentage."
+      }
     },
     {
       "id": "trips-at-lunar-new-year",
@@ -49,7 +52,11 @@
           "source": "China’s Ministry of Transport, 2025"
         }
       ],
-      "formula": "t * 1000 / d"
+      "formula": "t * 1000 / d",
+      "hints": {
+        "term": "Lunar New Year is the start of the year in the traditional Chinese calendar, and China’s biggest family holiday.",
+        "setup": "Divide the trips by the days. Turn the billions into millions first."
+      }
     },
     {
       "id": "f1-laps-at-silverstone",
@@ -74,7 +81,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "dist / lap"
+      "formula": "dist / lap",
+      "hints": {
+        "term": "Silverstone is the track in England that hosts the British Grand Prix.",
+        "setup": "Divide the race distance by the length of a lap, then round up, because the race has to go past that distance."
+      }
     },
     {
       "id": "swing-of-a-one-meter-pendulum",
@@ -86,18 +97,26 @@
       "factors": [
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
         }
       ],
-      "formula": "2 * 3.14159265 * (1 / g) ^ 0.5 * 1000"
+      "formula": "2 * 3.14159265 * (1 / g) ^ 0.5 * 1000",
+      "hints": {
+        "term": "A pendulum is a weight hanging so it can swing freely. A millisecond is a thousandth of a second.",
+        "numbers": {
+          "factors": ["g"],
+          "conversions": ["1 second = 1,000 milliseconds"]
+        },
+        "setup": "Divide the pendulum’s length by gravity, take the square root of that, and multiply by two pi. That gives seconds, so count it in thousandths of a second."
+      }
     },
     {
       "id": "height-of-a-geostationary-orbit",
       "category": "Space",
-      "prompt": "A satellite that circles Earth once per turn of Earth (86,164 s) hangs over one spot. How many km above the equator does it fly?",
+      "prompt": "A satellite stays over one spot if it circles Earth exactly once each time Earth turns, every 86,164 s. How many km above the equator does it fly?",
       "unit": "km",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest kilometer.",
@@ -124,7 +143,14 @@
           "source": "WGS 84 ellipsoid"
         }
       ],
-      "formula": "(gm * t ^ 2 / (4 * 3.14159265 ^ 2)) ^ (1 / 3) - re"
+      "formula": "(gm * t ^ 2 / (4 * 3.14159265 ^ 2)) ^ (1 / 3) - re",
+      "hints": {
+        "numbers": {
+          "factors": ["gm", "re"],
+          "conversions": []
+        },
+        "setup": "Divide the time by two pi and square the result, multiply by Earth’s mass and the gravitational constant, and take the cube root. That distance is from Earth’s center, so take off Earth’s radius."
+      }
     }
   ]
 }

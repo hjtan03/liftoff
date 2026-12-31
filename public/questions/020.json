@@ -4,7 +4,7 @@
     {
       "id": "letter-sheets-on-plywood",
       "category": "Everyday",
-      "prompt": "How many US Letter sheets, laid flat without overlapping, cover a 4 × 8 ft sheet of plywood?",
+      "prompt": "By area, how many US Letter sheets would cover a 4 × 8 ft sheet of plywood?",
       "unit": "sheets",
       "rounding": "ceil",
       "roundingNote": "Enough to cover it (round up).",
@@ -24,7 +24,14 @@
           "source": "ANSI Letter, 8.5 × 11 in"
         }
       ],
-      "formula": "4 * 8 * 144 / (l * w)"
+      "formula": "4 * 8 * 144 / (l * w)",
+      "hints": {
+        "numbers": {
+          "factors": ["l", "w"],
+          "conversions": ["1 square foot = 144 square inches"]
+        },
+        "setup": "Divide the area of the plywood by the area of one sheet, with both in square inches."
+      }
     },
     {
       "id": "frequency-of-the-top-piano-key",
@@ -42,7 +49,15 @@
           "source": "ISO 16"
         }
       ],
-      "formula": "a * 2 ^ (39 / 12)"
+      "formula": "a * 2 ^ (39 / 12)",
+      "hints": {
+        "term": "Hertz counts vibrations per second. A semitone is the step from one piano key to the very next, black or white. Concert A is the note orchestras tune to.",
+        "numbers": {
+          "factors": ["a"],
+          "conversions": ["1 octave = 12 semitones"]
+        },
+        "setup": "Every octave up doubles the pitch. Work out how many octaves you go up, which won’t be a whole number; raise two to that power and multiply concert A by it."
+      }
     },
     {
       "id": "quarters-around-a-basketball-court",
@@ -74,7 +89,14 @@
           "source": "NBA rulebook"
         }
       ],
-      "formula": "2 * (l + w) * 304.8 / d"
+      "formula": "2 * (l + w) * 304.8 / d",
+      "hints": {
+        "numbers": {
+          "factors": ["d", "l", "w"],
+          "conversions": ["1 foot = 304.8 mm"]
+        },
+        "setup": "Add up all the sides of the court, then divide by the width of a quarter, with both in the same unit."
+      }
     },
     {
       "id": "nautical-miles-from-the-equator-to-the-north-pole",
@@ -86,7 +108,7 @@
       "factors": [
         {
           "key": "m",
-          "label": "Pole-to-pole circumference",
+          "label": "Distance around Earth through both poles",
           "unit": "km",
           "value": 40007.86,
           "source": "WGS 84"
@@ -99,7 +121,15 @@
           "source": "International definition, 1929"
         }
       ],
-      "formula": "m / 4 * 1000 / nm"
+      "formula": "m / 4 * 1000 / nm",
+      "hints": {
+        "term": "A nautical mile is the mile used at sea and in the air. It is a little longer than a mile on land.",
+        "numbers": {
+          "factors": ["m", "nm"],
+          "conversions": []
+        },
+        "setup": "From the equator to the pole is a quarter of a full trip around Earth through both poles. Divide the length of the full trip by four, then by the length of a nautical mile, with both in the same unit."
+      }
     },
     {
       "id": "full-moons-in-a-century",
@@ -124,7 +154,15 @@
           "source": "NASA"
         }
       ],
-      "formula": "100 * y / m"
+      "formula": "100 * y / m",
+      "hints": {
+        "term": "A lunar cycle is the time from one new moon to the next.",
+        "numbers": {
+          "factors": ["y", "m"],
+          "conversions": []
+        },
+        "setup": "Work out the days in a century, then divide by the days from one new moon to the next. Count only the complete cycles."
+      }
     }
   ]
 }

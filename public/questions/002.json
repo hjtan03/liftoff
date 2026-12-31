@@ -109,14 +109,14 @@
       "factors": [
         {
           "key": "au",
-          "label": "Astronomical unit",
+          "label": "Average distance from Earth to the Sun",
           "unit": "km",
           "value": 149597870.7,
           "source": "IAU 2012 Resolution B2"
         },
         {
           "key": "y",
-          "label": "Hours in a Julian year",
+          "label": "Hours in an average year",
           "unit": "h",
           "value": 8766,
           "source": "IAU: 365.25 days"

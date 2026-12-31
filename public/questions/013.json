@@ -31,7 +31,15 @@
           "source": "SI-accepted unit"
         }
       ],
-      "formula": "ha * 1000000 / (l * s)"
+      "formula": "ha * 1000000 / (l * s)",
+      "hints": {
+        "term": "A hectare is a metric unit for land, about the size of a couple of football fields. A4 is the standard paper size outside North America.",
+        "numbers": {
+          "factors": ["l", "s", "ha"],
+          "conversions": ["1 m² = 1,000,000 mm²"]
+        },
+        "setup": "Divide the area of a hectare by the area of one sheet, with both in the same unit."
+      }
     },
     {
       "id": "liters-a-heart-pumps-in-a-day",
@@ -49,7 +57,10 @@
           "source": "SI day, 24 × 60 × 60"
         }
       ],
-      "formula": "0.07 * 70 / 60 * s"
+      "formula": "0.07 * 70 / 60 * s",
+      "hints": {
+        "setup": "Multiply the blood in one beat by the beats in a minute, then by the minutes in a day. Turn milliliters into liters."
+      }
     },
     {
       "id": "area-of-an-nhl-rink",
@@ -74,7 +85,14 @@
           "source": "NHL Official Rules"
         }
       ],
-      "formula": "l * w * 304.8 ^ 2 / 1000000"
+      "formula": "l * w * 304.8 ^ 2 / 1000000",
+      "hints": {
+        "numbers": {
+          "factors": ["l", "w"],
+          "conversions": ["1 foot = 0.3048 m"]
+        },
+        "setup": "Turn the rink’s length and width into meters, then multiply them."
+      }
     },
     {
       "id": "earths-surface-per-person",
@@ -92,7 +110,14 @@
           "source": "IUGG mean radius"
         }
       ],
-      "formula": "4 * 3.14159265 * r ^ 2 * 1000000 / 8000000000"
+      "formula": "4 * 3.14159265 * r ^ 2 * 1000000 / 8000000000",
+      "hints": {
+        "numbers": {
+          "factors": ["r"],
+          "conversions": ["1 km² = 1,000,000 m²"]
+        },
+        "setup": "A sphere’s surface is four times pi times its radius squared. Work that out for Earth in square meters, then divide by the number of people."
+      }
     },
     {
       "id": "light-seconds-in-a-light-year",
@@ -117,7 +142,15 @@
           "source": "SI day, 24 × 60 × 60"
         }
       ],
-      "formula": "y * s"
+      "formula": "y * s",
+      "hints": {
+        "term": "A light-year is how far light travels in a year, and a light-second is how far it travels in a second.",
+        "numbers": {
+          "factors": ["y"],
+          "conversions": []
+        },
+        "setup": "A light-second is one second of light’s travel, so just count the seconds in a year. Use an average year, which allows for leap years."
+      }
     }
   ]
 }

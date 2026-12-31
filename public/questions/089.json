@@ -17,7 +17,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "d * 365 * 2.5"
+      "formula": "d * 365 * 2.5",
+      "hints": {
+        "setup": "Multiply the diapers in a day by the days in a year, then by the years."
+      }
     },
     {
       "id": "pints-in-a-keg",
@@ -42,7 +45,14 @@
           "source": "NIST Handbook 44"
         }
       ],
-      "formula": "k * g / 16"
+      "formula": "k * g / 16",
+      "hints": {
+        "numbers": {
+          "factors": ["g"],
+          "conversions": []
+        },
+        "setup": "Turn the keg’s gallons into fluid ounces, then divide by the ounces in a pint."
+      }
     },
     {
       "id": "rowing-distance-per-stroke",
@@ -67,7 +77,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "d * 100 / (5.5 * r)"
+      "formula": "d * 100 / (5.5 * r)",
+      "hints": {
+        "setup": "Work out how many strokes the crew takes in the race. Divide the distance by that and turn meters into centimeters."
+      }
     },
     {
       "id": "a-snails-journey",
@@ -85,7 +98,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "100 * 1000 / v / 3600"
+      "formula": "100 * 1000 / v / 3600",
+      "hints": {
+        "setup": "Turn the distance into millimeters and divide by the speed. Then turn seconds into hours."
+      }
     },
     {
       "id": "telescope-against-the-eye",
@@ -110,7 +126,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "(t / p) ^ 2"
+      "formula": "(t / p) ^ 2",
+      "hints": {
+        "term": "The pupil is the dark opening in the middle of your eye that lets light in.",
+        "setup": "The light taken in depends on area, which grows with the square of the width. Divide the lens’s width by the pupil’s, then square it."
+      }
     }
   ]
 }

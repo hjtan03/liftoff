@@ -17,7 +17,10 @@
           "source": "SI day"
         }
       ],
-      "formula": "1000000 / (hr * 60)"
+      "formula": "1000000 / (hr * 60)",
+      "hints": {
+        "setup": "Divide the minutes by the minutes in a day, and keep only the whole days."
+      }
     },
     {
       "id": "kilometers-a-ship-sails-in-a-day",
@@ -35,7 +38,15 @@
           "source": "International definition, 1929"
         }
       ],
-      "formula": "20 * nm * 24 / 1000"
+      "formula": "20 * nm * 24 / 1000",
+      "hints": {
+        "term": "A knot is a speed: one nautical mile an hour. A nautical mile is a little longer than a mile on land.",
+        "numbers": {
+          "factors": ["nm"],
+          "conversions": ["1 knot = 1 nautical mile an hour"]
+        },
+        "setup": "Turn the knots into kilometers per hour, then multiply by the hours in a day."
+      }
     },
     {
       "id": "pucks-stacked-to-the-crossbar",
@@ -60,7 +71,14 @@
           "source": "NHL Official Rules"
         }
       ],
-      "formula": "ft * 12 / in"
+      "formula": "ft * 12 / in",
+      "hints": {
+        "numbers": {
+          "factors": ["in", "ft"],
+          "conversions": []
+        },
+        "setup": "Turn the height of the goal into inches and divide by the thickness of a puck."
+      }
     },
     {
       "id": "speed-after-falling-from-the-karman-line",
@@ -79,13 +97,21 @@
         },
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
         }
       ],
-      "formula": "(2 * g * h * 1000) ^ 0.5"
+      "formula": "(2 * g * h * 1000) ^ 0.5",
+      "hints": {
+        "term": "The Kármán line is the height usually taken as where space begins.",
+        "numbers": {
+          "factors": ["h", "g"],
+          "conversions": []
+        },
+        "setup": "Under steady gravity, the square of the final speed is twice gravity times the height. Work that out in meters, then take the square root."
+      }
     },
     {
       "id": "milliseconds-to-run-a-marathon-at-escape-velocity",
@@ -110,7 +136,15 @@
           "source": "NASA Earth fact sheet"
         }
       ],
-      "formula": "d / v * 1000"
+      "formula": "d / v * 1000",
+      "hints": {
+        "term": "Escape velocity is the speed needed to leave Earth for good, with no more push. A millisecond is a thousandth of a second.",
+        "numbers": {
+          "factors": ["d", "v"],
+          "conversions": ["1 second = 1,000 milliseconds"]
+        },
+        "setup": "Divide the length of a marathon by the escape velocity, then count the answer in thousandths of a second."
+      }
     }
   ]
 }

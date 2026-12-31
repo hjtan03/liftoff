@@ -17,7 +17,14 @@
           "source": "US Mint specifications"
         }
       ],
-      "formula": "1000 / d"
+      "formula": "1000 / d",
+      "hints": {
+        "numbers": {
+          "factors": ["d"],
+          "conversions": []
+        },
+        "setup": "Divide a meter by the width of a nickel, with both in millimeters."
+      }
     },
     {
       "id": "powerball-tickets",
@@ -42,12 +49,15 @@
           "source": "Powerball rules, since 2015"
         }
       ],
-      "formula": "w * (w - 1) * (w - 2) * (w - 3) * (w - 4) / 120 * red"
+      "formula": "w * (w - 1) * (w - 2) * (w - 3) * (w - 4) / 120 * red",
+      "hints": {
+        "setup": "Multiply the choices for each white ball in turn, and divide by the orders they could be drawn in: any of them first, any of the rest second, and so on. Then multiply by the choices for the red ball."
+      }
     },
     {
       "id": "soccer-balls-along-the-goal-line",
       "category": "Sport",
-      "prompt": "How many soccer balls, side by side, fit between the posts along the goal line?",
+      "prompt": "How many soccer balls of the largest legal size, side by side, fit between the posts along the goal line?",
       "unit": "balls",
       "rounding": "floor",
       "roundingNote": "Whole balls only (round down).",
@@ -67,7 +77,14 @@
           "source": "IFAB Laws of the Game"
         }
       ],
-      "formula": "gw * 100 / (circ / 3.14159265)"
+      "formula": "gw * 100 / (circ / 3.14159265)",
+      "hints": {
+        "numbers": {
+          "factors": ["gw", "circ"],
+          "conversions": []
+        },
+        "setup": "Divide the ball’s circumference by pi to get its width. Then divide the distance between the posts by it, in the same unit."
+      }
     },
     {
       "id": "ice-melted-by-a-kilowatt-hour",
@@ -85,7 +102,15 @@
           "source": "Latent heat of fusion of water"
         }
       ],
-      "formula": "3600000 / lf"
+      "formula": "3600000 / lf",
+      "hints": {
+        "term": "A kilowatt-hour is the unit on an electricity bill: the energy a 1,000 W heater uses in an hour.",
+        "numbers": {
+          "factors": ["lf"],
+          "conversions": ["1 kilowatt-hour = 3,600,000 joules"]
+        },
+        "setup": "Divide the energy in a kilowatt-hour by the energy it takes to melt a gram of ice."
+      }
     },
     {
       "id": "bathroom-scale-on-mars",
@@ -97,7 +122,7 @@
       "factors": [
         {
           "key": "g",
-          "label": "Standard gravity",
+          "label": "Earth’s gravity",
           "unit": "m/s²",
           "value": 9.807,
           "source": "CGPM, 1901, 9.80665 m/s²"
@@ -110,7 +135,14 @@
           "source": "NASA Mars Fact Sheet"
         }
       ],
-      "formula": "70 * gmars / g"
+      "formula": "70 * gmars / g",
+      "hints": {
+        "numbers": {
+          "factors": ["g", "gmars"],
+          "conversions": []
+        },
+        "setup": "The scale reads your weight as if you were on Earth. Multiply the reading by Mars’s gravity and divide by Earth’s."
+      }
     }
   ]
 }

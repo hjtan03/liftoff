@@ -71,5 +71,6 @@ describe("a question's hints", () => {
     expect(issuesOf({ setup: "Divide by the 300 yards." })).toEqual([
       "hints.setup",
     ]);
+    expect(issuesOf({ setup: "Halve the carbon-14." })).toEqual([]);
   });
 });

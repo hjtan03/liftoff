@@ -83,7 +83,7 @@ const QuestionSchema = z
     for (const kind of ["term", "setup"] as const) {
       const text = hints[kind];
       if (text === undefined) continue;
-      if (kind === "setup" && /(?<![\p{L}\d])\d/u.test(text))
+      if (kind === "setup" && /(?<![\p{L}\d]|\p{L}-)\d/u.test(text))
         refuse([kind], `"${text}" has a number in it`);
       else if (textGivesAway(text, answer))
         refuse([kind], `"${text}" gives away the answer, ${answer}`);

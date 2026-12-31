@@ -31,7 +31,14 @@
           "source": "International acre"
         }
       ],
-      "formula": "ac * 144 / (l * s)"
+      "formula": "ac * 144 / (l * s)",
+      "hints": {
+        "numbers": {
+          "factors": ["l", "s", "ac"],
+          "conversions": ["1 square foot = 144 square inches"]
+        },
+        "setup": "Divide the area of an acre by the area of one sheet, with both in square inches."
+      }
     },
     {
       "id": "blinks-in-a-year",
@@ -49,7 +56,11 @@
           "source": "Gregorian calendar"
         }
       ],
-      "formula": "15 * 60 * 16 * d"
+      "formula": "15 * 60 * 16 * d",
+      "hints": {
+        "term": "A common year is any year that isn’t a leap year.",
+        "setup": "Multiply the blinks in a minute by the minutes in your waking hours, then by the days in a year."
+      }
     },
     {
       "id": "quarters-stacked-to-the-crossbar",
@@ -74,7 +85,14 @@
           "source": "IFAB Laws of the Game, 8 ft"
         }
       ],
-      "formula": "h * 1000 / mm"
+      "formula": "h * 1000 / mm",
+      "hints": {
+        "numbers": {
+          "factors": ["mm", "h"],
+          "conversions": []
+        },
+        "setup": "Divide the height of the crossbar by the thickness of a quarter, with both in millimeters."
+      }
     },
     {
       "id": "distance-to-the-horizon-from-everest",
@@ -99,7 +117,15 @@
           "source": "China–Nepal survey, 2020"
         }
       ],
-      "formula": "(2 * r * h / 1000) ^ 0.5"
+      "formula": "(2 * r * h / 1000) ^ 0.5",
+      "hints": {
+        "term": "Refraction is the way air bends light, which lets you see slightly past the true horizon.",
+        "numbers": {
+          "factors": ["r", "h"],
+          "conversions": []
+        },
+        "setup": "Double Earth’s radius and multiply it by the height of Everest, both in kilometers. The distance to the horizon is very close to the square root of that."
+      }
     },
     {
       "id": "milliseconds-for-a-hammer-to-fall-on-the-moon",
@@ -117,7 +143,15 @@
           "source": "NASA Moon fact sheet"
         }
       ],
-      "formula": "(2 * 1.5 / gm) ^ 0.5 * 1000"
+      "formula": "(2 * 1.5 / gm) ^ 0.5 * 1000",
+      "hints": {
+        "term": "A millisecond is a thousandth of a second.",
+        "numbers": {
+          "factors": ["gm"],
+          "conversions": ["1 second = 1,000 milliseconds"]
+        },
+        "setup": "Under steady gravity, the distance fallen is half of gravity times the time squared. So double the drop, divide by the Moon’s gravity, take the square root, and count the answer in thousandths of a second."
+      }
     }
   ]
 }

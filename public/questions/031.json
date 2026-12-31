@@ -17,7 +17,14 @@
           "source": "US Mint specifications"
         }
       ],
-      "formula": "1000 / mm"
+      "formula": "1000 / mm",
+      "hints": {
+        "numbers": {
+          "factors": ["mm"],
+          "conversions": []
+        },
+        "setup": "Divide a meter by the thickness of a dime, with both in millimeters."
+      }
     },
     {
       "id": "squares-of-every-size-on-a-chessboard",
@@ -35,7 +42,10 @@
           "source": "FIDE Laws of Chess"
         }
       ],
-      "formula": "n * (n + 1) * (2 * n + 1) / 6"
+      "formula": "n * (n + 1) * (2 * n + 1) / 6",
+      "hints": {
+        "setup": "For each size of square, count the positions it can take along one side of the board, then square that. Add up the results for every size."
+      }
     },
     {
       "id": "sugar-cubes-for-a-2000-calorie-day",
@@ -53,7 +63,14 @@
           "source": "Atwater general factors"
         }
       ],
-      "formula": "2000 / (4 * carb)"
+      "formula": "2000 / (4 * carb)",
+      "hints": {
+        "numbers": {
+          "factors": ["carb"],
+          "conversions": ["1 kcal = 1 food Calorie"]
+        },
+        "setup": "Work out the food Calories in one cube, then divide the day’s total by it. Sugar is a carbohydrate."
+      }
     },
     {
       "id": "golf-balls-across-a-basketball-rim",
@@ -78,7 +95,14 @@
           "source": "NBA rulebook"
         }
       ],
-      "formula": "in * 25.4 / mm"
+      "formula": "in * 25.4 / mm",
+      "hints": {
+        "numbers": {
+          "factors": ["mm", "in"],
+          "conversions": ["1 inch = 25.4 mm"]
+        },
+        "setup": "Divide the width of the rim by the width of a golf ball, with both in the same unit."
+      }
     },
     {
       "id": "kilowatt-hours-to-warm-an-olympic-pool",
@@ -110,7 +134,19 @@
           "source": "Thermochemical; warms 1 kg of water by 1 °C"
         }
       ],
-      "formula": "l * w * 2 * 1000 * kcal / 3600000"
+      "formula": "l * w * 2 * 1000 * kcal / 3600000",
+      "hints": {
+        "term": "A kilowatt-hour is the unit on an electricity bill: the energy a 1,000 W heater uses in an hour.",
+        "numbers": {
+          "factors": ["l", "w", "kcal"],
+          "conversions": [
+            "1 kilowatt-hour = 3,600,000 joules",
+            "1 m³ = 1,000 liters",
+            "1 food Calorie warms 1 liter of water by 1 °C"
+          ]
+        },
+        "setup": "Find the pool’s volume in liters. Each liter takes about one food Calorie to warm by a degree Celsius, so turn that many Calories into kilowatt-hours."
+      }
     }
   ]
 }

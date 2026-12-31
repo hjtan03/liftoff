@@ -45,7 +45,14 @@
           "source": "ISO/IEC 7810 ID-1"
         }
       ],
-      "formula": "lw * inch * lh * inch / (cl * cw)"
+      "formula": "lw * inch * lh * inch / (cl * cw)",
+      "hints": {
+        "numbers": {
+          "factors": ["lw", "lh", "inch", "cl", "cw"],
+          "conversions": []
+        },
+        "setup": "Divide the area of the sheet by the area of a card, with both in the same unit."
+      }
     },
     {
       "id": "seatings-at-a-round-table",
@@ -63,7 +70,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "(n - 1) * (n - 2) * (n - 3) * (n - 4) * (n - 5) * (n - 6)"
+      "formula": "(n - 1) * (n - 2) * (n - 3) * (n - 4) * (n - 5) * (n - 6)",
+      "hints": {
+        "setup": "Rotations don’t count, so fix one person’s seat. Then multiply the choices for the next seat, the one after, and so on around the table."
+      }
     },
     {
       "id": "minutes-of-football-in-a-premier-league-season",
@@ -88,7 +98,15 @@
           "source": "IFAB Laws of the Game"
         }
       ],
-      "formula": "n * (n - 1) * m"
+      "formula": "n * (n - 1) * m",
+      "hints": {
+        "term": "The Premier League is England’s top soccer league. Stoppage time is the extra minutes added to each half.",
+        "numbers": {
+          "factors": ["m"],
+          "conversions": []
+        },
+        "setup": "Each club hosts every other club once, so multiply the clubs by the opponents each has. Then multiply by the length of a match."
+      }
     },
     {
       "id": "joules-in-a-aa-battery",
@@ -113,7 +131,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "ah * 3600 * v"
+      "formula": "ah * 3600 * v",
+      "hints": {
+        "term": "Amp-hours say how much charge a battery holds, and volts how hard it pushes. A joule is a small unit of energy.",
+        "setup": "Multiply the amp-hours by the volts to get watt-hours. A watt is a joule every second, so multiply by the seconds in an hour."
+      }
     },
     {
       "id": "speed-of-mars-around-the-sun",
@@ -145,7 +167,15 @@
           "source": "NASA Mars Fact Sheet"
         }
       ],
-      "formula": "2 * 3.14159265 * a * au / (t * 24)"
+      "formula": "2 * 3.14159265 * a * au / (t * 24)",
+      "hints": {
+        "term": "An AU, or astronomical unit, is the average distance from Earth to the Sun.",
+        "numbers": {
+          "factors": ["au"],
+          "conversions": []
+        },
+        "setup": "Turn Mars’s distance into kilometers; one lap is two pi times that. Then divide by the hours in a Mars year."
+      }
     }
   ]
 }

@@ -17,7 +17,14 @@
           "source": "US Mint specifications"
         }
       ],
-      "formula": "40 * mm"
+      "formula": "40 * mm",
+      "hints": {
+        "numbers": {
+          "factors": ["mm"],
+          "conversions": []
+        },
+        "setup": "Multiply the number of quarters by the thickness of one."
+      }
     },
     {
       "id": "wavelength-of-concert-a",
@@ -42,7 +49,15 @@
           "source": "ISO 16"
         }
       ],
-      "formula": "v / a * 100"
+      "formula": "v / a * 100",
+      "hints": {
+        "term": "Concert A is the note orchestras tune to.",
+        "numbers": {
+          "factors": ["v", "a"],
+          "conversions": []
+        },
+        "setup": "Divide the distance sound covers in a second by the number of waves in that second. Then turn meters into centimeters."
+      }
     },
     {
       "id": "days-to-walk-to-the-moon",
@@ -60,7 +75,14 @@
           "source": "NASA"
         }
       ],
-      "formula": "d / 5 / 24"
+      "formula": "d / 5 / 24",
+      "hints": {
+        "numbers": {
+          "factors": ["d"],
+          "conversions": []
+        },
+        "setup": "Divide the distance to the Moon by the walking speed to get hours, then turn them into days."
+      }
     },
     {
       "id": "bowling-lanes-in-a-mile",
@@ -85,7 +107,15 @@
           "source": "US customary definition"
         }
       ],
-      "formula": "mi / ft"
+      "formula": "mi / ft",
+      "hints": {
+        "term": "The foul line is where a bowler must stop. The head pin is the one at the front.",
+        "numbers": {
+          "factors": ["ft", "mi"],
+          "conversions": []
+        },
+        "setup": "Divide the feet in a mile by the length of a lane."
+      }
     },
     {
       "id": "earths-speed-around-the-sun",
@@ -97,7 +127,7 @@
       "factors": [
         {
           "key": "au",
-          "label": "Astronomical unit",
+          "label": "Average distance from Earth to the Sun",
           "unit": "km",
           "value": 149597870.7,
           "source": "IAU 2012 definition"
@@ -110,7 +140,14 @@
           "source": "Julian year, IAU"
         }
       ],
-      "formula": "2 * 3.14159265 * au / (y * 24)"
+      "formula": "2 * 3.14159265 * au / (y * 24)",
+      "hints": {
+        "numbers": {
+          "factors": ["au", "y"],
+          "conversions": []
+        },
+        "setup": "One lap is two pi times the distance to the Sun. Divide it by the hours in a year."
+      }
     }
   ]
 }

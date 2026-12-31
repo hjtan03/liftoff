@@ -17,7 +17,14 @@
           "source": "US Energy Policy Act of 1992"
         }
       ],
-      "formula": "4 * 5 * f * 30"
+      "formula": "4 * 5 * f * 30",
+      "hints": {
+        "numbers": {
+          "factors": ["f"],
+          "conversions": []
+        },
+        "setup": "Multiply the people by the flushes each makes in a day, by the water in a flush, and by the days in the month."
+      }
     },
     {
       "id": "pairs-of-ice-cream-flavors",
@@ -35,7 +42,10 @@
           "source": "Baskin-Robbins"
         }
       ],
-      "formula": "n * (n - 1) / 2"
+      "formula": "n * (n - 1) / 2",
+      "hints": {
+        "setup": "Multiply the choices for the first scoop by the choices left for the second. The order doesn’t matter, so halve it."
+      }
     },
     {
       "id": "secretariats-speed",
@@ -60,7 +70,14 @@
           "source": "Churchill Downs, 1973"
         }
       ],
-      "formula": "d * 1609.344 / t"
+      "formula": "d * 1609.344 / t",
+      "hints": {
+        "numbers": {
+          "factors": [],
+          "conversions": ["1 mile = 1,609.344 m"]
+        },
+        "setup": "Turn the miles into meters and the time into seconds, then divide the distance by the time."
+      }
     },
     {
       "id": "balancing-a-seesaw",
@@ -68,7 +85,7 @@
       "prompt": "A 30 kg child sits 2 m from the middle of a seesaw. How many centimeters from the middle must a 75 kg adult sit to balance it?",
       "unit": "cm",
       "rounding": "round",
-      "roundingNote": "Exact, by the law of the lever.",
+      "roundingNote": "Exact.",
       "factors": [
         {
           "key": "c",
@@ -85,7 +102,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "c * 2 / a * 100"
+      "formula": "c * 2 / a * 100",
+      "hints": {
+        "setup": "A seesaw balances when weight times distance from the middle is the same on both sides. Work that out for the child, then divide by the adult’s weight and count it in centimeters."
+      }
     },
     {
       "id": "phobos-in-a-week",
@@ -103,7 +123,10 @@
           "source": "NASA Mars Fact Sheet"
         }
       ],
-      "formula": "7 * 24 / p"
+      "formula": "7 * 24 / p",
+      "hints": {
+        "setup": "Work out the hours in a week, then divide by the time for one lap."
+      }
     }
   ]
 }

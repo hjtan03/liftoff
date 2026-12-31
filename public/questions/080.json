@@ -17,7 +17,11 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "60 * 12 / s + 1"
+      "formula": "60 * 12 / s + 1",
+      "hints": {
+        "term": "A picket is one of the upright boards in a fence.",
+        "setup": "Turn the length of the fence into inches and divide by the spacing to count the gaps. There is one more picket than there are gaps."
+      }
     },
     {
       "id": "bees-for-a-cup-of-honey",
@@ -42,7 +46,14 @@
           "source": "NIST Handbook 44"
         }
       ],
-      "formula": "b * t"
+      "formula": "b * t",
+      "hints": {
+        "numbers": {
+          "factors": ["t"],
+          "conversions": []
+        },
+        "setup": "Work out how many bees it takes to make a teaspoon, then multiply by the teaspoons in a cup."
+      }
     },
     {
       "id": "water-in-a-golf-hole",
@@ -67,7 +78,17 @@
           "source": "USGA Rules of Golf"
         }
       ],
-      "formula": "3.14159265 * (d / 2) ^ 2 * h * 2.54 ^ 3"
+      "formula": "3.14159265 * (d / 2) ^ 2 * h * 2.54 ^ 3",
+      "hints": {
+        "numbers": {
+          "factors": [],
+          "conversions": [
+            "1 inch = 2.54 cm",
+            "1 cubic centimeter = 1 milliliter"
+          ]
+        },
+        "setup": "The hole’s area is pi times its radius squared: multiply it by the depth. Then turn cubic inches into cubic centimeters, which are the same as milliliters."
+      }
     },
     {
       "id": "eiffel-tower-in-summer",
@@ -92,7 +113,10 @@
           "source": "Société d’Exploitation de la Tour Eiffel"
         }
       ],
-      "formula": "h * 100 * a / 1000000 * 40"
+      "formula": "h * 100 * a / 1000000 * 40",
+      "hints": {
+        "setup": "Multiply the height of the tower by the growth for one degree, then by the number of degrees. Turn meters into centimeters."
+      }
     },
     {
       "id": "one-season-on-uranus",
@@ -110,7 +134,10 @@
           "source": "NASA Uranus Facts"
         }
       ],
-      "formula": "u / 4"
+      "formula": "u / 4",
+      "hints": {
+        "setup": "Divide the planet’s year by the number of seasons."
+      }
     }
   ]
 }

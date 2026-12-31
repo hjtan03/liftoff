@@ -17,7 +17,14 @@
           "source": "US Mint specifications"
         }
       ],
-      "formula": "1000 / g * 0.25"
+      "formula": "1000 / g * 0.25",
+      "hints": {
+        "numbers": {
+          "factors": ["g"],
+          "conversions": []
+        },
+        "setup": "Divide a kilogram by the weight of a quarter to count the coins, then turn the coins into dollars."
+      }
     },
     {
       "id": "five-card-poker-hands",
@@ -35,7 +42,10 @@
           "source": "Standard 52-card deck"
         }
       ],
-      "formula": "n * (n - 1) * (n - 2) * (n - 3) * (n - 4) / 120"
+      "formula": "n * (n - 1) * (n - 2) * (n - 3) * (n - 4) / 120",
+      "hints": {
+        "setup": "Multiply the choices for the first card, the second and so on. Divide by the number of orders those cards could arrive in, which you count the same way: any of them could come first, any of the rest second, and so on."
+      }
     },
     {
       "id": "sugar-to-match-100-g-of-fat",
@@ -60,7 +70,14 @@
           "source": "Atwater general factors"
         }
       ],
-      "formula": "100 * fat / carb"
+      "formula": "100 * fat / carb",
+      "hints": {
+        "numbers": {
+          "factors": ["fat", "carb"],
+          "conversions": ["1 kcal = 1 food Calorie"]
+        },
+        "setup": "Work out the energy in the fat, then divide by the energy in a gram of sugar. Sugar is a carbohydrate."
+      }
     },
     {
       "id": "pennies-stacked-to-the-volleyball-net",
@@ -85,7 +102,14 @@
           "source": "FIVB Official Volleyball Rules"
         }
       ],
-      "formula": "h * 1000 / mm"
+      "formula": "h * 1000 / mm",
+      "hints": {
+        "numbers": {
+          "factors": ["mm", "h"],
+          "conversions": []
+        },
+        "setup": "Divide the height of the net by the thickness of a penny, with both in millimeters."
+      }
     },
     {
       "id": "seconds-a-100-w-bulb-runs-on-one-calorie",
@@ -103,7 +127,15 @@
           "source": "Thermochemical; warms 1 kg of water by 1 °C"
         }
       ],
-      "formula": "kcal / 100"
+      "formula": "kcal / 100",
+      "hints": {
+        "term": "A watt is a rate of using energy: one joule every second. A joule is a small unit of energy.",
+        "numbers": {
+          "factors": ["kcal"],
+          "conversions": ["1 watt = 1 joule every second"]
+        },
+        "setup": "Turn the food Calorie into joules, then divide by the joules the bulb uses each second."
+      }
     }
   ]
 }

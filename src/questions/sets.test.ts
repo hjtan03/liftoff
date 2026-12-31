@@ -57,6 +57,13 @@ describe("published question sets", () => {
       `the last question set is ${formatQuestionSetId(lastLaunch)}, ${daysLeft} days from today: write more in public/questions/`,
     ).toBeGreaterThanOrEqual(DAYS_OF_SETS_KEPT_READY);
   });
+  it("give every question a hint on how to work it out", () => {
+    const withoutOne = Object.values(publishedSets)
+      .flatMap((set) => QuestionSetSchema.parse(set).questions)
+      .filter((question) => !question.hints?.setup)
+      .map((question) => question.id);
+    expect(withoutOne).toEqual([]);
+  });
   it.each(THEMED_SETS)("play set %i on %s, for %s", (launch, date) => {
     expect(launchDateLabel(launch)).toBe(date);
   });

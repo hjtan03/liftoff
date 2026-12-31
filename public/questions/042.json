@@ -17,12 +17,15 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "t * 2 ^ 42 / 1000000"
+      "formula": "t * 2 ^ 42 / 1000000",
+      "hints": {
+        "setup": "Every fold doubles the thickness. Double the paper’s thickness once for each fold, then turn millimeters into kilometers."
+      }
     },
     {
       "id": "orders-to-fill-a-tic-tac-toe-board",
       "category": "Games",
-      "prompt": "Ignoring wins, in how many different orders can the nine squares of a tic-tac-toe board be filled?",
+      "prompt": "Two players fill all nine squares of a tic-tac-toe board, playing on even after a win. In how many different orders can the squares be filled?",
       "unit": "orders",
       "rounding": "round",
       "roundingNote": "Exact count.",
@@ -35,12 +38,15 @@
           "source": "3 × 3 grid"
         }
       ],
-      "formula": "n * (n - 1) * (n - 2) * (n - 3) * (n - 4) * (n - 5) * (n - 6) * (n - 7) * (n - 8)"
+      "formula": "n * (n - 1) * (n - 2) * (n - 3) * (n - 4) * (n - 5) * (n - 6) * (n - 7) * (n - 8)",
+      "hints": {
+        "setup": "The first mark can go in any square, the next in any square still empty, and so on. Multiply the choices together."
+      }
     },
     {
       "id": "speed-of-the-marathon-record",
       "category": "Sport",
-      "prompt": "The men’s marathon world record, set in Chicago in 2023, is 2:00:35. What average speed is that in km/h?",
+      "prompt": "In 2023, Kelvin Kiptum set a men’s marathon world record of 2:00:35 in Chicago. What average speed is that in km/h?",
       "unit": "km/h",
       "rounding": "round",
       "roundingNote": "Rounded to the nearest km/h.",
@@ -60,7 +66,14 @@
           "source": "World Athletics, Kelvin Kiptum, Chicago 2023"
         }
       ],
-      "formula": "km / (t / 3600)"
+      "formula": "km / (t / 3600)",
+      "hints": {
+        "numbers": {
+          "factors": ["km"],
+          "conversions": []
+        },
+        "setup": "Turn the time into hours, then divide the length of a marathon by it."
+      }
     },
     {
       "id": "calories-to-pedal-an-hour",
@@ -85,7 +98,15 @@
           "source": "Thermochemical; warms 1 kg of water by 1 °C"
         }
       ],
-      "formula": "100 * 3600 / eff / kcal"
+      "formula": "100 * 3600 / eff / kcal",
+      "hints": {
+        "term": "A watt is a rate of using energy: one joule every second. The efficiency is the share of the food energy that reaches the pedals.",
+        "numbers": {
+          "factors": ["kcal"],
+          "conversions": ["1 watt = 1 joule every second"]
+        },
+        "setup": "Multiply the power by the seconds in an hour to get the joules at the pedals. Divide by the efficiency to get what your body burns, then turn joules into food Calories."
+      }
     },
     {
       "id": "voyager-to-proxima-centauri",
@@ -111,13 +132,21 @@
         },
         {
           "key": "yr",
-          "label": "Julian year",
+          "label": "One year",
           "unit": "s",
           "value": 31557600,
           "source": "IAU: 365.25 days of 86,400 s"
         }
       ],
-      "formula": "dist * ly / 17 / yr"
+      "formula": "dist * ly / 17 / yr",
+      "hints": {
+        "term": "A light-year is a distance: how far light travels in a year. Proxima Centauri is the nearest star after the Sun.",
+        "numbers": {
+          "factors": ["ly", "yr"],
+          "conversions": []
+        },
+        "setup": "Turn the light-years into kilometers, then divide by the speed to get seconds. Turn those into years."
+      }
     }
   ]
 }
