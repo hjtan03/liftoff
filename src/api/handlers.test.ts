@@ -1,8 +1,13 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { FIRST_LAUNCH_DATE } from "../questions/schedule.js";
 import type { QuestionSet } from "../questions/schema.js";
-import type { Crowd } from "./contract.js";
 import {
+  CLIENT_ERROR_LIMITS,
+  type ClientErrorReport,
+  type Crowd,
+} from "./contract.js";
+import {
+  handleClientError,
   handleCrowd,
   handleEvent,
   handleGuess,
@@ -203,6 +208,14 @@ describe("POST /api/guess", () => {
     expect(store.rows).toHaveLength(1);
   });
 
+  it("ranks a second submission by the guess just made, not the one recorded", async () => {
+    await guess({ guess: 300 }, OTHER_PLAYER);
+    await guess({ guess: 506 });
+    const wayOff = await guess({ guess: 5 });
+    expect(wayOff.status).toBe(409);
+    expect(wayOff.body).toMatchObject({ crowd: { players: 2, percentile: 0 } });
+  });
+
   it("needs a UUID player id", async () => {
     expect((await guess({ guess: 1 }, null)).status).toBe(400);
     expect((await guess({ guess: 1 }, "me")).status).toBe(400);
@@ -313,5 +326,67 @@ describe("POST /api/event", () => {
     expect((await event({ launch: 9, name: "launch_opened" })).status).toBe(
       403,
     );
+  });
+});
+
+describe("POST /api/error", () => {
+  const REPORT: ClientErrorReport = {
+    message: "TypeError: Load failed",
+    stack: "at measure",
+    route: "/?launch=3",
+    userAgent: "iPhone",
+    appVersion: "abc1234",
+  };
+  const send = async (body: unknown) => {
+    const stored: ClientErrorReport[] = [];
+    const result = await handleClientError(
+      { body },
+      { store: { insertClientError: async (r) => void stored.push(r) } },
+    );
+    return { result, stored };
+  };
+
+  it("stores the report", async () => {
+    const { result, stored } = await send(REPORT);
+    expect(result).toEqual({ status: 200, body: { recorded: true } });
+    expect(stored).toEqual([REPORT]);
+  });
+
+  it("cuts every field to its limit, and keeps nothing it wasn't asked for", async () => {
+    const huge = Object.fromEntries(
+      [...Object.keys(REPORT), "extra"].map((key) => [key, "x".repeat(9999)]),
+    );
+    const { stored } = await send(huge);
+    expect(
+      Object.fromEntries(
+        Object.entries(stored[0]).map(([key, value]) => [key, value.length]),
+      ),
+    ).toEqual(CLIENT_ERROR_LIMITS);
+  });
+
+  it("stores text Postgres would refuse without the characters it refuses", async () => {
+    const { stored } = await send({ ...REPORT, message: "a\0b\ud83d" });
+    expect(stored[0].message).toBe("ab\ufffd");
+    // An emoji cut in half by the limit.
+    const cut = "x".repeat(CLIENT_ERROR_LIMITS.message - 1) + "🚀";
+    const { stored: cutStored } = await send({ ...REPORT, message: cut });
+    expect(cutStored[0].message.endsWith("x\ufffd")).toBe(true);
+  });
+
+  it("leaves out a field that isn't text", async () => {
+    const { stored } = await send({ ...REPORT, stack: { a: 1 }, route: null });
+    expect(stored[0]).toMatchObject({ stack: "", route: "" });
+  });
+
+  it.each([
+    ["a non-object", "boom"],
+    ["null", null],
+    ["a list", [REPORT]],
+    ["no message", { stack: "x" }],
+    ["a blank message", { ...REPORT, message: " " }],
+  ])("rejects %s", async (_, body) => {
+    const { result, stored } = await send(body);
+    expect(result.status).toBe(400);
+    expect(stored).toEqual([]);
   });
 });

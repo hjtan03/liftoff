@@ -4,29 +4,31 @@ How Liftoff's server side works: what it does, what it deliberately does not do,
 
 ## The model: answers live on the client
 
-Liftoff follows the Wordle model. The game fetches each launch's question set as a static file, computes every answer in the browser, and scores guesses itself. Anyone who opens devtools can see today's answers, and anyone who changes the number in the URL can see a future set. That is accepted: cheating only spoils the game for the cheater, and it keeps the game fast and playable offline.
+Liftoff follows the Wordle model. The game fetches each launch's question set as a static file, computes every answer in the browser, and scores guesses itself. Anyone who opens devtools can see today's answers, and anyone who changes the number in the URL can see a future set. That is accepted: cheating only spoils the game for the cheater, and it keeps the game fast and playable when the API is down.
 
 What this rules out for now: trustworthy leaderboards, and any reward that a fake result could farm. If we want those later, the server would have to hold the factor values and formula and reveal them only after a guess, which changes the question format.
 
 ## What the server does
 
-The server exists for one thing a static site cannot do: **the crowd**. It
+The server exists mainly for one thing a static site cannot do: **the crowd**. It
 
 1. records each player's guess for each stage,
 2. recomputes hit, exact and points from the question itself, so a faked client result cannot pollute the shared numbers, and
 3. returns crowd stats for that stage.
 
-Streaks and resume-on-refresh stay in the browser (localStorage) for now. Syncing them across devices is a later step.
+It also keeps what players do, for the analytics, and the errors their pages hit.
+
+Streaks and resume-on-refresh stay in the browser (localStorage). Syncing them across devices is a later step.
 
 ## Architecture
 
-| Piece     | Where                                                          |
-| --------- | -------------------------------------------------------------- |
-| Game      | Vercel, static build of the Vite app                           |
-| API       | Vercel functions in `api/`, same origin as the game (`/api/*`) |
-| Database  | Supabase Postgres: `players`, `guesses`, `crowd_stats()`       |
-| Questions | `public/questions/NNN.json` in this repo, one file per launch  |
-| Schema    | `supabase/migrations/`                                         |
+| Piece     | Where                                                                               |
+| --------- | ----------------------------------------------------------------------------------- |
+| Game      | Vercel, static build of the Vite app                                                |
+| API       | Vercel functions in `api/`, same origin as the game (`/api/*`)                      |
+| Database  | Supabase Postgres: `players`, `guesses`, `events`, `client_errors`, `crowd_stats()` |
+| Questions | `public/questions/NNN.json` in this repo, one file per launch                       |
+| Schema    | `supabase/migrations/`                                                              |
 
 Environment variables, set in Vercel for Production and Preview:
 
@@ -97,11 +99,11 @@ Response `200`:
 - `percentile`: the share of players whose guess was further off than this one.
 - `crowd` includes this guess.
 
-Errors: `400` for an invalid body or missing `X-Player-Id`; `403` for a launch outside the ±1 window; `404` when no set exists for the launch; `409` when this player already submitted this stage, with the stored result and current crowd in the body so the client can recover.
+Errors: `400` for an invalid body or missing `X-Player-Id`; `403` for a launch outside the ±1 window; `404` when no set exists for the launch; `409` when this player already submitted this stage, with the stored result and current crowd in the body so the client can recover. The crowd’s `percentile` there is for the guess just sent, which is the one the reveal shows, not the stored one.
 
 ### `GET /api/crowd?launch=1`
 
-Crowd stats for every stage of a launch, without a player's percentile. The client uses it to show crowd numbers when a player reloads after finishing.
+Crowd stats for every stage of a launch, without a player's percentile. The client uses it when a run is restored after a reload, and for replays from the archive.
 
 ```json
 {
@@ -120,6 +122,10 @@ Crowd stats for every stage of a launch, without a player's percentile. The clie
 
 One thing the game saw a player do, for the analytics: `{ "launch": 11, "name": "result_shared" }` with the same `X-Player-Id` header. `name` is one of `launch_opened`, `replay_opened`, `launch_finished`, `replay_finished`, `result_shared`, `calculator_used`, `notes_used` (`EVENT_NAMES` in `src/api/contract.ts`). Each is kept once per player per launch, so a refresh or a second share doesn't count twice. Answers `{ "recorded": true }`; `400` for a bad body or player id, `403` for a launch that hasn't started. The game sends these fire-and-forget (`trackEvent` in `src/api/client.ts`) and never waits on them.
 
+### `POST /api/error`
+
+An error a player's page hit: `{ "message", "stack", "route", "userAgent", "appVersion" }`, all text (`ClientErrorReport` in `src/api/contract.ts`). Only `message` has to say something. Every field is cut to its limit in `CLIENT_ERROR_LIMITS` and stored in `client_errors`. There is no player id, so a report can't be tied to anyone's guesses. Answers `{ "recorded": true }`, or `400` for a bad body. The game sends these fire-and-forget (`src/errorReporting.ts`), at most five a page load. Query 8 in `docs/analytics.sql` reads them.
+
 ## Rate limiting
 
 The API has no rate limit of its own, and anyone can make up player ids. A
@@ -137,10 +143,12 @@ What players do is in Supabase: `guesses` for every stage of today's launch, and
 
 ## Database
 
-The schema is `supabase/migrations/20261015000000_init.sql`, changed by `20261103000000_scoring_by_closeness.sql` (`band` optional, `crowd_stats` reporting `closeShare`) and `20261103010000_events.sql` (the `events` table):
+The schema is `supabase/migrations/20261015000000_init.sql`, changed by `20261103000000_scoring_by_closeness.sql` (`band` optional, `crowd_stats` reporting `closeShare`), `20261103010000_events.sql` (the `events` table) and `20261228000000_client_errors.sql` (the `client_errors` table):
 
 - `players`: one row per anonymous player ID.
 - `guesses`: one row per player per launch per stage, with the primary key `(player_id, launch, stage)` enforcing one submission. `hit`, `exact` and `points` are whatever the API computed.
+- `events`: one row per player per launch per event.
+- `client_errors`: one row per reported error, with no player id.
 - `crowd_stats(launch, stage, log_error)`: one aggregate query over `guesses`, returning the `crowd` object above.
 
 Row Level Security is on with no policies, and the public roles have no grants on the tables or the function. Only the API, using the secret key, can read or write.
@@ -149,13 +157,13 @@ New schema changes are new files in `supabase/migrations/`, reviewed in a pull r
 
 ## Code layout
 
-| Path                           | What it is                                                                              |
-| ------------------------------ | --------------------------------------------------------------------------------------- |
-| `src/api/contract.ts`          | Request and response types. The game imports these when it calls the API.               |
-| `src/api/handlers.ts`          | The API's rules as pure functions (validation, launch window, scoring), unit-tested.    |
-| `api/guess.ts`, `api/crowd.ts` | The Vercel functions: thin adapters from a `Request` to the handlers.                   |
-| `api/_lib/`                    | The Supabase store and the question-set loader. Files starting with `_` are not routes. |
-| `vercel.json`                  | Bundles `public/questions/` with the functions so they can read the sets.               |
+| Path                                                           | What it is                                                                                              |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `src/api/contract.ts`                                          | Request and response types. The game imports these when it calls the API.                               |
+| `src/api/handlers.ts`                                          | The API's rules as pure functions (validation, launch window, scoring), unit-tested.                    |
+| `api/guess.ts`, `api/crowd.ts`, `api/event.ts`, `api/error.ts` | The Vercel functions: thin adapters from a `Request` to the handlers.                                   |
+| `api/_lib/`                                                    | The Supabase store and the question-set loader. Vercel makes no routes from a folder starting with `_`. |
+| `vercel.json`                                                  | Bundles `public/questions/` with the functions so they can read the sets.                               |
 
 **Imports on the API's path need a `.js` extension.** Vercel runs the functions as plain Node ES modules, which do not resolve `./file` to `./file.ts`; an extensionless relative import works in Vite and in tests and then crashes in production. `api/tsconfig.json` type-checks everything reachable from `api/` with Node's rules, so `npm run build` fails on a missing extension before it can ship. Write `import { x } from "./file.js"` in any module the API imports.
 
@@ -163,11 +171,10 @@ Running the functions locally needs the Vercel CLI: `npx vercel link`, `npx verc
 
 ## Who builds what
 
-- **Game side:** launch rotation, resume and local streaks, question checks. The game records each revealed stage through `src/api/client.ts` and shows the crowd it returns; `GET /api/crowd` is for restoring a finished run once resume exists.
+- **Game side:** launch rotation, resume and local streaks, question checks. The game records each revealed stage through `src/api/client.ts` and shows the crowd it returns; `GET /api/crowd` fills the crowd in again for a run restored after a reload, and for replays.
 - **Server side:** the Supabase project, the migrations, the `api/` functions and their handlers, and the Vercel configuration.
 
 ## Open questions
 
 - A crowd bonus (extra points when few players got within 10%) needs enough players to be fair, and with client-side scoring it only affects the player's own total. Decide when real numbers exist.
 - Cross-device streaks need either accounts or a way to carry the player ID between devices.
-- The final epoch date.

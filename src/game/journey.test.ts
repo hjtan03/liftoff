@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { formatDistance, routePosition, STOPS, stopReached } from "./journey";
+import {
+  formatDistance,
+  routePosition,
+  STOPS,
+  stopIndexAt,
+  stopReached,
+} from "./journey";
 
 const MAX = 6250;
 
@@ -48,5 +54,26 @@ describe("formatDistance", () => {
     expect(formatDistance(384_400)).toBe("384,400 km");
     expect(formatDistance(225_000_000)).toBe("225 million km");
     expect(formatDistance(4_500_000_000)).toBe("4.5 billion km");
+  });
+});
+
+describe("the edges of the journey", () => {
+  it("never passes Neptune or goes below the pad", () => {
+    expect(routePosition(9999, 6250)).toBe(STOPS.length - 1);
+    expect(routePosition(-5, 6250)).toBe(0);
+  });
+  it("never goes back as the score goes up", () => {
+    let last = 0;
+    for (let score = 1; score <= 6250; score += 1) {
+      const position = routePosition(score, 6250);
+      expect(position).toBeGreaterThan(last);
+      last = position;
+    }
+  });
+  it("counts a stop as reached at it, not just before it", () => {
+    expect(stopIndexAt(2)).toBe(2);
+    // Where floating point lands a hair short, the stop still counts.
+    expect(stopIndexAt(2 - 1e-12)).toBe(2);
+    expect(stopIndexAt(1.999)).toBe(1);
   });
 });

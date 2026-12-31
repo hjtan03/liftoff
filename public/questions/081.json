@@ -1,0 +1,109 @@
+{
+  "id": "081",
+  "questions": [
+    {
+      "id": "birthdays-on-a-leap-day",
+      "category": "Calendar",
+      "prompt": "Someone is born on February 29, 2000. How many times will February 29 come round on their birthday through 2080?",
+      "unit": "birthdays",
+      "rounding": "round",
+      "roundingNote": "Exact count: every year from 2004 to 2080 that divides by 4.",
+      "factors": [
+        {
+          "key": "y",
+          "label": "Years between leap days",
+          "unit": "years",
+          "value": 4,
+          "source": "Gregorian calendar"
+        }
+      ],
+      "formula": "(2080 - 2000) / y"
+    },
+    {
+      "id": "laps-of-a-red-blood-cell",
+      "category": "Body",
+      "prompt": "A red blood cell lives about 120 days and goes round the body about once a minute. How many laps does it make in its life?",
+      "unit": "laps",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Life of a red blood cell",
+          "unit": "days",
+          "value": 120,
+          "source": "NCBI Bookshelf, StatPearls"
+        },
+        {
+          "key": "l",
+          "label": "Laps per minute",
+          "unit": "laps",
+          "value": 1,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "d * 24 * 60 * l"
+    },
+    {
+      "id": "speed-up-a-climbing-wall",
+      "category": "Sport",
+      "prompt": "At the Paris Olympics Sam Watson climbed the 15 m speed wall in 4.74 seconds. What average speed is that in km/h?",
+      "unit": "km/h",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest km/h.",
+      "factors": [
+        {
+          "key": "h",
+          "label": "Speed wall height",
+          "unit": "m",
+          "value": 15,
+          "source": "IFSC speed format"
+        },
+        {
+          "key": "t",
+          "label": "Watson’s time",
+          "unit": "s",
+          "value": 4.74,
+          "source": "Paris 2024 Olympic results"
+        }
+      ],
+      "formula": "h / t * 3.6"
+    },
+    {
+      "id": "bamboo-growing-by-the-hour",
+      "category": "Earth",
+      "prompt": "The fastest bamboo can grow 91 cm in a day. How many millimeters is that an hour?",
+      "unit": "mm",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest millimeter.",
+      "factors": [
+        {
+          "key": "b",
+          "label": "Bamboo growth in a day",
+          "unit": "cm",
+          "value": 91,
+          "source": "Guinness World Records"
+        }
+      ],
+      "formula": "b * 10 / 24"
+    },
+    {
+      "id": "space-dust-in-a-year",
+      "category": "Space",
+      "prompt": "About 44 tonnes of space dust and rock fall to Earth every day. How many tonnes is that in a common year?",
+      "unit": "tonnes",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "m",
+          "label": "Space dust and rock per day",
+          "unit": "tonnes",
+          "value": 44,
+          "source": "NASA Meteors and Meteorites"
+        }
+      ],
+      "formula": "m * 365"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "099",
+  "questions": [
+    {
+      "id": "braille-patterns",
+      "category": "Everyday",
+      "prompt": "Each braille cell has six dots, and each dot is either raised or flat. How many different patterns have at least one raised dot?",
+      "unit": "patterns",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Dots in a braille cell",
+          "unit": "dots",
+          "value": 6,
+          "source": "Braille Authority of North America"
+        }
+      ],
+      "formula": "2 ^ d - 1"
+    },
+    {
+      "id": "pizza-topping-combinations",
+      "category": "Food",
+      "prompt": "A pizzeria offers 12 toppings, and you can have any mix of them, from none to all. How many different pizzas can you order?",
+      "unit": "pizzas",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "t",
+          "label": "Toppings",
+          "unit": "toppings",
+          "value": 12,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "2 ^ t"
+    },
+    {
+      "id": "wheel-turns-on-a-bike",
+      "category": "Sport",
+      "prompt": "A bike’s front gear has 50 teeth and its back gear 16, so each turn of the pedals turns the wheel 50 ÷ 16 times. Pedaling 90 turns a minute, how many times does the wheel turn in a minute?",
+      "unit": "turns",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest turn.",
+      "factors": [
+        {
+          "key": "a",
+          "label": "Teeth on the front gear",
+          "unit": "teeth",
+          "value": 50,
+          "source": "Given in the question"
+        },
+        {
+          "key": "b",
+          "label": "Teeth on the back gear",
+          "unit": "teeth",
+          "value": 16,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "90 * a / b"
+    },
+    {
+      "id": "cooler-on-mont-blanc",
+      "category": "Earth",
+      "prompt": "The air gets about 6.5 °C colder with every kilometer you climb. How many degrees Celsius colder is it on top of Mont Blanc, 4,806 m up, than at sea level?",
+      "unit": "°C",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest degree.",
+      "factors": [
+        {
+          "key": "l",
+          "label": "Cooling per kilometer",
+          "unit": "°C",
+          "value": 6.5,
+          "source": "ICAO Standard Atmosphere"
+        },
+        {
+          "key": "h",
+          "label": "Height of Mont Blanc",
+          "unit": "m",
+          "value": 4806,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "l * h / 1000"
+    },
+    {
+      "id": "andromeda-on-its-way",
+      "category": "Space",
+      "prompt": "The Andromeda galaxy is heading toward ours at about 110 km a second. How many km/h is that?",
+      "unit": "km/h",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "v",
+          "label": "Andromeda’s approach speed",
+          "unit": "km/s",
+          "value": 110,
+          "source": "NASA Hubble"
+        }
+      ],
+      "formula": "v * 3600"
+    }
+  ]
+}

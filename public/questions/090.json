@@ -1,0 +1,109 @@
+{
+  "id": "090",
+  "questions": [
+    {
+      "id": "miles-driven-in-a-week",
+      "category": "Everyday",
+      "prompt": "The average American driver covers 13,735 miles a year. How many miles a week is that, over 52 weeks?",
+      "unit": "miles",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest mile.",
+      "factors": [
+        {
+          "key": "m",
+          "label": "Miles driven in a year",
+          "unit": "miles",
+          "value": 13735,
+          "source": "US Federal Highway Administration, 2024"
+        }
+      ],
+      "formula": "m / 52"
+    },
+    {
+      "id": "laptop-battery-minutes",
+      "category": "Tech",
+      "prompt": "A laptop with a 56 watt-hour battery draws 9 watts. How many minutes does a full charge last?",
+      "unit": "minutes",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest minute.",
+      "factors": [
+        {
+          "key": "b",
+          "label": "Battery capacity",
+          "unit": "Wh",
+          "value": 56,
+          "source": "Given in the question"
+        },
+        {
+          "key": "p",
+          "label": "Power drawn",
+          "unit": "W",
+          "value": 9,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "b / p * 60"
+    },
+    {
+      "id": "bench-in-the-big-house",
+      "category": "Sport",
+      "prompt": "Michigan Stadium holds 107,601 people. If each gets 18 inches of bench, how many kilometers of bench is that?",
+      "unit": "km",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest kilometer.",
+      "factors": [
+        {
+          "key": "n",
+          "label": "Stadium capacity",
+          "unit": "seats",
+          "value": 107601,
+          "source": "University of Michigan Athletics"
+        },
+        {
+          "key": "w",
+          "label": "Bench per person",
+          "unit": "in",
+          "value": 18,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "n * w * 0.0254 / 1000"
+    },
+    {
+      "id": "walking-the-golden-gate",
+      "category": "Travel",
+      "prompt": "The Golden Gate Bridge is 2,737 m long. Strolling at 5 km/h, how many minutes does it take to walk across?",
+      "unit": "minutes",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest minute.",
+      "factors": [
+        {
+          "key": "l",
+          "label": "Bridge length",
+          "unit": "m",
+          "value": 2737,
+          "source": "Golden Gate Bridge District"
+        }
+      ],
+      "formula": "l / 5000 * 60"
+    },
+    {
+      "id": "plutos-first-lap",
+      "category": "Space",
+      "prompt": "Pluto takes 248 years to go round the Sun and was discovered in 1930. What percentage of a lap will it have covered by 2027?",
+      "unit": "%",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest percent.",
+      "factors": [
+        {
+          "key": "p",
+          "label": "One year on Pluto",
+          "unit": "Earth years",
+          "value": 248,
+          "source": "NASA Pluto Facts"
+        }
+      ],
+      "formula": "(2027 - 1930) / p * 100"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "075",
+  "questions": [
+    {
+      "id": "thousand-dollars-at-seven-percent",
+      "category": "Everyday",
+      "prompt": "You invest $1,000 at 7% a year and never touch it. How many dollars is it worth after 30 years?",
+      "unit": "dollars",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest dollar.",
+      "factors": [
+        {
+          "key": "r",
+          "label": "Growth per year",
+          "unit": "",
+          "value": 0.07,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "1000 * (1 + r) ^ 30"
+    },
+    {
+      "id": "cuts-on-a-painted-cube",
+      "category": "Games",
+      "prompt": "A big wooden cube is painted, then sawn into 10 × 10 × 10 small cubes. How many small cubes have paint on at least one side?",
+      "unit": "cubes",
+      "rounding": "round",
+      "roundingNote": "Exact count: all of them, less the unpainted 8 × 8 × 8 core.",
+      "factors": [
+        {
+          "key": "n",
+          "label": "Small cubes along each edge",
+          "unit": "cubes",
+          "value": 10,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "n ^ 3 - (n - 2) ^ 3"
+    },
+    {
+      "id": "stones-in-a-curling-game",
+      "category": "Sport",
+      "prompt": "A championship curling game traditionally has 10 rounds, called ends. In each one, both teams slide 8 stones. How many stones are thrown in a full game?",
+      "unit": "stones",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "e",
+          "label": "Ends in a game",
+          "unit": "ends",
+          "value": 10,
+          "source": "World Curling Championships, traditional format"
+        },
+        {
+          "key": "s",
+          "label": "Stones per team per end",
+          "unit": "stones",
+          "value": 8,
+          "source": "World Curling, Rules of Curling"
+        }
+      ],
+      "formula": "e * 2 * s"
+    },
+    {
+      "id": "one-bacterium-after-five-hours",
+      "category": "Science",
+      "prompt": "In warm food, bacteria can double every 20 minutes. Starting from a single one, how many are there after 5 hours?",
+      "unit": "bacteria",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "t",
+          "label": "Doubling time",
+          "unit": "min",
+          "value": 20,
+          "source": "USDA Food Safety and Inspection Service"
+        }
+      ],
+      "formula": "2 ^ (5 * 60 / t)"
+    },
+    {
+      "id": "moon-rocks-per-moonwalker",
+      "category": "Space",
+      "prompt": "The Apollo missions brought back 382 kg of Moon rock and soil, and 12 people walked on the Moon. How many kilograms is that each?",
+      "unit": "kg",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest kilogram.",
+      "factors": [
+        {
+          "key": "r",
+          "label": "Moon rock and soil returned",
+          "unit": "kg",
+          "value": 382,
+          "source": "NASA Astromaterials Curation"
+        },
+        {
+          "key": "w",
+          "label": "People who walked on the Moon",
+          "unit": "people",
+          "value": 12,
+          "source": "NASA, Apollo program"
+        }
+      ],
+      "formula": "r / w"
+    }
+  ]
+}

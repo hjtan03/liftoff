@@ -3,7 +3,7 @@
 -- is in the Vercel dashboard under Analytics; these cover what players do.
 --
 -- Sources: guesses (one row per player per stage of today's launch; replays
--- are not recorded) and events (one row per player per launch per event,
+-- are not recorded), client_errors (query 8), and events (one row per player per launch per event,
 -- since 2026-11-03). Launch N plays on 2026-10-24 + (N - 1) days, Eastern.
 -- Rows with a band were scored the old way (a confidence band, 0 for a
 -- miss), so fuel is only compared on rows where band is null.
@@ -170,3 +170,21 @@ select
      select 1 from public.guesses group by launch, player_id having count(*) = 5
    ) as runs) as launches_finished,
   (select count(*) from public.events where name = 'result_shared') as shares;
+
+
+-- 8. Errors players' pages hit in the last 14 days, commonest first, with the
+--    builds and one browser they were seen in. Old ones can go:
+--    delete from public.client_errors where created_at < now() - interval '90 days';
+select
+  message,
+  count(*) as reports,
+  min(created_at) as first_seen,
+  max(created_at) as last_seen,
+  string_agg(distinct app_version, ', ') as builds,
+  max(route) as a_route,
+  max(user_agent) as a_browser,
+  max(stack) as a_stack
+from public.client_errors
+where created_at > now() - interval '14 days'
+group by message
+order by reports desc;

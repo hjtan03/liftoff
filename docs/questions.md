@@ -40,6 +40,10 @@ A set is an id and its questions. The id is the launch number the player sees:
 { "id": "001", "questions": [] }
 ```
 
-Launch 001 plays on the first launch date in `src/questions/schedule.ts`, and each day after it plays the next number, rolling over at midnight Eastern for every player. A set must therefore be published for every day: the producer's test fails when any number between 001 and the last published set is missing, and once the last set's day has passed the game shows an error naming the file it could not load.
+Launch 001 plays on the first launch date in `src/questions/schedule.ts`, and each day after it plays the next number, rolling over at midnight Eastern for every player. A set must therefore be published for every day: the producer's test fails when any number between 001 and the last published set is missing, and also when fewer than 14 days of sets remain after today, so CI warns two weeks ahead. If a day has no set all the same, the game says there is no launch today and points to the archive.
 
 Rule for every question: each input is either a canonical, sourced constant or stated in the prompt. No pure-trivia numbers.
+
+Rules for sets from 070 on, checked by the same test: no question id is used twice, and the unrounded result keeps clear of the point where the rounding would tip to the next whole number (by 0.5% of its value, or by 0.05 for results of 100 and more, where whole numbers sit closer together than that).
+
+Because a guess is scored by its ratio to the answer, avoid questions whose answer is a calendar year or anything else where every sensible guess is within a few percent.

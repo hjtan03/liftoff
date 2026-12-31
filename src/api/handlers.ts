@@ -3,8 +3,10 @@ import { launchNumberAt } from "../questions/schedule.js";
 import type { QuestionSet } from "../questions/schema.js";
 import { computeAnswer } from "../questions/source.js";
 import {
+  CLIENT_ERROR_LIMITS,
   EVENT_NAMES,
   type ApiError,
+  type ClientErrorReport,
   type Crowd,
   type EventName,
   type EventResponse,
@@ -47,6 +49,10 @@ export interface GuessStore {
   ): Promise<Crowd>;
   /** Records the player (if new) and the event; a repeat of the same event for the same launch is ignored. */
   insertEvent(playerId: string, launch: number, name: EventName): Promise<void>;
+}
+
+export interface ErrorStore {
+  insertClientError(report: ClientErrorReport): Promise<void>;
 }
 
 export type Dependencies = {
@@ -182,7 +188,8 @@ export async function handleGuess(
         crowd: await dependencies.store.crowdStats(
           request.launch,
           request.stage,
-          existing.logError,
+          // The reveal shows it about the guess just made, not the one recorded.
+          stored.logError,
         ),
       },
     };
@@ -267,5 +274,44 @@ export async function handleEvent(
     launch as number,
     name as EventName,
   );
+  return { status: 200, body: { recorded: true } };
+}
+
+/**
+ * A field of an error report as it can be stored: cut to its limit, without
+ * the null characters and broken surrogate pairs Postgres refuses, and empty
+ * when the page sent no text.
+ */
+function reportField(
+  body: Record<string, unknown>,
+  field: keyof ClientErrorReport,
+): string {
+  const value = body[field];
+  if (typeof value !== "string") return "";
+  return value
+    .slice(0, CLIENT_ERROR_LIMITS[field])
+    .replaceAll("\0", "")
+    .replace(/\p{Surrogate}/gu, "\uFFFD");
+}
+
+/** POST /api/error: an error the page hit. Anyone can send one, so it is only ever stored, cut to size. */
+export async function handleClientError(
+  input: { body: unknown },
+  dependencies: { store: ErrorStore },
+): Promise<ApiResult> {
+  const { body } = input;
+  if (typeof body !== "object" || body === null || Array.isArray(body))
+    return error(400, "invalid-request", "the body must be a JSON object");
+  const fields = body as Record<string, unknown>;
+  const report: ClientErrorReport = {
+    message: reportField(fields, "message"),
+    stack: reportField(fields, "stack"),
+    route: reportField(fields, "route"),
+    userAgent: reportField(fields, "userAgent"),
+    appVersion: reportField(fields, "appVersion"),
+  };
+  if (!report.message.trim())
+    return error(400, "invalid-request", "message must be some text");
+  await dependencies.store.insertClientError(report);
   return { status: 200, body: { recorded: true } };
 }

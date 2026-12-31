@@ -1,0 +1,102 @@
+{
+  "id": "070",
+  "questions": [
+    {
+      "id": "new-years-day-to-july-4",
+      "category": "Calendar",
+      "prompt": "In a common year, how many days after New Year’s Day is the Fourth of July?",
+      "unit": "days",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "m",
+          "label": "Days from January through June",
+          "unit": "days",
+          "value": 181,
+          "source": "Gregorian calendar"
+        }
+      ],
+      "formula": "m + 4 - 1"
+    },
+    {
+      "id": "sum-of-a-finished-sudoku",
+      "category": "Games",
+      "prompt": "Each of a sudoku’s 9 rows holds the digits 1 to 9 once. What do all the numbers in a finished grid add up to?",
+      "unit": "total",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "n",
+          "label": "Rows, and digits in each",
+          "unit": "",
+          "value": 9,
+          "source": "Standard 9 × 9 sudoku"
+        }
+      ],
+      "formula": "n * (n * (n + 1) / 2)"
+    },
+    {
+      "id": "ski-lift-riders-in-an-hour",
+      "category": "Sport",
+      "prompt": "A ski lift has four-seat chairs, and one leaves every 6 seconds. With every seat full, how many skiers does it carry up in an hour?",
+      "unit": "skiers",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "s",
+          "label": "Seats on a chair",
+          "unit": "seats",
+          "value": 4,
+          "source": "Given in the question"
+        },
+        {
+          "key": "t",
+          "label": "Seconds between chairs",
+          "unit": "s",
+          "value": 6,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "s * 3600 / t"
+    },
+    {
+      "id": "shoveling-a-snowy-driveway",
+      "category": "Science",
+      "prompt": "Fresh snow weighs about a tenth as much as water. How many kilograms of it do you shovel off a 10 × 5 m driveway under 30 cm of snow?",
+      "unit": "kg",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "r",
+          "label": "Weight of fresh snow",
+          "unit": "kg/m³",
+          "value": 100,
+          "source": "US National Weather Service, 10-to-1 rule of thumb"
+        }
+      ],
+      "formula": "10 * 5 * 0.3 * r"
+    },
+    {
+      "id": "birthdays-on-jupiter",
+      "category": "Space",
+      "prompt": "Jupiter takes 11.86 Earth years to go round the Sun. How many Jupiter birthdays has someone who is 90 on Earth had?",
+      "unit": "birthdays",
+      "rounding": "floor",
+      "roundingNote": "Complete Jupiter years only (round down).",
+      "factors": [
+        {
+          "key": "j",
+          "label": "One year on Jupiter",
+          "unit": "Earth years",
+          "value": 11.86,
+          "source": "NASA Jupiter Fact Sheet"
+        }
+      ],
+      "formula": "90 / j"
+    }
+  ]
+}

@@ -9,9 +9,9 @@ import { canonicalFactorValues } from "./factors.js";
  * the game trusts what it is served and imports only the types.
  */
 
-export const RoundingRuleSchema = z.enum(["round", "ceil", "floor"]);
+const RoundingRuleSchema = z.enum(["round", "ceil", "floor"]);
 
-export const FactorSchema = z.object({
+const FactorSchema = z.object({
   key: z.string().min(1),
   label: z.string().min(1),
   unit: z.string(),
@@ -19,7 +19,7 @@ export const FactorSchema = z.object({
   source: z.string().min(1),
 });
 
-export const QuestionSchema = z
+const QuestionSchema = z
   .object({
     id: z.string().min(1),
     category: z.string().min(1),

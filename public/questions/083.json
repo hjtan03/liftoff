@@ -1,0 +1,123 @@
+{
+  "id": "083",
+  "questions": [
+    {
+      "id": "outfits-from-a-suitcase",
+      "category": "Everyday",
+      "prompt": "You pack 7 shirts, 4 pairs of pants and 3 pairs of shoes. How many different outfits can you put together?",
+      "unit": "outfits",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "s",
+          "label": "Shirts",
+          "unit": "shirts",
+          "value": 7,
+          "source": "Given in the question"
+        },
+        {
+          "key": "p",
+          "label": "Pairs of pants",
+          "unit": "pairs",
+          "value": 4,
+          "source": "Given in the question"
+        },
+        {
+          "key": "f",
+          "label": "Pairs of shoes",
+          "unit": "pairs",
+          "value": 3,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "s * p * f"
+    },
+    {
+      "id": "moves-in-the-tower-of-hanoi",
+      "category": "Games",
+      "prompt": "In the Tower of Hanoi you move a stack of disks one at a time, never a bigger one onto a smaller. Each extra disk doubles the moves and adds one. How many moves does an 8-disk tower take?",
+      "unit": "moves",
+      "rounding": "round",
+      "roundingNote": "Exact count of the fewest moves.",
+      "factors": [
+        {
+          "key": "n",
+          "label": "Disks",
+          "unit": "disks",
+          "value": 8,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "2 ^ n - 1"
+    },
+    {
+      "id": "shortest-tennis-match",
+      "category": "Sport",
+      "prompt": "A tennis player wins a best-of-three match without losing a single point: 2 sets of 6 games, 4 points a game. How many points does that take?",
+      "unit": "points",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "g",
+          "label": "Games to win a set",
+          "unit": "games",
+          "value": 6,
+          "source": "ITF Rules of Tennis"
+        },
+        {
+          "key": "p",
+          "label": "Points to win a game",
+          "unit": "points",
+          "value": 4,
+          "source": "ITF Rules of Tennis"
+        }
+      ],
+      "formula": "2 * g * p"
+    },
+    {
+      "id": "crickets-as-thermometers",
+      "category": "Science",
+      "prompt": "Count a cricket’s chirps in 14 seconds, add 40, and you get the temperature in °F. At 80 °F, how many times a minute is it chirping?",
+      "unit": "chirps",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest chirp.",
+      "factors": [
+        {
+          "key": "s",
+          "label": "Counting time",
+          "unit": "s",
+          "value": 14,
+          "source": "The Old Farmer’s Almanac"
+        },
+        {
+          "key": "a",
+          "label": "Added to the count",
+          "unit": "",
+          "value": 40,
+          "source": "The Old Farmer’s Almanac"
+        }
+      ],
+      "formula": "(80 - a) * 60 / s"
+    },
+    {
+      "id": "the-cosmic-calendar",
+      "category": "Space",
+      "prompt": "Carl Sagan’s Cosmic Calendar squeezes all of time into one year. With the universe 13.8 billion years old, how many million years does each of its 365 days stand for?",
+      "unit": "million years",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest million years.",
+      "factors": [
+        {
+          "key": "u",
+          "label": "Age of the universe",
+          "unit": "billion years",
+          "value": 13.8,
+          "source": "ESA Planck mission"
+        }
+      ],
+      "formula": "u * 1000 / 365"
+    }
+  ]
+}

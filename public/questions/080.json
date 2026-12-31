@@ -1,0 +1,116 @@
+{
+  "id": "080",
+  "questions": [
+    {
+      "id": "fence-pickets",
+      "category": "Everyday",
+      "prompt": "A picket fence has a picket every 6 inches, with one at each end. How many pickets does a 60 ft fence need?",
+      "unit": "pickets",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "s",
+          "label": "Picket spacing",
+          "unit": "in",
+          "value": 6,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "60 * 12 / s + 1"
+    },
+    {
+      "id": "bees-for-a-cup-of-honey",
+      "category": "Food",
+      "prompt": "A honeybee makes about a twelfth of a teaspoon of honey in her life. How many bees’ life’s work fills a one-cup jar?",
+      "unit": "bees",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "b",
+          "label": "Bees per teaspoon of honey",
+          "unit": "bees",
+          "value": 12,
+          "source": "National Honey Board"
+        },
+        {
+          "key": "t",
+          "label": "Teaspoons in a cup",
+          "unit": "teaspoons",
+          "value": 48,
+          "source": "NIST Handbook 44"
+        }
+      ],
+      "formula": "b * t"
+    },
+    {
+      "id": "water-in-a-golf-hole",
+      "category": "Sport",
+      "prompt": "A golf hole is 4.25 inches across. Cut 4 inches deep, how many milliliters of water would it hold?",
+      "unit": "mL",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest milliliter.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Hole diameter",
+          "unit": "in",
+          "value": 4.25,
+          "source": "USGA Rules of Golf"
+        },
+        {
+          "key": "h",
+          "label": "Hole depth",
+          "unit": "in",
+          "value": 4,
+          "source": "USGA Rules of Golf"
+        }
+      ],
+      "formula": "3.14159265 * (d / 2) ^ 2 * h * 2.54 ^ 3"
+    },
+    {
+      "id": "eiffel-tower-in-summer",
+      "category": "Science",
+      "prompt": "Iron grows by about 12 millionths of its length for every degree Celsius it warms. How many centimeters taller is the 330 m Eiffel Tower on a day 40 °C warmer?",
+      "unit": "cm",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest centimeter.",
+      "factors": [
+        {
+          "key": "a",
+          "label": "Growth of iron per °C",
+          "unit": "millionths",
+          "value": 12,
+          "source": "Engineering ToolBox, pure iron"
+        },
+        {
+          "key": "h",
+          "label": "Eiffel Tower height",
+          "unit": "m",
+          "value": 330,
+          "source": "Société d’Exploitation de la Tour Eiffel"
+        }
+      ],
+      "formula": "h * 100 * a / 1000000 * 40"
+    },
+    {
+      "id": "one-season-on-uranus",
+      "category": "Space",
+      "prompt": "Uranus is tipped on its side and takes 84 Earth years to circle the Sun. How many Earth years does each of its four seasons last?",
+      "unit": "years",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "u",
+          "label": "One year on Uranus",
+          "unit": "Earth years",
+          "value": 84,
+          "source": "NASA Uranus Facts"
+        }
+      ],
+      "formula": "u / 4"
+    }
+  ]
+}

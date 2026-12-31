@@ -3,7 +3,8 @@
 A daily estimation game: five questions, each answered by reasoning from
 sourced constants; the closer each guess, the more fuel for a rocket, and how
 far into the solar system it flies is the score. A Vite + React + TypeScript
-single-page app with a small crowd-stats API. Commands and layout are in README.md. Direction is in
+single-page app with a small crowd-stats API. Commands and layout are in README.md, and
+how a launch flows through the code is in docs/architecture.md. Direction is in
 docs/roadmap.md and how a question is defined in docs/questions.md;
 documentation lands in docs/, and a superseded document goes to
 docs/archive/.
@@ -20,13 +21,18 @@ docs/archive/.
   on the producer's side. The game fetches a set through
   `src/questions/source.ts`, trusts it, and computes every answer; an
   answer is never written down.
+- Tests sit beside what they test. A component's test starts with
+  `// @vitest-environment jsdom` and sets the page up with
+  `src/testing/page.ts`. The API functions are tested from `api/_lib/`,
+  because Vercel would deploy a test beside them as a function.
 - Animations run through `src/animation.ts` on requestAnimationFrame and
   honour `prefers-reduced-motion`.
 - One global stylesheet, `src/app.css`.
 - ESLint (flat config with typescript-eslint, react-hooks, react-refresh)
   and Prettier with default settings are both gates.
-- Playwright runs against the production build, so `npm run build` comes
-  before `npm run test:e2e`.
+- Playwright runs in Chromium and, as an iPhone, in WebKit, against the
+  production build, so `npm run build` comes
+  before `npm run test:e2e`. CI runs both on Linux.
 - Vercel hosts the site from the domain root, so Vite `base` is `/`. Vercel
   builds every pull request as a preview and deploys `main` to production;
   CI only checks.
@@ -45,8 +51,9 @@ docs/archive/.
   the pad scene at dusk with the name; regenerate it if the scene changes.
 - Pixel art is drawn in code: `src/pixel/sprites.ts` holds sprites as rows
   of palette characters and generates the spectators, planets and clouds;
-  `src/pixel/Sprite.tsx` renders them as crisp SVG, and `src/pixel/sky.ts`
-  paints the dithered sky onto a canvas. Sprite colors and the stylesheet
+  `src/pixel/Sprite.tsx` renders them as crisp SVG, `src/pixel/images.ts`
+  paints the big ones once as images, and `src/pixel/sky.ts` paints the
+  dithered sky onto a canvas. Sprite colors and the stylesheet
   tokens use the same values.
 - One art pixel is a whole number of screen pixels: on the pad, the
   `--art-pixel-size` set in `src/app.css` (3 where the window is tall
@@ -95,6 +102,9 @@ docs/archive/.
   it. The rocket is derived from the run, never stored, so a refresh shows
   it where it was. Spectators come from `spectator(look, pose, frame)`.
   Reduced motion skips the burns and the pull-back.
+  `src/pixel/burn.ts` says where everything is at each moment of a burn and
+  `src/pixel/camera.ts` where the camera stands; both only compute, and
+  `MissionScene.tsx` draws.
 - Scoring is by closeness alone (`src/game/scoring.ts`): fuel falls off
   smoothly with |ln(guess ÷ answer)|, so every guess earns some, and an exact
   answer earns the whole 1,250. Tiers name how close it was, for the verdict
@@ -113,6 +123,13 @@ docs/archive/.
 - `CrashScreen` (`src/main.tsx`) catches anything that throws while
   drawing and offers Reload or Start the run over, which forgets only runs
   in progress, never history or streaks.
+- What breaks in a player's page is sent to `POST /api/error`
+  (`src/errorReporting.ts`): uncaught errors, unhandled rejections, the
+  crash screen's errors, and a question set that never loaded.
+- The scene draws nothing until its styles have arrived: Safari applies none
+  while any stylesheet in the head is still loading, and reads the art pixel
+  as 0. Nothing in the head may hold up the page's styles, which is why
+  `index.html` loads the fonts as it does.
 - Everything read back from localStorage is checked before use (saved runs
   stage by stage, the history, the player id); what fails the check is
   dropped, not trusted.

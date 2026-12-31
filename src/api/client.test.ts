@@ -60,6 +60,7 @@ describe("submitGuess", () => {
       RequestInit,
     ];
     expect(url).toBe("/api/guess");
+    expect(init.keepalive).toBe(true);
     expect(JSON.parse(init.body as string)).toEqual({
       launch: 6,
       stage: 1,

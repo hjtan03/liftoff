@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { plainDigits } from "../game/numbers";
 import { sfx } from "../sound";
 import {
   calculatorDisplayText,
@@ -57,6 +58,7 @@ type Props = {
   onUseResult: (text: string) => void;
 };
 
+/** The pop-up calculator. Its keys only work while focus is inside it, so typing an answer never types into it as well. */
 export function Calculator({
   isOpen,
   onClose,
@@ -84,8 +86,10 @@ export function Calculator({
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       // Keys reach the calculator only while focus is on it: click the answer
       // field or the scratch pad and typing goes there, calculator open or not.
-      const target = event.target as Node | null;
+      const target = event.target as Element | null;
       if (!target || !panelRef.current?.contains(target)) return;
+      // Enter is "=" on the keypad, but on Close and Use as answer it presses the button.
+      if (event.key === "Enter" && target.closest(".calc-x, .calc-use")) return;
       const key = /^[0-9]$/.test(event.key)
         ? event.key
         : KEYBOARD_TO_KEYPAD[event.key];
@@ -153,7 +157,7 @@ export function Calculator({
           onClick={() => {
             if (value === null) return;
             sfx.tick();
-            onUseResult(String(value));
+            onUseResult(plainDigits(value));
           }}
         >
           Use as answer

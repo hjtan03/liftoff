@@ -28,7 +28,8 @@ function audio(): { ctx: AudioContext; out: GainNode } | null {
       master.gain.value = MASTER_VOLUME;
       master.connect(context.destination);
     }
-    if (context.state === "suspended") void context.resume();
+    // Not only "suspended": a phone call leaves it "interrupted" on iOS. If it can't resume, the sound is simply not heard.
+    if (context.state !== "running") context.resume().catch(() => {});
     return { ctx: context, out: master! };
   } catch {
     return null;
@@ -168,10 +169,11 @@ function isMuted(): boolean {
   return muted;
 }
 
+/** Turns the sound off or on and remembers it; muting also stops whatever is playing. */
 export function setMuted(next: boolean): void {
   muted = next;
   writeStorage(SOUND_STORAGE_KEY, next ? "off" : "on");
-  if (next) void context?.suspend();
+  if (next) context?.suspend().catch(() => {});
   listeners.forEach((listener) => listener());
 }
 

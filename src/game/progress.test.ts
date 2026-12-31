@@ -1,3 +1,4 @@
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { LoadedQuestionSet } from "../questions/source";
 import {
@@ -82,6 +83,14 @@ describe("restoreRun", () => {
         saved.state.stageResults[0].tier = "constructor";
         return JSON.stringify(saved);
       })(),
+    ],
+    [
+      "a finished run with a stage missing",
+      serializeRun({ ...playedFirstStage(), phase: "done" }),
+    ],
+    [
+      "a stage asked before the ones ahead of it were flown",
+      serializeRun({ ...initialGameState(SET), stageIndex: 1 }),
     ],
     [
       "a stage out of range",
@@ -178,5 +187,55 @@ describe("archive runs", () => {
         JSON.stringify({ version: 1, state: { stageResults: [] } }),
       ),
     ).toBeNull();
+  });
+});
+
+describe("a run saved and restored", () => {
+  const guesses = fc
+    .double({ min: -9, max: 15, noNaN: true })
+    .map((exponent) => 10 ** exponent);
+  const actions = fc.array(
+    fc.oneof(
+      fc.record({
+        type: fc.constant("guess-text-changed" as const),
+        text: fc.string({ unit: "grapheme" }),
+      }),
+      fc.record({
+        type: fc.constant("notes-changed" as const),
+        text: fc.string({ unit: "grapheme" }),
+      }),
+      fc.record({ type: fc.constant("stage-fired" as const), guess: guesses }),
+      fc.record({ type: fc.constant("reveal-animation-finished" as const) }),
+      fc.record({ type: fc.constant("next-stage" as const) }),
+      fc.record({ type: fc.constant("game-restarted" as const) }),
+    ),
+    { maxLength: 40 },
+  );
+  it("comes back the same from anywhere a player can get to, settled", () => {
+    fc.assert(
+      fc.property(actions, (played) => {
+        const state = played.reduce(gameReducer, initialGameState(SET));
+        expect(restoreRun(SET, serializeRun(state))).toEqual({
+          ...state,
+          animatingStageIndex: null,
+        });
+      }),
+    );
+  });
+  it("never throws or resumes something undrawable from a damaged entry", () => {
+    const fresh = initialGameState(SET);
+    fc.assert(
+      fc.property(fc.oneof(fc.json(), fc.string()), (saved) => {
+        expect(restoreRun(SET, saved)).toEqual(fresh);
+        expect(summarizeSavedRun(saved)).toBeNull();
+        expect(() => parseHistory(saved)).not.toThrow();
+      }),
+    );
+  });
+  it.each([1, 3, "2", null])("starts over a run of version %j", (version) => {
+    const saved = JSON.parse(serializeRun(playedFirstStage()));
+    expect(restoreRun(SET, JSON.stringify({ ...saved, version }))).toEqual(
+      initialGameState(SET),
+    );
   });
 });

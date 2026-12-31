@@ -1,6 +1,10 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Crowd } from "../../src/api/contract.js";
-import type { GuessStore, StoredGuess } from "../../src/api/handlers.js";
+import type {
+  ErrorStore,
+  GuessStore,
+  StoredGuess,
+} from "../../src/api/handlers.js";
 
 /** Postgres's code for a unique-constraint violation: the stage was already submitted. */
 const UNIQUE_VIOLATION = "23505";
@@ -65,7 +69,7 @@ function fromRow(row: GuessRow): StoredGuess {
  * supabase/migrations/. New rows leave band and assumptions empty: the game
  * stopped asking for either in the 2026-11-03 migration.
  */
-export const supabaseStore: GuessStore = {
+export const supabaseStore: GuessStore & ErrorStore = {
   async insertGuess(guess) {
     const db = supabase();
     const player = await db
@@ -113,6 +117,17 @@ export const supabaseStore: GuessStore = {
         { onConflict: "player_id,launch,name", ignoreDuplicates: true },
       );
     if (inserted.error) throw new Error(inserted.error.message);
+  },
+
+  async insertClientError(report) {
+    const { error } = await supabase().from("client_errors").insert({
+      message: report.message,
+      stack: report.stack,
+      route: report.route,
+      user_agent: report.userAgent,
+      app_version: report.appVersion,
+    });
+    if (error) throw new Error(error.message);
   },
 
   async crowdStats(launch, stage, logError) {

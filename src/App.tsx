@@ -1,24 +1,36 @@
 import { useEffect, useState } from "react";
+import { readStorage } from "./browserStorage";
 import { Archive } from "./components/Archive";
 import { Game } from "./components/Game";
 import { BrandLink, IdlePadScreen, Shell } from "./components/Shell";
+import { reportError } from "./errorReporting";
+import { RUN_STORAGE_KEY, summarizeSavedRun } from "./game/progress";
 import { formatQuestionSetId } from "./questions/schedule";
-import { fetchQuestionSet, type LoadedQuestionSet } from "./questions/source";
-import { hrefFor, routeFor } from "./route";
+import {
+  fetchQuestionSet,
+  type LoadedQuestionSet,
+  QuestionSetNotFoundError,
+} from "./questions/source";
+import { hrefFor, isOutOfDate, routeFor } from "./route";
 
 /** Where the question sets are served, one file per launch. */
 const QUESTION_SETS_URL = `${import.meta.env.BASE_URL}questions/`;
 
 type QuestionSetLoad =
   | { status: "loading" }
-  | { status: "failed"; message: string }
+  /** No set was published for this launch. */
+  | { status: "missing" }
+  | { status: "failed" }
   | { status: "loaded"; questionSet: LoadedQuestionSet };
 
+/** Picks the screen from the address, loads its question set, and says so plainly when there is none or it can't be reached. */
 export function App() {
   const [route] = useState(() => routeFor(window.location.search, new Date()));
   const launch =
     route.screen === "today" || route.screen === "replay" ? route.launch : null;
   const [load, setLoad] = useState<QuestionSetLoad>({ status: "loading" });
+  /** How many times the player has asked for another try; each one loads the set again. */
+  const [retries, setRetries] = useState(0);
 
   useEffect(() => {
     if (launch === null) return;
@@ -28,13 +40,35 @@ export function App() {
         if (!isStale) setLoad({ status: "loaded", questionSet });
       })
       .catch((error: unknown) => {
-        const message = error instanceof Error ? error.message : String(error);
-        if (!isStale) setLoad({ status: "failed", message });
+        if (isStale) return;
+        if (error instanceof QuestionSetNotFoundError) {
+          setLoad({ status: "missing" });
+          return;
+        }
+        reportError(error);
+        setLoad({ status: "failed" });
       });
     return () => {
       isStale = true;
     };
-  }, [launch]);
+  }, [launch, retries]);
+
+  // Coming back to a page left open since another day loads the new day's launch.
+  useEffect(() => {
+    const reloadIfOutOfDate = () => {
+      if (document.visibilityState !== "visible") return;
+      const saved = summarizeSavedRun(readStorage(RUN_STORAGE_KEY));
+      const isRunUnderway = saved !== null && !saved.isFinished;
+      if (isOutOfDate(route, new Date(), isRunUnderway))
+        window.location.reload();
+    };
+    document.addEventListener("visibilitychange", reloadIfOutOfDate);
+    window.addEventListener("pageshow", reloadIfOutOfDate);
+    return () => {
+      document.removeEventListener("visibilitychange", reloadIfOutOfDate);
+      window.removeEventListener("pageshow", reloadIfOutOfDate);
+    };
+  }, [route]);
 
   if (route.screen === "countdown") {
     return (
@@ -84,11 +118,55 @@ export function App() {
       </Shell>
     );
   }
+  if (load.status === "missing") {
+    return (
+      <Shell readout={<BrandLink />} status="No launch" screen={screen}>
+        <IdlePadScreen>
+          <div className="card countdown">
+            {screen === "today" ? (
+              <>
+                <p className="countdown-days num">No launch today.</p>
+                <p className="note">
+                  Check back tomorrow, or{" "}
+                  <a href={hrefFor.archive()}>fly a past launch</a> from the
+                  archive.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="countdown-days num">No such launch.</p>
+                <p className="note">
+                  That one never made it to the pad.{" "}
+                  <a href={hrefFor.archive()}>Pick another</a> from the archive.
+                </p>
+              </>
+            )}
+          </div>
+        </IdlePadScreen>
+      </Shell>
+    );
+  }
   if (load.status === "failed") {
     return (
       <Shell readout={<BrandLink />} status="Could not load" screen={screen}>
         <IdlePadScreen>
-          <p className="card countdown err">{load.message}</p>
+          <div className="card countdown" role="alert">
+            <p className="countdown-days num">Lost the signal.</p>
+            <p className="note">
+              The day’s questions didn’t arrive. Check your connection, then try
+              again.
+            </p>
+            <button
+              className="fire"
+              type="button"
+              onClick={() => {
+                setLoad({ status: "loading" });
+                setRetries((count) => count + 1);
+              }}
+            >
+              Try again
+            </button>
+          </div>
         </IdlePadScreen>
       </Shell>
     );

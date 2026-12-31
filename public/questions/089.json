@@ -1,0 +1,109 @@
+{
+  "id": "089",
+  "questions": [
+    {
+      "id": "diapers-before-potty-training",
+      "category": "Everyday",
+      "prompt": "At 8 diapers a day for two and a half 365-day years, how many diapers does a baby go through?",
+      "unit": "diapers",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Diapers per day",
+          "unit": "diapers",
+          "value": 8,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "d * 365 * 2.5"
+    },
+    {
+      "id": "pints-in-a-keg",
+      "category": "Food",
+      "prompt": "A full-size US beer keg holds 15.5 gallons. How many 16 oz pints does it pour?",
+      "unit": "pints",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "k",
+          "label": "Full-size keg",
+          "unit": "gal",
+          "value": 15.5,
+          "source": "Brewers Association"
+        },
+        {
+          "key": "g",
+          "label": "Fluid ounces in a gallon",
+          "unit": "fl oz",
+          "value": 128,
+          "source": "NIST Handbook 44"
+        }
+      ],
+      "formula": "k * g / 16"
+    },
+    {
+      "id": "rowing-distance-per-stroke",
+      "category": "Sport",
+      "prompt": "A rowing crew covers 2,000 m in 5.5 minutes at 38 strokes a minute. How many centimeters does the boat move with each stroke?",
+      "unit": "cm",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest centimeter.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Race distance",
+          "unit": "m",
+          "value": 2000,
+          "source": "World Rowing"
+        },
+        {
+          "key": "r",
+          "label": "Stroke rate",
+          "unit": "strokes/min",
+          "value": 38,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "d * 100 / (5.5 * r)"
+    },
+    {
+      "id": "a-snails-journey",
+      "category": "Science",
+      "prompt": "A garden snail glides along at about 1 mm a second. How many hours does it take to cross 100 m?",
+      "unit": "hours",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest hour.",
+      "factors": [
+        {
+          "key": "v",
+          "label": "Snail speed",
+          "unit": "mm/s",
+          "value": 1,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "100 * 1000 / v / 3600"
+    },
+    {
+      "id": "shooting-star",
+      "category": "Space",
+      "prompt": "A Perseid meteor hits the air at 59 km a second. How many milliseconds does it take to streak 80 km across the sky?",
+      "unit": "ms",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest millisecond.",
+      "factors": [
+        {
+          "key": "v",
+          "label": "Speed of a Perseid",
+          "unit": "km/s",
+          "value": 59,
+          "source": "NASA Perseids Facts"
+        }
+      ],
+      "formula": "80 / v * 1000"
+    }
+  ]
+}

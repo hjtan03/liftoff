@@ -1,5 +1,6 @@
 import type { ApiResult } from "../../src/api/handlers.js";
 
+/** A handler's result as an HTTP response. */
 export function toResponse(result: ApiResult): Response {
   return Response.json(result.body, {
     status: result.status,

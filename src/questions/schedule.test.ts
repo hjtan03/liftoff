@@ -1,6 +1,6 @@
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
-  daysUntilFirstLaunch,
   launchDateLabel,
   launchNumberAt,
   launchNumberFromAddress,
@@ -30,14 +30,6 @@ describe("the same moment everywhere", () => {
   });
 });
 
-describe("daysUntilFirstLaunch", () => {
-  it("counts Eastern days down to the first launch", () => {
-    expect(daysUntilFirstLaunch(new Date("2026-10-22T22:00:00Z"))).toBe(2);
-    expect(daysUntilFirstLaunch(new Date("2026-10-24T03:59:59Z"))).toBe(1);
-    expect(daysUntilFirstLaunch(new Date("2026-10-24T04:00:00Z"))).toBe(0);
-  });
-});
-
 describe("launchNumberFromAddress", () => {
   it("reads a launch named in the address", () => {
     expect(launchNumberFromAddress("?launch=12")).toBe(12);
@@ -54,5 +46,55 @@ describe("launchDateLabel", () => {
   it("names each launch's calendar date", () => {
     expect(launchDateLabel(1)).toBe("Sat, Oct 24");
     expect(launchDateLabel(69)).toBe("Thu, Dec 31");
+  });
+});
+
+describe("the launch of the day, over the years", () => {
+  const HOUR_MS = 3_600_000;
+  it.each([
+    [
+      "2026-11-01T03:59:59Z",
+      8,
+      "the last second before the day the clocks go back",
+    ],
+    ["2026-11-01T04:00:00Z", 9, "midnight on the day the clocks go back"],
+    ["2026-11-02T04:59:59Z", 9, "that day lasts 25 hours"],
+    ["2026-11-02T05:00:00Z", 10, "and ends at midnight standard time"],
+    ["2027-03-14T05:00:00Z", 142, "midnight on the day the clocks go forward"],
+    ["2027-03-15T03:59:59Z", 142, "that day lasts 23 hours"],
+    ["2027-03-15T04:00:00Z", 143, "and ends at midnight daylight time"],
+    ["2027-01-01T04:59:59Z", 69, "the old year ends at midnight Eastern"],
+    ["2027-01-01T05:00:00Z", 70, "and the new one begins"],
+    ["2028-02-29T17:00:00Z", 494, "a leap day has a launch of its own"],
+    ["2028-03-01T17:00:00Z", 495, "and so does the day after it"],
+  ])("%s is launch %d: %s", (time, launch) => {
+    expect(launchNumberAt(new Date(time))).toBe(launch);
+  });
+  it("goes up by one each day at noon Eastern, for four years", () => {
+    // 17:00 UTC is noon or 1 p.m. Eastern all year round.
+    const first = Date.parse("2026-10-24T17:00:00Z");
+    for (let day = 0; day < 4 * 366; day += 1)
+      expect(launchNumberAt(new Date(first + day * 24 * HOUR_MS))).toBe(
+        day + 1,
+      );
+  });
+  it("never goes back as time goes on, and never skips a launch", () => {
+    const times = fc.integer({
+      min: Date.parse("2026-10-01T00:00:00Z"),
+      max: Date.parse("2028-12-31T00:00:00Z"),
+    });
+    const upToADay = fc.integer({ min: 0, max: 23 * HOUR_MS });
+    fc.assert(
+      fc.property(times, upToADay, (time, later) => {
+        const step =
+          launchNumberAt(new Date(time + later)) -
+          launchNumberAt(new Date(time));
+        expect([0, 1]).toContain(step);
+      }),
+    );
+  });
+  it("names the leap day and the turn of the year", () => {
+    expect(launchDateLabel(494)).toMatch(/Feb 29/);
+    expect(launchDateLabel(70)).toMatch(/Jan 1/);
   });
 });

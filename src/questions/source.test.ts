@@ -1,7 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import firstPublishedSet from "../../public/questions/001.json";
 import type { Question, QuestionSet } from "./schema";
-import { computeAnswer, withComputedAnswers, workedSolution } from "./source";
+import {
+  computeAnswer,
+  fetchQuestionSet,
+  QuestionSetNotFoundError,
+  withComputedAnswers,
+  workedSolution,
+} from "./source";
 
 const SHEETS_ON_A_FIELD: Question = {
   id: "sheets-on-a-field",
@@ -90,5 +96,80 @@ describe("the first published set", () => {
     expect(loaded.questions.map((question) => question.answer)).toEqual([
       506, 328, 2343, 4011, 448,
     ]);
+  });
+});
+
+describe("fetchQuestionSet", () => {
+  const URL = "/questions/001.json";
+  const ok = () => Response.json(firstPublishedSet);
+  /** A server that gives each of these in turn, then the last one for good. */
+  const serverGiving = (...replies: (() => Response)[]) => {
+    let requests = 0;
+    return vi.fn(async () =>
+      replies[Math.min(requests++, replies.length - 1)](),
+    );
+  };
+  const unreachable = () => {
+    throw new TypeError("Load failed");
+  };
+
+  beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => void vi.useRealTimers());
+
+  it("returns the set with its answers", async () => {
+    const set = await fetchQuestionSet(URL, serverGiving(ok));
+    expect(set.id).toBe("001");
+    expect(set.questions[0].answer).toBe(506);
+  });
+
+  it.each([
+    ["the network fails", unreachable],
+    ["the server errors", () => new Response("", { status: 503 })],
+    ["the answer isn't a question set", () => new Response("<html>Sign in")],
+  ])("tries again when %s, waiting longer each time", async (_, failure) => {
+    const server = serverGiving(failure, failure, ok);
+    const loading = fetchQuestionSet(URL, server);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(server).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(600);
+    expect(server).toHaveBeenCalledTimes(2);
+    await vi.advanceTimersByTimeAsync(600);
+    expect(server).toHaveBeenCalledTimes(2);
+    await vi.advanceTimersByTimeAsync(1200);
+    expect((await loading).id).toBe("001");
+  });
+
+  it("gives up after three tries with the last error", async () => {
+    const server = serverGiving(unreachable);
+    const loading = expect(fetchQuestionSet(URL, server)).rejects.toThrow(
+      "Load failed",
+    );
+    await vi.advanceTimersByTimeAsync(60_000);
+    await loading;
+    expect(server).toHaveBeenCalledTimes(3);
+  });
+
+  it("does not try again for a set that doesn't exist", async () => {
+    const server = serverGiving(() => new Response("", { status: 404 }));
+    await expect(fetchQuestionSet(URL, server)).rejects.toBeInstanceOf(
+      QuestionSetNotFoundError,
+    );
+    expect(server).toHaveBeenCalledTimes(1);
+  });
+
+  it("gives up on a request that never answers, and tries again", async () => {
+    let requests = 0;
+    const server = vi.fn((_: unknown, init?: RequestInit) => {
+      requests += 1;
+      if (requests > 1) return Promise.resolve(ok());
+      return new Promise<Response>((_, reject) =>
+        init?.signal?.addEventListener("abort", () =>
+          reject(new DOMException("aborted", "AbortError")),
+        ),
+      );
+    });
+    const loading = fetchQuestionSet(URL, server);
+    await vi.advanceTimersByTimeAsync(10_600);
+    expect((await loading).id).toBe("001");
   });
 });

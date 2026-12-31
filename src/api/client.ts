@@ -59,6 +59,8 @@ export async function submitGuess(
   try {
     const response = await fetchImpl("/api/guess", {
       method: "POST",
+      // Finishes even if the page closes: a run resumed later doesn't send it again.
+      keepalive: true,
       headers: {
         "content-type": "application/json",
         [PLAYER_ID_HEADER]: playerId(),

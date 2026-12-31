@@ -1,0 +1,116 @@
+{
+  "id": "084",
+  "questions": [
+    {
+      "id": "clock-hands-crossing",
+      "category": "Everyday",
+      "prompt": "How many times in 24 hours does a clock’s minute hand catch up with its hour hand?",
+      "unit": "times",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "m",
+          "label": "Minute hand turns per day",
+          "unit": "turns",
+          "value": 24,
+          "source": "Standard 12-hour clock"
+        },
+        {
+          "key": "h",
+          "label": "Hour hand turns per day",
+          "unit": "turns",
+          "value": 2,
+          "source": "Standard 12-hour clock"
+        }
+      ],
+      "formula": "m - h"
+    },
+    {
+      "id": "potatoes-left-to-dry",
+      "category": "Food",
+      "prompt": "You have 100 kg of potatoes that are 99% water. They dry out until they are 98% water. How many kilograms do they weigh now?",
+      "unit": "kg",
+      "rounding": "round",
+      "roundingNote": "Exact: the 1 kg that isn’t water is now 2% of the weight.",
+      "factors": [
+        {
+          "key": "a",
+          "label": "Water at first",
+          "unit": "",
+          "value": 0.99,
+          "source": "Given in the question"
+        },
+        {
+          "key": "b",
+          "label": "Water after drying",
+          "unit": "",
+          "value": 0.98,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "100 * (1 - a) / (1 - b)"
+    },
+    {
+      "id": "kilometers-in-a-tour-stage",
+      "category": "Sport",
+      "prompt": "A Tour de France covers about 3,500 km in 21 stages. How many kilometers is the average stage?",
+      "unit": "km",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest kilometer.",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Race distance",
+          "unit": "km",
+          "value": 3500,
+          "source": "Given in the question"
+        },
+        {
+          "key": "s",
+          "label": "Stages",
+          "unit": "stages",
+          "value": 21,
+          "source": "Tour de France, standard format"
+        }
+      ],
+      "formula": "d / s"
+    },
+    {
+      "id": "cars-in-a-traffic-jam",
+      "category": "Travel",
+      "prompt": "A traffic jam fills three lanes for 5 km. If each car takes up 6.5 m, its gap included, how many cars are stuck?",
+      "unit": "cars",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest car.",
+      "factors": [
+        {
+          "key": "c",
+          "label": "Road per car, gap included",
+          "unit": "m",
+          "value": 6.5,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "3 * 5000 / c"
+    },
+    {
+      "id": "a-slow-drive-on-mars",
+      "category": "Space",
+      "prompt": "NASA’s Curiosity rover tops out at about 4 cm a second. How many minutes does it take to drive 50 m?",
+      "unit": "minutes",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest minute.",
+      "factors": [
+        {
+          "key": "v",
+          "label": "Curiosity’s top speed",
+          "unit": "cm/s",
+          "value": 4,
+          "source": "NASA Mars Science Laboratory"
+        }
+      ],
+      "formula": "50 * 100 / v / 60"
+    }
+  ]
+}

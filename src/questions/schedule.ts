@@ -63,11 +63,6 @@ export function formatQuestionSetId(launchNumber: number): string {
   return String(launchNumber).padStart(3, "0");
 }
 
-/** Whole days until the first launch, counted in the launch time zone; zero or less once it has begun. */
-export function daysUntilFirstLaunch(time: Date): number {
-  return 1 - launchNumberAt(time);
-}
-
 /**
  * A launch number named in the page address (`?launch=12`): a past launch
  * replayed from the archive, or, with `&test`, a future one on a preview.

@@ -37,6 +37,7 @@ export type LaunchHistory = Record<string, FinishedLaunch>;
 
 export type Streak = { current: number; best: number; played: number };
 
+/** The run as text for localStorage; the questions are left out, since they are fetched again. */
 export function serializeRun(state: GameState): string {
   const saved: SavedRun = {
     version: RUN_FORMAT_VERSION,
@@ -92,6 +93,11 @@ function isSavedRunFor(
   )
     return false;
   const stageCount = questionSet.questions.length;
+  // Every stage before this one has its result, and this one too once revealed; a finished run has them all.
+  const resultCount =
+    state.phase === "done"
+      ? stageCount
+      : state.stageIndex + (state.phase === "reveal" ? 1 : 0);
   return (
     Number.isInteger(state.stageIndex) &&
     state.stageIndex >= 0 &&
@@ -100,9 +106,8 @@ function isSavedRunFor(
     typeof state.guessText === "string" &&
     typeof state.notes === "string" &&
     Array.isArray(state.stageResults) &&
-    state.stageResults.length <= stageCount &&
-    state.stageResults.every(isStageResult) &&
-    (state.phase !== "reveal" || state.stageResults[state.stageIndex] != null)
+    state.stageResults.length === resultCount &&
+    state.stageResults.every(isStageResult)
   );
 }
 
@@ -153,7 +158,7 @@ function isStageResult(value: unknown): value is StageResult {
     isNumber("shareOff") &&
     isNumber("ratio") &&
     typeof result.tier === "string" &&
-    Object.hasOwn(TIERS, result.tier) &&
+    Object.keys(TIERS).includes(result.tier) &&
     typeof result.emoji === "string" &&
     typeof result.notes === "string" &&
     typeof result.hit === "boolean" &&
@@ -162,6 +167,7 @@ function isStageResult(value: unknown): value is StageResult {
   );
 }
 
+/** The saved history, with anything that isn't a finished launch dropped, so one damaged entry doesn't cost the streak. */
 export function parseHistory(saved: string | null): LaunchHistory {
   if (!saved) return {};
   try {

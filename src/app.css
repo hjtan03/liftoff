@@ -136,11 +136,6 @@ a {
     2px 0 var(--chroma-cyan),
     0 3px 0 rgba(10, 6, 30, 0.5);
 }
-.verdict {
-  text-shadow:
-    -2px 0 var(--chroma-pink),
-    2px 0 var(--chroma-cyan);
-}
 
 /*
  * The frame: the launch scene fills the window, the heads-up bar runs across
@@ -757,6 +752,9 @@ a {
   font-size: clamp(40px, 7vw, 60px);
   line-height: 1;
   margin: 0;
+  text-shadow:
+    -2px 0 var(--chroma-pink),
+    2px 0 var(--chroma-cyan);
 }
 /* The verdict and the gap on the axis take the tier's colour, as in the share grid. */
 .verdict.docked,
@@ -818,8 +816,9 @@ a {
 .console-light.light-3 {
   animation-delay: -1s;
 }
+/* It drives on by a whole art pixel at a time. Sliding smoothly, it had the browser rebuild the launch site's whole layer sixty times a second. */
 .tanker {
-  animation: tanker-pass 38s linear -6s infinite;
+  animation: tanker-pass 38s steps(580) -6s infinite;
 }
 @keyframes tanker-pass {
   from {
@@ -901,8 +900,6 @@ a {
   position: absolute;
   top: 18px;
   height: 20px;
-}
-.axis .band {
   min-width: var(--px);
 }
 .axis .band.docked,

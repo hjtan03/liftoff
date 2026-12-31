@@ -41,13 +41,42 @@
     <title>Liftoff</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Loaded as a print stylesheet and switched on once it arrives, so a slow font server never holds up the game: Safari applies none of the page's styles while a stylesheet is still loading. -->
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+15&display=swap"
+      media="print"
+      onload="this.media = 'all'"
     />
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // The game's own script or stylesheet can fail to load: a dropped
+      // connection, or an old copy of this page asking for files a deploy has
+      // replaced. Nothing else would be running to notice, so load the page
+      // again, once a minute at most, and failing that say so.
+      addEventListener(
+        "error",
+        function (event) {
+          var url = event.target && (event.target.src || event.target.href);
+          if (!/\/assets\//.test(url)) return;
+          var key = "liftoff.reloadedAt";
+          var hasReloaded = true;
+          try {
+            hasReloaded = Date.now() - sessionStorage.getItem(key) < 60000;
+            sessionStorage.setItem(key, Date.now());
+          } catch (error) {
+            // Storage is blocked, so there is no telling: don't risk reloading forever.
+          }
+          if (!hasReloaded) location.reload();
+          else if (event.target.src)
+            document.getElementById("root").innerHTML =
+              '<p style="padding: 24px; font: 18px sans-serif">Liftoff couldn’t load. Check your connection, then <a href="">try again</a>.</p>';
+        },
+        true,
+      );
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

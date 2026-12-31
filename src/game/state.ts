@@ -1,7 +1,7 @@
 import type { LoadedQuestion, LoadedQuestionSet } from "../questions/source";
 import { type ScoredGuess, scoreGuess } from "./scoring";
 
-export type GamePhase = "ask" | "reveal" | "done";
+type GamePhase = "ask" | "reveal" | "done";
 
 /** A revealed stage: the scored guess and whatever the player jotted on the scratch pad for it. */
 export type StageResult = ScoredGuess & { notes: string };
@@ -27,6 +27,7 @@ export type GameAction =
   | { type: "next-stage" }
   | { type: "game-restarted" };
 
+/** A run on the pad, before its first stage. */
 export function initialGameState(questionSet: LoadedQuestionSet): GameState {
   return {
     launchNumber: questionSet.id,
@@ -40,6 +41,7 @@ export function initialGameState(questionSet: LoadedQuestionSet): GameState {
   };
 }
 
+/** The rules of a run. An action that makes no sense where the run is changes nothing, so a double tap can't skip or refire a stage. */
 export function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case "guess-text-changed":
@@ -47,6 +49,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case "notes-changed":
       return { ...state, notes: action.text };
     case "stage-fired": {
+      // A stage fires once: its first guess is the one that counts.
+      if (state.phase !== "ask") return state;
       const answer = state.questions[state.stageIndex].answer;
       const stageResults = [...state.stageResults];
       stageResults[state.stageIndex] = {
@@ -64,6 +68,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case "reveal-animation-finished":
       return { ...state, animatingStageIndex: null };
     case "next-stage": {
+      if (state.phase !== "reveal") return state;
       const isLastStage = state.stageIndex === state.questions.length - 1;
       if (isLastStage) return { ...state, phase: "done" };
       return {

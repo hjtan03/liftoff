@@ -1,4 +1,6 @@
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
+import { parseNumberInput, plainDigits } from "../game/numbers";
 import {
   calculatorDisplayText,
   calculatorHistoryText,
@@ -83,5 +85,50 @@ describe("calculatorValue", () => {
     expect(calculatorValue(INITIAL_CALCULATOR_STATE)).toBeNull();
     expect(calculatorValue(typed(["4", "×"]))).toBeNull();
     expect(calculatorValue(typed(["2", "−", "5"]))).toBeNull();
+  });
+});
+
+describe("the edges of the keypad", () => {
+  it("replaces a minus sign along with the operator before it", () => {
+    expect(press("5×−+").expression).toBe("5+");
+    expect(press("5×−×2=").expression).toBe("10");
+  });
+  it("goes on calculating from a result too large or small for plain notation", () => {
+    const huge = press("1000000000000×1000000000000=");
+    expect(huge.expression).toBe("1000000000000000000000000");
+    expect(press("÷1000000000000=", huge).expression).toBe("1000000000000");
+    expect(press("1÷10000000=").expression).toBe("0.0000001");
+  });
+  it("goes on calculating from a negative result", () => {
+    expect(press("+10=", press("2−5=")).expression).toBe("7");
+  });
+});
+
+describe("any run of keys", () => {
+  const presses = fc.array(fc.constantFrom(..."0123456789.()+−×÷=⌫C"), {
+    maxLength: 80,
+  });
+  const after = (keys: string[]) =>
+    keys.reduce(pressCalculatorKey, INITIAL_CALCULATOR_STATE);
+  it("never throws, and never leaves two operators where only one can go", () => {
+    fc.assert(
+      fc.property(presses, (keys) => {
+        const state = after(keys);
+        expect(state.expression).not.toMatch(/[+×÷−][+×÷]/);
+        expect(state.expression.length).toBeLessThanOrEqual(64);
+        expect(() => calculatorHistoryText(state)).not.toThrow();
+        expect(calculatorDisplayText(state)).not.toBe("");
+      }),
+    );
+  });
+  it("offers an answer only when the answer field would take it, and the same one", () => {
+    fc.assert(
+      fc.property(presses, (keys) => {
+        const value = calculatorValue(after(keys));
+        if (value === null) return;
+        expect(value).toBeGreaterThan(0);
+        expect(parseNumberInput(plainDigits(value))).toBeCloseTo(value, 9);
+      }),
+    );
   });
 });

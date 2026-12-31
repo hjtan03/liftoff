@@ -1,0 +1,102 @@
+{
+  "id": "100",
+  "questions": [
+    {
+      "id": "hours-of-email-in-a-year",
+      "category": "Everyday",
+      "prompt": "You answer 40 emails a workday at 2 minutes each. Over 250 workdays, how many hours is that?",
+      "unit": "hours",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest hour.",
+      "factors": [
+        {
+          "key": "e",
+          "label": "Emails per workday",
+          "unit": "emails",
+          "value": 40,
+          "source": "Given in the question"
+        },
+        {
+          "key": "m",
+          "label": "Minutes per email",
+          "unit": "min",
+          "value": 2,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "e * m * 250 / 60"
+    },
+    {
+      "id": "scoops-in-a-tub",
+      "category": "Food",
+      "prompt": "An ice cream scoop makes a ball 6 cm across. How many whole scoops come out of a 1-liter tub?",
+      "unit": "scoops",
+      "rounding": "floor",
+      "roundingNote": "Whole scoops only (round down).",
+      "factors": [
+        {
+          "key": "d",
+          "label": "Scoop diameter",
+          "unit": "cm",
+          "value": 6,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "1000 / (4 / 3 * 3.14159265 * (d / 2) ^ 3)"
+    },
+    {
+      "id": "long-jumps-in-a-sprint",
+      "category": "Sport",
+      "prompt": "Mike Powell’s long jump world record is 8.95 m. How many jumps that long would it take to cover 100 m?",
+      "unit": "jumps",
+      "rounding": "ceil",
+      "roundingNote": "Enough jumps to cover it all (round up).",
+      "factors": [
+        {
+          "key": "j",
+          "label": "Long jump world record",
+          "unit": "m",
+          "value": 8.95,
+          "source": "World Athletics, Tokyo 1991"
+        }
+      ],
+      "formula": "100 / j"
+    },
+    {
+      "id": "wingbeats-of-a-hummingbird",
+      "category": "Science",
+      "prompt": "A hovering hummingbird beats its wings about 50 times a second. How many beats is that in an hour?",
+      "unit": "beats",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
+      "factors": [
+        {
+          "key": "w",
+          "label": "Wingbeats per second",
+          "unit": "beats",
+          "value": 50,
+          "source": "Given in the question"
+        }
+      ],
+      "formula": "w * 3600"
+    },
+    {
+      "id": "hubbles-thirty-years-of-laps",
+      "category": "Space",
+      "prompt": "The Hubble Space Telescope circles Earth every 95 minutes. How many laps did it make in its first 30 years?",
+      "unit": "laps",
+      "rounding": "round",
+      "roundingNote": "Rounded to the nearest lap.",
+      "factors": [
+        {
+          "key": "o",
+          "label": "One lap of Hubble",
+          "unit": "min",
+          "value": 95,
+          "source": "NASA Hubble facts"
+        }
+      ],
+      "formula": "30 * 365.25 * 24 * 60 / o"
+    }
+  ]
+}

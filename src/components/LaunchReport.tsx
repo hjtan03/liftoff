@@ -49,19 +49,19 @@ export function LaunchReport({
   // The button that led here is gone, so focus moves to where the rocket got to rather than dropping to the page.
   useEffect(() => destinationRef.current?.focus(), []);
 
-  const copyShareText = () => {
+  const copyShareText = async () => {
     onShared();
-    navigator.clipboard
-      .writeText(shareText)
-      .then(() => setCopyStatus("Copied."))
-      .catch(() => {
-        const range = document.createRange();
-        range.selectNodeContents(shareRef.current!);
-        const selection = getSelection();
-        selection?.removeAllRanges();
-        selection?.addRange(range);
-        setCopyStatus("Selected. Press Ctrl/Cmd+C to copy.");
-      });
+    try {
+      // Missing altogether in some in-app browsers, which lands in the fallback too.
+      await navigator.clipboard.writeText(shareText);
+      setCopyStatus("Copied.");
+    } catch {
+      setCopyStatus(
+        shareRef.current && selectAndCopy(shareRef.current)
+          ? "Copied."
+          : "Selected. Press Ctrl/Cmd+C to copy.",
+      );
+    }
   };
 
   return (
@@ -132,4 +132,18 @@ export function LaunchReport({
       </div>
     </div>
   );
+}
+
+/** Selects an element's text and copies it the old way, for browsers that refuse the clipboard; the text stays selected, to be copied by hand if that fails too. */
+function selectAndCopy(element: HTMLElement): boolean {
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  const selection = getSelection();
+  selection?.removeAllRanges();
+  selection?.addRange(range);
+  try {
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  }
 }
