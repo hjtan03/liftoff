@@ -63,22 +63,22 @@
       "formula": "km * 1000 / lap"
     },
     {
-      "id": "minutes-to-read-a-novel",
-      "category": "Everyday",
-      "prompt": "Reading 250 words a minute, how many minutes does a 90,000-word novel take?",
-      "unit": "minutes",
+      "id": "six-more-weeks-of-winter",
+      "category": "Calendar",
+      "prompt": "On Groundhog Day, a groundhog that sees its shadow is said to mean six more weeks of winter. How many hours is that?",
+      "unit": "hours",
       "rounding": "round",
-      "roundingNote": "Rounded to the nearest minute.",
+      "roundingNote": "Exact count.",
       "factors": [
         {
-          "key": "wpm",
-          "label": "Reading speed",
-          "unit": "words/min",
-          "value": 250,
-          "source": "Given in the question"
+          "key": "w",
+          "label": "More winter",
+          "unit": "weeks",
+          "value": 6,
+          "source": "Groundhog Day tradition"
         }
       ],
-      "formula": "90000 / wpm"
+      "formula": "w * 7 * 24"
     },
     {
       "id": "moons-from-earth-to-the-moon",

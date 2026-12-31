@@ -20,29 +20,29 @@
       "formula": "1000 / (3.14159265 * d / 100)"
     },
     {
-      "id": "oven-in-celsius",
-      "category": "Food",
-      "prompt": "An American recipe says to bake at 350 °F. How many degrees Celsius is that?",
-      "unit": "°C",
+      "id": "hunting-for-a-four-leaf-clover",
+      "category": "Science",
+      "prompt": "On St. Patrick’s Day you go looking for a lucky clover. About one in 5,000 has four leaves. Checking one every 2 seconds, how many minutes does it take to check 5,000?",
+      "unit": "minutes",
       "rounding": "round",
-      "roundingNote": "Rounded to the nearest degree.",
+      "roundingNote": "Rounded to the nearest minute.",
       "factors": [
         {
-          "key": "f",
-          "label": "Oven temperature",
-          "unit": "°F",
-          "value": 350,
-          "source": "Given in the question"
+          "key": "n",
+          "label": "Clovers for each four-leaf one",
+          "unit": "clovers",
+          "value": 5000,
+          "source": "Share the Luck survey of 5.7 million clovers, 2017"
         },
         {
-          "key": "z",
-          "label": "Freezing point of water",
-          "unit": "°F",
-          "value": 32,
-          "source": "Fahrenheit scale"
+          "key": "t",
+          "label": "Time to check one",
+          "unit": "s",
+          "value": 2,
+          "source": "Given in the question"
         }
       ],
-      "formula": "(f - z) * 5 / 9"
+      "formula": "n * t / 60"
     },
     {
       "id": "speed-down-the-lauberhorn",

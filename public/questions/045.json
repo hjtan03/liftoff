@@ -2,29 +2,29 @@
   "id": "045",
   "questions": [
     {
-      "id": "dollar-bills-as-tall-as-a-person",
+      "id": "roses-for-valentines-day",
       "category": "Everyday",
-      "prompt": "How many dollar bills, stacked flat, make a pile as tall as a 6 ft person?",
-      "unit": "bills",
-      "rounding": "ceil",
-      "roundingNote": "Enough to reach the top (round up).",
+      "prompt": "Growers produce about 250 million roses for Valentine’s Day. If every stem is 50 cm long, how many kilometers would they stretch, laid end to end?",
+      "unit": "km",
+      "rounding": "round",
+      "roundingNote": "Exact count.",
       "factors": [
         {
-          "key": "ft",
-          "label": "Foot",
-          "unit": "m",
-          "value": 0.3048,
-          "source": "International foot, 1959"
+          "key": "n",
+          "label": "Roses for Valentine’s Day",
+          "unit": "million",
+          "value": 250,
+          "source": "Society of American Florists"
         },
         {
-          "key": "bt",
-          "label": "Dollar bill thickness",
-          "unit": "mm",
-          "value": 0.11,
-          "source": "US Bureau of Engraving and Printing"
+          "key": "l",
+          "label": "Length of a stem",
+          "unit": "cm",
+          "value": 50,
+          "source": "Given in the question"
         }
       ],
-      "formula": "6 * ft * 1000 / bt"
+      "formula": "n * 1000000 * l / 100000"
     },
     {
       "id": "ten-heads-in-a-row",

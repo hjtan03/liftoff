@@ -2,22 +2,29 @@
   "id": "034",
   "questions": [
     {
-      "id": "minutes-to-roast-a-turkey",
+      "id": "sap-in-a-bottle-of-syrup",
       "category": "Food",
-      "prompt": "A common rule of thumb roasts a turkey 15 minutes per pound. How many minutes for a 16 lb bird?",
-      "unit": "minutes",
+      "prompt": "It takes about 40 gallons of maple sap to make one gallon of syrup. How many cups of sap go into a 12 fl oz bottle?",
+      "unit": "cups",
       "rounding": "round",
       "roundingNote": "Exact count.",
       "factors": [
         {
           "key": "r",
-          "label": "Roasting time",
-          "unit": "min/lb",
-          "value": 15,
-          "source": "Given in the question"
+          "label": "Sap for each gallon of syrup",
+          "unit": "gallons",
+          "value": 40,
+          "source": "Penn State Extension"
+        },
+        {
+          "key": "c",
+          "label": "Cup",
+          "unit": "fl oz",
+          "value": 8,
+          "source": "US customary units"
         }
       ],
-      "formula": "16 * r"
+      "formula": "12 * r / c"
     },
     {
       "id": "double-sixes-in-3600-rolls",
