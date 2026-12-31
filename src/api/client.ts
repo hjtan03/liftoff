@@ -44,17 +44,14 @@ export function playerId(storage: Storage | null = pageStorage()): string {
 
 /** Sends one fired stage. A 409 means it was already recorded, and carries the crowd too. */
 export async function submitGuess(
-  request: {
-    launch: number;
-    stage: number;
-    guess: number;
-  },
+  request: Required<GuessRequest>,
   fetchImpl: typeof fetch = fetch,
 ): Promise<Crowd | null> {
   const body: GuessRequest = {
     launch: request.launch,
     stage: request.stage,
     guess: request.guess,
+    hints: request.hints,
   };
   try {
     const response = await fetchImpl("/api/guess", {
@@ -87,8 +84,9 @@ export async function fetchCrowd(
     const response = await fetchImpl(`/api/crowd?launch=${launch}`);
     if (!response.ok) return null;
     const { stages } = (await response.json()) as CrowdResponse;
-    return stages.map(({ players, closeShare }) => ({
+    return stages.map(({ players, unhintedPlayers, closeShare }) => ({
       players,
+      unhintedPlayers,
       closeShare,
       percentile: null,
     }));

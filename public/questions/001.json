@@ -17,7 +17,15 @@
           "source": "Gregorian calendar"
         }
       ],
-      "formula": "m + 4 - 1"
+      "formula": "m + 4 - 1",
+      "hints": {
+        "term": "A common year is any year that isn’t a leap year, so February has its shorter length.",
+        "numbers": {
+          "factors": ["m"],
+          "conversions": []
+        },
+        "setup": "Add up the days in every month before July, then add the days into July. Take one off, because the count starts the day after New Year’s Day."
+      }
     },
     {
       "id": "sum-of-a-finished-sudoku",
@@ -35,7 +43,10 @@
           "source": "Standard 9 × 9 sudoku"
         }
       ],
-      "formula": "n * (n * (n + 1) / 2)"
+      "formula": "n * (n * (n + 1) / 2)",
+      "hints": {
+        "setup": "Add up the digits in a single row. Every row holds the same digits, so multiply that by the number of rows."
+      }
     },
     {
       "id": "ski-lift-riders-in-an-hour",
@@ -60,7 +71,10 @@
           "source": "Given in the question"
         }
       ],
-      "formula": "s * 3600 / t"
+      "formula": "s * 3600 / t",
+      "hints": {
+        "setup": "Work out how many chairs leave in an hour, then multiply by the seats on each."
+      }
     },
     {
       "id": "shoveling-a-snowy-driveway",
@@ -78,7 +92,14 @@
           "source": "US National Weather Service, 10-to-1 rule of thumb"
         }
       ],
-      "formula": "10 * 5 * 0.3 * r"
+      "formula": "10 * 5 * 0.3 * r",
+      "hints": {
+        "numbers": {
+          "factors": ["r"],
+          "conversions": []
+        },
+        "setup": "Find the volume of the snow by multiplying the driveway’s length, its width and the snow’s depth, all in meters. Then multiply by what a cubic meter of fresh snow weighs, which you get from the weight of a cubic meter of water."
+      }
     },
     {
       "id": "birthdays-on-jupiter",
@@ -96,7 +117,10 @@
           "source": "NASA Jupiter Fact Sheet"
         }
       ],
-      "formula": "90 / j"
+      "formula": "90 / j",
+      "hints": {
+        "setup": "Divide the person’s age by the length of Jupiter’s year. Only whole Jupiter years count as birthdays, so round down."
+      }
     }
   ]
 }

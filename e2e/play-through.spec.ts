@@ -186,6 +186,7 @@ test("a revealed stage is recorded and shows the crowd the server returns", asyn
         points: 1250,
         crowd: {
           players: 40,
+          unhintedPlayers: 30,
           closeShare: 0.25,
           percentile: 0.9,
         },
@@ -196,12 +197,72 @@ test("a revealed stage is recorded and shows the crowd the server returns", asyn
   await page.getByLabel("Your answer").fill(EXACT_ANSWERS[0]);
   await page.getByRole("button", { name: "Fire stage 1" }).click();
   await expect(page.locator(".crowd")).toContainText(
-    "25% of 40 players got within 10%, and you were closer than 90% of them.",
+    "25% of 30 players without hints got within 10%, and you were closer than 90% of them.",
     AFTER_THE_BURN,
   );
   expect(recorded).toEqual([
-    { launch: 1, stage: 1, guess: Number(EXACT_ANSWERS[0]) },
+    { launch: 1, stage: 1, guess: Number(EXACT_ANSWERS[0]), hints: [] },
   ]);
+});
+
+test("hints cost fuel, survive a refresh, and are marked in the shared result", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 320, height: 568 });
+  const sent: { hints: string[] }[] = [];
+  await page.route("**/api/guess", async (route) => {
+    sent.push(route.request().postDataJSON());
+    await route.fulfill({ status: 500 });
+  });
+  await page.goto("./");
+  await page.getByRole("button", { name: "Hint" }).click();
+  const panel = page.getByRole("region", { name: "Hints" });
+  await expect(panel).toContainText("Most you can earn: 1,250");
+
+  // On the narrowest phone the panel sits between the question and the answer, covering neither.
+  // Tried until it holds: a font arriving between two measurements moves everything.
+  const expectNothingCovered = () =>
+    expect(async () => {
+      const question = (await page.locator(".prompt").boundingBox())!;
+      const box = (await panel.boundingBox())!;
+      const controls = (await page.locator(".dock").boundingBox())!;
+      expect(box.y).toBeGreaterThanOrEqual(question.y + question.height);
+      expect(box.y + box.height).toBeLessThanOrEqual(controls.y);
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(320);
+    }).toPass({ timeout: 5_000 });
+  await expectNothingCovered();
+  await expect(page.locator(".prompt")).toBeInViewport({ ratio: 1 });
+
+  await panel.getByRole("button", { name: /^Numbers/ }).click();
+  await expect(panel).toContainText("Days from January through June: 181 days");
+  await expect(panel).toContainText("Most you can earn: 600");
+  await page.reload();
+  await expect(panel).toContainText("181 days");
+  await expect(panel).toContainText("600");
+
+  await page.getByLabel("Your answer").fill(EXACT_ANSWERS[0]);
+  await page.getByRole("button", { name: "Fire stage 1" }).click();
+  await expect(page.locator(".stats")).toContainText("+600");
+  await expect(page.locator(".hints-used")).toContainText(
+    "Hint used: Numbers. Cost: 650 fuel.",
+  );
+  await page.getByRole("button", { name: "Next stage" }).click();
+  await expect(panel).toHaveCount(0);
+  for (let stage = 2; stage <= 5; stage += 1) {
+    await page.getByRole("button", { name: "Hint" }).click();
+    await expect(panel).toBeFocused();
+    await expectNothingCovered();
+    await page.getByLabel("Your answer").fill(EXACT_ANSWERS[stage - 1]);
+    await page.getByRole("button", { name: `Fire stage ${stage}` }).click();
+    await page
+      .getByRole("button", { name: /^(Next stage|Flight report)$/ })
+      .click();
+  }
+  await expect(page.locator(".share")).toContainText("🎯💡🎯🎯🎯🎯");
+  await expect(page.locator(".share")).toContainText("5,600 / 6,250 fuel");
+  expect(sent.map(({ hints }) => hints)).toEqual([["numbers"], [], [], [], []]);
 });
 
 test("without the server the reveal still plays, with no crowd line", async ({

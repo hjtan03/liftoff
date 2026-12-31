@@ -86,17 +86,19 @@ vi.mock("@supabase/supabase-js", () => {
   ) =>
     settle(() => {
       if (name !== "crowd_stats") return { error: { message: `no ${name}` } };
-      const misses = rowsOf("guesses")
-        .filter(
-          (row) => row.launch === args.p_launch && row.stage === args.p_stage,
-        )
+      const onStage = rowsOf("guesses").filter(
+        (row) => row.launch === args.p_launch && row.stage === args.p_stage,
+      );
+      const misses = onStage
+        .filter((row) => (row.hints as string[]).length === 0)
         .map((row) => row.log_error as number);
       const share = (count: number) =>
         misses.length ? count / misses.length : 0;
       const miss = args.p_log_error;
       return {
         data: {
-          players: misses.length,
+          players: onStage.length,
+          unhintedPlayers: misses.length,
           closeShare: share(misses.filter((m) => m <= Math.log(1.1)).length),
           percentile:
             miss === null ? null : share(misses.filter((m) => m > miss).length),
@@ -180,6 +182,20 @@ describe("POST /api/guess", () => {
     });
     expect(database.tables.guesses).toHaveLength(1);
     expect(database.tables.guesses[0].guess).toBe(kept);
+  });
+
+  it("stores the hints taken, and none for a page that doesn't send them", async () => {
+    const body = { launch: 3, stage: 1, guess: 10 };
+    await postGuess(post({ ...body, hints: ["numbers"] }));
+    await postGuess(post(body, OTHER_PLAYER));
+    expect(database.tables.guesses.map((row) => row.hints)).toEqual([
+      ["numbers"],
+      [],
+    ]);
+    const again = await postGuess(post(body));
+    expect(await again.json()).toMatchObject({
+      crowd: { players: 2, unhintedPlayers: 1 },
+    });
   });
 
   it("counts two players apart", async () => {

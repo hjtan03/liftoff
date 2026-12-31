@@ -414,13 +414,21 @@ a {
   flex-direction: column;
   gap: 10px;
   min-height: 0;
+  overflow-y: auto;
 }
 .overlay-stack > .prompt {
   flex-shrink: 0;
 }
+/* The hints scroll under the question, down to where too little of them would show; then the two scroll together. */
+.overlay-stack > .hints {
+  flex: 0 1 auto;
+  min-height: 100px;
+  overflow-y: auto;
+}
 /* A card that scrolls keeps each piece at its own height. */
 .overlay-area > .card > *,
 .scratch > *,
+.hints > *,
 .report > * {
   flex-shrink: 0;
 }
@@ -454,7 +462,7 @@ a {
   position: relative;
   min-height: 0;
   width: 100%;
-  max-width: 760px;
+  max-width: 880px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -604,13 +612,16 @@ a {
   .calcbtn {
     padding: 6px 12px;
   }
-  .calcbtn-word {
-    display: none;
-  }
   .answer-bar .fire,
   .answer-bar .next {
     font-size: 20px;
     padding: 6px 12px;
+  }
+}
+/* Words on the tool buttons only where they leave the answer enough room. */
+@media (max-width: 900px) {
+  .calcbtn-word {
+    display: none;
   }
 }
 .fire:active,
@@ -671,7 +682,7 @@ a {
   background: var(--night);
 }
 
-/* The tool buttons beside the answer: calculator and scratch pad. */
+/* The tool buttons beside the answer: calculator, scratch pad and hints. */
 .tools {
   display: flex;
   gap: 8px;
@@ -721,6 +732,116 @@ a {
 .scratch .note {
   margin: 0;
   font-size: 13px;
+}
+
+/* The hints, under the question: what each costs, then what it says. */
+.hints {
+  padding: 12px 16px;
+  gap: 8px;
+}
+.hints:focus {
+  outline: none;
+}
+.hints-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin: 0;
+}
+.hints .label {
+  margin: 0;
+}
+.hints-top b,
+.hints-used b {
+  color: var(--gold);
+  font-weight: 400;
+}
+/* Side by side, so all three fit under the question on a small phone. */
+.hint-offers {
+  display: flex;
+  gap: 6px;
+}
+.hint-offer {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 6px 10px;
+  line-height: 1.25;
+  text-align: left;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--night);
+}
+.hint-offer:active {
+  transform: translateY(2px);
+}
+.hint-cost {
+  color: var(--rocket);
+  font-size: 13px;
+}
+.hint-text {
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 16px;
+}
+.hint-text p,
+.hint-text ul {
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+/* A small window keeps the question whole and gives the hints what is left. */
+@media (max-width: 560px), (max-height: 780px) {
+  .overlay-area.with-hints {
+    padding-top: 0;
+  }
+  .with-hints .prompt {
+    padding: 12px 16px;
+    gap: 8px;
+  }
+  /* The heads-up bar says the stage too. */
+  .with-hints .qrow {
+    display: none;
+  }
+  .with-hints .q {
+    margin: 0;
+    font-size: 20px;
+  }
+  .hints {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .hint-offer {
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 340px) {
+  .with-hints .overlay-stack {
+    gap: 6px;
+  }
+  .with-hints .prompt {
+    padding: 8px 12px;
+    gap: 4px;
+  }
+  .with-hints .q {
+    font-size: 18px;
+    line-height: 1.2;
+    text-wrap: wrap;
+  }
+  .with-hints .round-note {
+    font-size: 13px;
+  }
+}
+.hints-used {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
 }
 
 /* The reveal: the result card over the sky. */

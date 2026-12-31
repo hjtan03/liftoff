@@ -7,6 +7,7 @@
 -- Launch N plays on 2027-01-01 + (N - 1) days, Eastern. The numbering started
 -- over that day: docs/reset-2027.md clears the rows from before, which would
 -- otherwise be counted under the wrong dates here.
+-- Hints cost fuel: rows with hints keep only a share of it (query 9).
 -- Rows with a band were scored the old way (a confidence band, 0 for a
 -- miss), so fuel is only compared on rows where band is null.
 
@@ -188,3 +189,20 @@ from public.client_errors
 where created_at > now() - interval '14 days'
 group by message
 order by reports desc;
+
+
+-- 9. How often each question's hints are used, most used first: the share of
+--    its players who took any hint, and each kind. A question with no hint of
+--    a kind shows 0 for it, as do launches flown before there were hints.
+select
+  launch,
+  stage,
+  question_id,
+  count(*) as players,
+  round(100.0 * avg((hints <> '{}')::int), 1) as any_hint_pct,
+  round(100.0 * avg(('term' = any(hints))::int), 1) as term_pct,
+  round(100.0 * avg(('numbers' = any(hints))::int), 1) as numbers_pct,
+  round(100.0 * avg(('setup' = any(hints))::int), 1) as setup_pct
+from public.guesses
+group by launch, stage, question_id
+order by any_hint_pct desc, players desc, launch, stage;

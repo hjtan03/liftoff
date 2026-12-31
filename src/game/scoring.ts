@@ -4,6 +4,9 @@
  * too low earn the same, every guess earns something, and an exact answer
  * earns a bonus on top. The tier only names how close it was, for the
  * verdict and the share grid.
+ *
+ * A hint keeps only a share of the fuel. It never changes the tier, which is
+ * about the guess alone.
  */
 
 export type Tier = "docked" | "moonshot" | "orbit" | "suborbital" | "scrubbed";
@@ -38,6 +41,58 @@ const MOONSHOT_SHARE = 0.1;
 const ORBIT_SHARE = 0.5;
 const SUBORBITAL_RATIO = 3;
 
+/** The hints a player can take before firing, in the order they are offered. */
+export const HINT_KINDS = ["term", "numbers", "setup"] as const;
+export type HintKind = (typeof HINT_KINDS)[number];
+
+export type HintInfo = {
+  name: string;
+  /** The share of the stage's fuel left after taking it, in percent: whole numbers multiply without rounding noise. */
+  keepsPercent: number;
+  /** Whether an exact answer still earns its bonus. */
+  keepsExactBonus: boolean;
+};
+
+export const HINTS: Record<HintKind, HintInfo> = {
+  term: { name: "Meaning", keepsPercent: 85, keepsExactBonus: true },
+  numbers: { name: "Numbers", keepsPercent: 60, keepsExactBonus: false },
+  setup: { name: "Method", keepsPercent: 50, keepsExactBonus: false },
+};
+
+/** Whether a value read from outside, a request or a saved run, is a list of hints. */
+export function isHintList(value: unknown): value is HintKind[] {
+  return (
+    Array.isArray(value) &&
+    value.every((kind) => (HINT_KINDS as readonly unknown[]).includes(kind))
+  );
+}
+
+/** Whether an exact answer still earns its bonus with these hints taken. */
+export function keepsExactBonus(hints: readonly HintKind[]): boolean {
+  return hints.every((kind) => HINTS[kind].keepsExactBonus);
+}
+
+/** Fuel after the hints have taken their share: the shares multiply, and the result is rounded once. */
+function afterHints(points: number, hints: readonly HintKind[]): number {
+  let kept = points;
+  let outOf = 1;
+  // Each kind counts once, in one order, so the game and the server agree to the last digit.
+  for (const kind of HINT_KINDS) {
+    if (!hints.includes(kind)) continue;
+    kept *= HINTS[kind].keepsPercent;
+    outOf *= 100;
+  }
+  return Math.round(kept / outOf);
+}
+
+/** The most a stage can earn with these hints taken: what an exact answer would. */
+export function maxStagePoints(hints: readonly HintKind[]): number {
+  return afterHints(
+    keepsExactBonus(hints) ? MAX_POINTS_PER_STAGE : CLOSENESS_POINTS,
+    hints,
+  );
+}
+
 /** The fuel of a perfect launch, which is what it takes to reach Neptune. */
 export function maxTotalPoints(questionCount: number): number {
   return questionCount * MAX_POINTS_PER_STAGE;
@@ -62,8 +117,10 @@ export type ScoredGuess = {
 export function scoreGuess(input: {
   answer: number;
   guess: number;
+  /** The hints taken before firing; none when left out. */
+  hints?: readonly HintKind[];
 }): ScoredGuess {
-  const { answer, guess } = input;
+  const { answer, guess, hints = [] } = input;
   const exact = Math.round(guess) === answer;
   const logMiss = Math.abs(Math.log(guess / answer));
   const ratio = Math.exp(logMiss);
@@ -77,10 +134,10 @@ export function scoreGuess(input: {
         : ratio <= SUBORBITAL_RATIO
           ? "suborbital"
           : "scrubbed";
-  // Exact counts as right on, so it always earns the whole stage.
+  // Exact counts as right on, so it always earns all the stage still can.
   const points = exact
-    ? MAX_POINTS_PER_STAGE
-    : Math.round(CLOSENESS_POINTS * Math.exp(-logMiss / FALLOFF));
+    ? maxStagePoints(hints)
+    : afterHints(CLOSENESS_POINTS * Math.exp(-logMiss / FALLOFF), hints);
   return {
     guess,
     tier,
@@ -92,6 +149,28 @@ export function scoreGuess(input: {
     ratio,
     isHigh: guess > answer,
   };
+}
+
+/** Follows a stage's emoji in the grid when a hint was taken. */
+export const HINT_MARK = "💡";
+
+/** The emoji grid of the stages flown, as shared, kept in the history and listed in the archive. Results saved before there were hints have none. */
+export function emojiGrid(
+  results: readonly { emoji: string; hints?: readonly HintKind[] }[],
+): string {
+  return results
+    .map(({ emoji, hints }) => (hints?.length ? emoji + HINT_MARK : emoji))
+    .join("");
+}
+
+/** What the hints cost: the fuel the same guess would have earned on top without them. */
+export function fuelLostToHints(input: {
+  answer: number;
+  guess: number;
+  hints: readonly HintKind[];
+}): number {
+  const { answer, guess } = input;
+  return scoreGuess({ answer, guess }).points - scoreGuess(input).points;
 }
 
 /** "12% low", "35% high", "2.4× too high", "right on". */

@@ -48,6 +48,31 @@ Checked by the same test: no question id is used twice in any set. In 001 and fr
 
 Because a guess is scored by its ratio to the answer, avoid questions whose answer is a calendar year or anything else where every sensible guess is within a few percent.
 
+## Hints
+
+A question can offer up to three hints, each of which costs the player a share of the stage's fuel (`HINTS` in `src/game/scoring.ts`). They go in an optional `hints` object:
+
+```json
+{
+  "term": "The rim is the metal ring the ball drops through.",
+  "numbers": {
+    "factors": ["mm"],
+    "conversions": ["1 foot = 304.8 mm"]
+  },
+  "setup": "Turn the rim's height into the same unit as a card's thickness, then divide the first by the second."
+}
+```
+
+| Key       | Shown as | What it is                                                                                                                                                                                             | Fuel kept           |
+| --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
+| `term`    | Meaning  | Explains an unfamiliar word in plain language, without giving the number. Optional.                                                                                                                    | 85%                 |
+| `numbers` | Numbers  | The uncommon constants. `factors` lists factor keys, shown with the factor's own label, value and unit so they can't drift; `conversions` holds text for constants written into the formula. Optional. | 60%, no exact bonus |
+| `setup`   | Method   | Says in words how to work it out, with no values. Always there when a question has hints.                                                                                                              | 50%, no exact bonus |
+
+The schema refuses a hint that names a factor the question doesn't have, a `term` or `setup` that says the answer or a factor the prompt doesn't state (a round figure for it counts too), and a `setup` with any number in digits. The game offers only the hints a question has.
+
+![The hints on a phone: offered, one taken, the reveal and the report](images/hints-phone.png)
+
 ## Seasonal questions
 
 Players like a question that matches a holiday coming up, so this is a standing rule for every new batch:

@@ -25,6 +25,7 @@ const QUESTION = {
   roundingNote: "n",
   factors: [{ key: "d", label: "D", unit: "km", value: 1, source: "s" }],
   formula: "d",
+  hints: { term: "t", setup: "s" },
   answer: 100,
 };
 const SET: LoadedQuestionSet = { id: "007", questions: [QUESTION, QUESTION] };
@@ -54,6 +55,46 @@ describe("restoreRun", () => {
     expect(restored.phase).toBe("ask");
     expect(restored.notes).toBe("about 90");
   });
+
+  it("resumes the hints taken, for the stage being asked and the ones flown", () => {
+    let state = gameReducer(initialGameState(SET), {
+      type: "hint-taken",
+      kind: "setup",
+    });
+    expect(restoreRun(SET, serializeRun(state)).hints).toEqual(["setup"]);
+    state = gameReducer(state, { type: "stage-fired", guess: 100 });
+    const restored = restoreRun(SET, serializeRun(state));
+    expect(restored.stageResults[0]).toMatchObject({
+      points: 500,
+      hints: ["setup"],
+    });
+  });
+
+  it("resumes a run saved before there were hints, as having taken none", () => {
+    const saved = JSON.parse(serializeRun(playedFirstStage()));
+    delete saved.state.hints;
+    delete saved.state.stageResults[0].hints;
+    const restored = restoreRun(SET, JSON.stringify(saved));
+    expect(restored.phase).toBe("reveal");
+    expect(restored.hints).toEqual([]);
+    expect(restored.stageResults[0]).toMatchObject({ points: 1250, hints: [] });
+  });
+
+  it.each([["cheat"], "setup", null, 1])(
+    "starts over a run whose hints read %j",
+    (hints) => {
+      const saved = JSON.parse(serializeRun(playedFirstStage()));
+      const inState = { ...saved, state: { ...saved.state, hints } };
+      expect(restoreRun(SET, JSON.stringify(inState))).toEqual(
+        initialGameState(SET),
+      );
+      saved.state.stageResults[0].hints = hints;
+      expect(restoreRun(SET, JSON.stringify(saved))).toEqual(
+        initialGameState(SET),
+      );
+      expect(summarizeSavedRun(JSON.stringify(saved))).toBeNull();
+    },
+  );
 
   it("starts over a run saved in the old format, with its confidence band", () => {
     const old = JSON.parse(serializeRun(playedFirstStage()));
@@ -191,6 +232,15 @@ describe("archive runs", () => {
     });
   });
 
+  it("mark the stages flown with a hint", () => {
+    const hinted = gameReducer(initialGameState(SET), {
+      type: "hint-taken",
+      kind: "term",
+    });
+    const fired = gameReducer(hinted, { type: "stage-fired", guess: 100 });
+    expect(summarizeSavedRun(serializeRun(fired))?.grid).toBe("🎯💡");
+  });
+
   it("show nothing for a run with no revealed stage or an unreadable entry", () => {
     expect(summarizeSavedRun(null)).toBeNull();
     expect(summarizeSavedRun("{")).toBeNull();
@@ -208,6 +258,10 @@ describe("a run saved and restored", () => {
     .map((exponent) => 10 ** exponent);
   const actions = fc.array(
     fc.oneof(
+      fc.record({
+        type: fc.constant("hint-taken" as const),
+        kind: fc.constantFrom("term", "numbers", "setup"),
+      }),
       fc.record({
         type: fc.constant("guess-text-changed" as const),
         text: fc.string({ unit: "grapheme" }),

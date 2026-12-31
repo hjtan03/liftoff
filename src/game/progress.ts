@@ -1,5 +1,5 @@
 import type { LoadedQuestionSet } from "../questions/source";
-import { TIERS } from "./scoring";
+import { emojiGrid, isHintList, TIERS } from "./scoring";
 import { initialGameState, type GameState, type StageResult } from "./state";
 
 /**
@@ -48,7 +48,7 @@ type SavedRun = {
   stageCount: number;
   state: Pick<
     GameState,
-    "stageIndex" | "phase" | "guessText" | "notes" | "stageResults"
+    "stageIndex" | "phase" | "guessText" | "notes" | "hints" | "stageResults"
   >;
 };
 
@@ -71,6 +71,7 @@ export function serializeRun(state: GameState): string {
       phase: state.phase,
       guessText: state.guessText,
       notes: state.notes,
+      hints: state.hints,
       stageResults: state.stageResults,
     },
   };
@@ -96,8 +97,18 @@ export function restoreRun(
   }
   if (!isSavedRunFor(parsed, questionSet)) return fresh;
   const { state } = parsed;
-  // A reveal that was mid-animation resumes settled.
-  return { ...fresh, ...state, animatingStageIndex: null };
+  return {
+    ...fresh,
+    ...state,
+    // A run saved before there were hints took none.
+    hints: state.hints ?? [],
+    stageResults: state.stageResults.map((result) => ({
+      ...result,
+      hints: result.hints ?? [],
+    })),
+    // A reveal that was mid-animation resumes settled.
+    animatingStageIndex: null,
+  };
 }
 
 function isSavedRunFor(
@@ -128,6 +139,7 @@ function isSavedRunFor(
     ["ask", "reveal", "done"].includes(state.phase) &&
     typeof state.guessText === "string" &&
     typeof state.notes === "string" &&
+    isHintListOrMissing(state.hints) &&
     Array.isArray(state.stageResults) &&
     state.stageResults.length === resultCount &&
     state.stageResults.every(isStageResult)
@@ -152,17 +164,24 @@ export function summarizeSavedRun(saved: string | null): RunSummary | null {
       return null;
     const revealed = results.filter(
       (result) =>
-        typeof result?.emoji === "string" && typeof result.points === "number",
+        typeof result?.emoji === "string" &&
+        typeof result.points === "number" &&
+        isHintListOrMissing(result.hints),
     );
     if (revealed.length === 0) return null;
     return {
-      grid: revealed.map((result) => result.emoji).join(""),
+      grid: emojiGrid(revealed),
       points: revealed.reduce((sum, result) => sum + result.points, 0),
       isFinished: run.state?.phase === "done",
     };
   } catch {
     return null;
   }
+}
+
+/** Runs saved before there were hints have no list of them. */
+function isHintListOrMissing(value: unknown): boolean {
+  return value === undefined || isHintList(value);
 }
 
 /**
@@ -186,7 +205,8 @@ function isStageResult(value: unknown): value is StageResult {
     typeof result.notes === "string" &&
     typeof result.hit === "boolean" &&
     typeof result.exact === "boolean" &&
-    typeof result.isHigh === "boolean"
+    typeof result.isHigh === "boolean" &&
+    isHintListOrMissing(result.hints)
   );
 }
 

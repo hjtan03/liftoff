@@ -2,7 +2,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import type { ComponentProps } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { scoreGuess } from "../game/scoring";
+import { type HintKind, scoreGuess } from "../game/scoring";
 import { sfx } from "../sound";
 import { LOADED_SET, setUpPage } from "../testing/page";
 import { RevealStage } from "./RevealStage";
@@ -10,9 +10,10 @@ import { RevealStage } from "./RevealStage";
 setUpPage();
 
 const question = LOADED_SET.questions[0];
-const resultOf = (guess: number, notes = "") => ({
-  ...scoreGuess({ answer: question.answer, guess }),
+const resultOf = (guess: number, notes = "", hints: HintKind[] = []) => ({
+  ...scoreGuess({ answer: question.answer, guess, hints }),
   notes,
+  hints,
 });
 const onNext = vi.fn();
 const stage = (props: Partial<ComponentProps<typeof RevealStage>> = {}) => (
@@ -55,6 +56,20 @@ describe("RevealStage", () => {
     expect(document.querySelector(".round-note")?.textContent).toContain(
       `184 ${question.unit}`,
     );
+  });
+
+  it("says which hints were used and what they cost, and nothing without any", () => {
+    const { rerender } = render(stage());
+    expect(document.querySelector(".hints-used")).toBeNull();
+    expect(crowdLine()).toContain("with the +250 exact bonus");
+    rerender(
+      stage({ result: resultOf(question.answer, "", ["setup", "term"]) }),
+    );
+    expect(document.querySelector(".hints-used")?.textContent).toBe(
+      "💡 Hints used: Method, Meaning. Cost: 825 fuel.",
+    );
+    expect(document.querySelector(".stats")?.textContent).toContain("+425");
+    expect(crowdLine()).not.toContain("bonus");
   });
 
   it("shows nothing until the burn is over, then takes focus and chimes once", () => {
@@ -109,9 +124,10 @@ describe("the crowd line", () => {
     players: number,
     closeShare: number,
     percentile: number | null,
+    unhintedPlayers = players,
   ) => ({
     status: "loaded" as const,
-    crowd: { players, closeShare, percentile },
+    crowd: { players, unhintedPlayers, closeShare, percentile },
   });
   it("is left out when the server can't answer, and waits while it hasn't", () => {
     const { rerender } = render(stage());
@@ -126,7 +142,22 @@ describe("the crowd line", () => {
   it("gives the share that got close and how this guess compares", () => {
     render(stage({ crowd: loaded(1342, 0.206, 0.934) }));
     expect(crowdLine()).toContain(
-      "21% of 1,342 players got within 10%, and you were closer than 93% of them.",
+      "21% of 1,342 players without hints got within 10%, and you were closer than 93% of them.",
+    );
+  });
+  it("compares only with players without hints, and just counts players when there are none", () => {
+    const hinted = { result: resultOf(180, "", ["numbers"]) };
+    const { rerender } = render(
+      stage({ ...hinted, crowd: loaded(9, 0.5, null, 4) }),
+    );
+    expect(crowdLine()).toContain(
+      "50% of 4 players without hints got within 10%.",
+    );
+    rerender(stage({ ...hinted, crowd: loaded(3, 0, null, 0) }));
+    expect(crowdLine()).toMatch(/3 players flew this stage\.$/);
+    rerender(stage({ crowd: loaded(3, 1, 0, 1) }));
+    expect(crowdLine()).toContain(
+      "You’re the first to fly this stage without a hint today.",
     );
   });
   it("speaks of launch day in a replay, and of nothing if nobody flew", () => {
@@ -134,7 +165,7 @@ describe("the crowd line", () => {
       stage({ isReplay: true, crowd: loaded(1, 0, null) }),
     );
     expect(crowdLine()).toContain(
-      "On launch day, 0% of 1 player got within 10%.",
+      "On launch day, 0% of 1 player without hints got within 10%.",
     );
     rerender(stage({ isReplay: true, crowd: loaded(0, 0, null) }));
     expect(crowdLine()).not.toContain("On launch day");

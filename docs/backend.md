@@ -51,6 +51,8 @@ A launch is one day's set of five questions.
 
 The rules live in one place, `src/game/scoring.ts`, and both the game and the API import them. A guess earns `round(1000 × e^(−|ln(guess ÷ answer)| ÷ 0.6))` points, so 2× too high and 2× too low score the same and every guess earns something: about 850 at 10% off, 500 at 50%, 300 at 2×, 20 at 10×. An exact guess (`Math.round(guess) === answer`) earns the whole 1,250. The tier only names the closeness: Docked (exact), Moonshot (within 10%), Orbit (within 50%), Suborbital (within 3×), Scrubbed (further); `hit` is anything but Scrubbed. Answers come from the question's formula over its factors (`computeAnswer` in `src/questions/source.ts`).
 
+A hint taken before firing keeps a share of the fuel: `term` 85%, `numbers` 60%, `setup` 50%. The shares multiply, and the result is rounded once. With `numbers` or `setup` an exact answer has no bonus, so it starts from 1,000. The tier and `hit` depend on closeness alone. A guess sent with a faked list of hints only changes that player's own row.
+
 Until 2026-11-03 the player also chose a confidence band (`lock` ±5%, `solid` ±20%, `rough` 2×) and a miss outside it scored 0; rows from then keep their `band`.
 
 ## API
@@ -67,18 +69,21 @@ Request:
 {
   "launch": 1,
   "stage": 1,
-  "guess": 184
+  "guess": 184,
+  "hints": ["term"]
 }
 ```
+
+`hints` lists the hints taken before firing: `term`, `numbers`, `setup`. Leaving it out means none, which is what pages from before there were hints do.
 
 A `band` or `assumptions` field, which older pages sent, is ignored.
 
 The API:
 
-1. validates the body: `launch` within ±1 of today's Eastern launch (a run started just before midnight, or a device clock running a little fast, still records; playing far ahead does not); `stage` 1–5; `guess` finite, above 0 and below 1e15;
+1. validates the body: `launch` within ±1 of today's Eastern launch (a run started just before midnight, or a device clock running a little fast, still records; playing far ahead does not); `stage` 1–5; `guess` finite, above 0 and below 1e15; `hints`, if sent, a list of known kinds;
 2. loads `public/questions/NNN.json`, takes question `stage`, and computes the answer;
-3. scores the guess with `scoreGuess` from `src/game/scoring.ts` and computes `log_error = |ln(guess / answer)|`;
-4. upserts the player, inserts the guess, and calls `crowd_stats(launch, stage, log_error)`.
+3. scores the guess, less what the hints cost, with `scoreGuess` from `src/game/scoring.ts` and computes `log_error = |ln(guess / answer)|`;
+4. upserts the player, inserts the guess, and calls `crowd_stats(launch, stage, log_error)`, with no log error for a guess made with a hint.
 
 Response `200`:
 
@@ -86,17 +91,19 @@ Response `200`:
 {
   "hit": true,
   "exact": true,
-  "points": 1250,
+  "points": 1063,
   "crowd": {
     "players": 1342,
+    "unhintedPlayers": 1100,
     "closeShare": 0.21,
-    "percentile": 0.93
+    "percentile": null
   }
 }
 ```
 
-- `closeShare`: of all players on this stage, the share who got it exactly or within 10% (`log_error ≤ ln 1.1`). This is the "21% of 1,342 players got within 10%" line.
-- `percentile`: the share of players whose guess was further off than this one.
+- `players`: everyone who flew this stage. `unhintedPlayers`: how many of them took no hint. A hint makes a close guess easier, so the two figures below are about those players alone.
+- `closeShare`: the share of the players without hints who got it exactly or within 10% (`log_error ≤ ln 1.1`); 0 when there are none, and the game then leaves it out. This is the "21% of 1,100 players without hints got within 10%" line.
+- `percentile`: the share of the players without hints whose guess was further off than this one; `null` for a guess made with a hint.
 - `crowd` includes this guess.
 
 Errors: `400` for an invalid body or missing `X-Player-Id`; `403` for a launch outside the ±1 window; `404` when no set exists for the launch; `409` when this player already submitted this stage, with the stored result and current crowd in the body so the client can recover. The crowd’s `percentile` there is for the guess just sent, which is the one the reveal shows, not the stored one.
@@ -112,6 +119,7 @@ Crowd stats for every stage of a launch, without a player's percentile. The clie
     {
       "stage": 1,
       "players": 1342,
+      "unhintedPlayers": 1100,
       "closeShare": 0.21
     }
   ]
@@ -143,10 +151,10 @@ What players do is in Supabase: `guesses` for every stage of today's launch, and
 
 ## Database
 
-The schema is `supabase/migrations/20261015000000_init.sql`, changed by `20261103000000_scoring_by_closeness.sql` (`band` optional, `crowd_stats` reporting `closeShare`), `20261103010000_events.sql` (the `events` table) and `20261228000000_client_errors.sql` (the `client_errors` table):
+The schema is `supabase/migrations/20261015000000_init.sql`, changed by `20261103000000_scoring_by_closeness.sql` (`band` optional, `crowd_stats` reporting `closeShare`), `20261103010000_events.sql` (the `events` table), `20261228000000_client_errors.sql` (the `client_errors` table) and `20261231000000_hints.sql` (`guesses.hints`, and `crowd_stats` comparing players without hints):
 
 - `players`: one row per anonymous player ID.
-- `guesses`: one row per player per launch per stage, with the primary key `(player_id, launch, stage)` enforcing one submission. `hit`, `exact` and `points` are whatever the API computed.
+- `guesses`: one row per player per launch per stage, with the primary key `(player_id, launch, stage)` enforcing one submission. `hit`, `exact` and `points` are whatever the API computed; `hints` is the hints taken, `{}` for none.
 - `events`: one row per player per launch per event.
 - `client_errors`: one row per reported error, with no player id.
 - `crowd_stats(launch, stage, log_error)`: one aggregate query over `guesses`, returning the `crowd` object above.

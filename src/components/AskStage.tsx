@@ -1,8 +1,13 @@
 import { useEffect, useRef } from "react";
-import { parseNumberInput } from "../game/numbers";
-import { EXACT_ANSWER_BONUS_POINTS } from "../game/scoring";
+import { formatNumber, parseNumberInput } from "../game/numbers";
+import {
+  EXACT_ANSWER_BONUS_POINTS,
+  type HintKind,
+  maxStagePoints,
+} from "../game/scoring";
 import type { Question } from "../questions/schema";
 import { sfx } from "../sound";
+import { HINT_PANEL_ID } from "./HintPanel";
 
 type Props = {
   question: Question;
@@ -10,10 +15,15 @@ type Props = {
   guessText: string;
   isCalculatorOpen: boolean;
   isScratchPadOpen: boolean;
+  /** Whether this question has hints to offer. */
+  hasHints: boolean;
+  hintsTaken: readonly HintKind[];
+  isHintPanelOpen: boolean;
   onGuessTextChange: (text: string) => void;
   onFire: (guess: number) => void;
   onToggleCalculator: () => void;
   onToggleScratchPad: () => void;
+  onToggleHints: () => void;
 };
 
 const INVALID_GUESS_MESSAGE = "Enter a positive number, like 4200 or 4.2k.";
@@ -21,17 +31,24 @@ const INVALID_GUESS_MESSAGE = "Enter a positive number, like 4200 or 4.2k.";
 /** The id of the answer field, so the calculator can hand its result over and move focus here. */
 export const ANSWER_INPUT_ID = "answer";
 
-/** The controls docked in the ground: the calculator and scratch pad, the answer, and the fire button. */
+/** The id of the Hint button, so closing the panel can move focus back to it. */
+export const HINT_BUTTON_ID = "hint-button";
+
+/** The controls docked in the ground: the calculator, scratch pad and hints, the answer, and the fire button. */
 export function AskStage({
   question,
   stageNumber,
   guessText,
   isCalculatorOpen,
   isScratchPadOpen,
+  hasHints,
+  hintsTaken,
+  isHintPanelOpen,
   onGuessTextChange,
   onFire,
   onToggleCalculator,
   onToggleScratchPad,
+  onToggleHints,
 }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   // With a mouse and keyboard, the answer field is ready to type in as each
@@ -75,6 +92,19 @@ export function AskStage({
           >
             ✎<span className="calcbtn-word"> Notes</span>
           </button>
+          {hasHints && (
+            <button
+              className="calcbtn"
+              type="button"
+              id={HINT_BUTTON_ID}
+              aria-label="Hint"
+              aria-controls={HINT_PANEL_ID}
+              aria-expanded={isHintPanelOpen}
+              onClick={onToggleHints}
+            >
+              ?<span className="calcbtn-word"> Hint</span>
+            </button>
+          )}
         </div>
         <label className="guess">
           <input
@@ -102,8 +132,9 @@ export function AskStage({
         </button>
       </div>
       <p className="ask-hint">
-        The closer you land, the more fuel. Exact earns +
-        {EXACT_ANSWER_BONUS_POINTS}.
+        {hintsTaken.length > 0
+          ? `The closer you land, the more fuel: up to ${formatNumber(maxStagePoints(hintsTaken))} with your hints.`
+          : `The closer you land, the more fuel. Exact earns +${EXACT_ANSWER_BONUS_POINTS}.`}
       </p>
     </div>
   );

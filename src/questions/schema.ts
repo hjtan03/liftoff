@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { evaluateExpression } from "../expression/evaluate.js";
 import { canonicalFactorValues } from "./factors.js";
+import { textGivesAway } from "./numbersInText.js";
+import { computeAnswer } from "./source.js";
 
 /**
  * The contract between whoever produces a question set and the game. A
@@ -19,6 +21,29 @@ const FactorSchema = z.object({
   source: z.string().min(1),
 });
 
+/**
+ * What a player can pay fuel to see, one key for each HintKind in
+ * src/game/scoring.ts. Every question that has hints has a setup.
+ */
+const HintsSchema = z.object({
+  /** Explains a word in the question, without giving the number. */
+  term: z.string().min(1).optional(),
+  numbers: z
+    .object({
+      /** Keys of factors, shown with their own label, value and unit so they can't drift. */
+      factors: z.array(z.string()),
+      /** Constants written straight into the formula, such as "1 foot = 304.8 mm". */
+      conversions: z.array(z.string().min(1)),
+    })
+    .refine(
+      ({ factors, conversions }) => factors.length + conversions.length > 0,
+      "a numbers hint must give at least one number",
+    )
+    .optional(),
+  /** Says how to work it out, with no values. */
+  setup: z.string().min(1),
+});
+
 const QuestionSchema = z
   .object({
     id: z.string().min(1),
@@ -29,6 +54,7 @@ const QuestionSchema = z
     roundingNote: z.string().min(1),
     factors: z.array(FactorSchema).min(1),
     formula: z.string().min(1),
+    hints: HintsSchema.optional(),
   })
   .superRefine((question, context) => {
     try {
@@ -39,6 +65,33 @@ const QuestionSchema = z
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       context.addIssue({ code: "custom", path: ["formula"], message });
+      return;
+    }
+    const { hints, factors, prompt } = question;
+    if (!hints) return;
+    const refuse = (path: (string | number)[], message: string) =>
+      context.addIssue({ code: "custom", path: ["hints", ...path], message });
+
+    hints.numbers?.factors.forEach((key, index) => {
+      if (!factors.some((factor) => factor.key === key))
+        refuse(["numbers", "factors", index], `"${key}" is not a factor`);
+    });
+    const answer = computeAnswer(question);
+    const unstated = factors.filter(
+      ({ value }) => !textGivesAway(prompt, value),
+    );
+    for (const kind of ["term", "setup"] as const) {
+      const text = hints[kind];
+      if (text === undefined) continue;
+      if (kind === "setup" && /(?<![\p{L}\d])\d/u.test(text))
+        refuse([kind], `"${text}" has a number in it`);
+      else if (textGivesAway(text, answer))
+        refuse([kind], `"${text}" gives away the answer, ${answer}`);
+      else {
+        const given = unstated.find(({ value }) => textGivesAway(text, value));
+        if (given)
+          refuse([kind], `"${text}" gives away ${given.label}, ${given.value}`);
+      }
     }
   });
 

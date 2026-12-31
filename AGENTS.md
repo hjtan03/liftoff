@@ -110,6 +110,12 @@ docs/archive/.
   answer earns the whole 1,250. Tiers name how close it was, for the verdict
   and the grid: Docked (exact), Moonshot (within 10%), Orbit (within 50%),
   Suborbital (within 3×), Scrubbed (further).
+- Hints are optional and cost fuel (`HINTS` in `src/game/scoring.ts`): Meaning
+  keeps 85%, Numbers 60% and Method 50%, the shares multiply, and the last two
+  give up the exact bonus. They never change the tier. The Hint button opens
+  `src/components/HintPanel.tsx` under the question; a hint taken is saved at
+  once, stays up until the stage is fired, and puts 💡 after the stage's emoji
+  in every grid (`emojiGrid`).
 - A stage fires straight from the answer bar. The scratch pad is free text
   kept with the stage and shown again in the debrief; the calculator hands
   its value to the answer with "Use as answer", and only takes keys while
@@ -179,7 +185,8 @@ preview.
 ## The crowd
 
 Each revealed stage is posted to `/api/guess` through `src/api/client.ts`,
-and the reveal shows the crowd the server returns. Every client call
+and the reveal shows the crowd the server returns: how the players who took
+no hint did. Every client call
 degrades to "no crowd line" rather than an error, because the game scores
 itself and must play without the server. `npm run dev` and the Playwright
 preview do not run the API; the play-through stubs `/api/guess` where it

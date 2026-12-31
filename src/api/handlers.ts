@@ -1,4 +1,9 @@
-import { scoreGuess } from "../game/scoring.js";
+import {
+  HINT_KINDS,
+  type HintKind,
+  isHintList,
+  scoreGuess,
+} from "../game/scoring.js";
 import { launchNumberAt } from "../questions/schedule.js";
 import type { QuestionSet } from "../questions/schema.js";
 import { computeAnswer } from "../questions/source.js";
@@ -32,6 +37,7 @@ export type StoredGuess = {
   exact: boolean;
   points: number;
   logError: number;
+  hints: HintKind[];
 };
 
 export interface GuessStore {
@@ -92,10 +98,12 @@ export function logError(guess: number, answer: number): number {
  * wrong. Fields the game no longer sends (a confidence band, assumed factor
  * values) are ignored, so an older page still open in a tab keeps working.
  */
-export function parseGuessRequest(body: unknown): GuessRequest | string {
+export function parseGuessRequest(
+  body: unknown,
+): Required<GuessRequest> | string {
   if (typeof body !== "object" || body === null || Array.isArray(body))
     return "the body must be a JSON object";
-  const { launch, stage, guess } = body as Record<string, unknown>;
+  const { launch, stage, guess, hints = [] } = body as Record<string, unknown>;
   if (!Number.isInteger(launch) || (launch as number) < 1)
     return "launch must be a positive integer";
   if (
@@ -111,7 +119,15 @@ export function parseGuessRequest(body: unknown): GuessRequest | string {
     guess >= MAX_GUESS
   )
     return `guess must be a number above 0 and below ${MAX_GUESS}`;
-  return { launch: launch as number, stage: stage as number, guess };
+  if (!isHintList(hints))
+    return `hints must be a list of ${HINT_KINDS.join(", ")}`;
+  return {
+    launch: launch as number,
+    stage: stage as number,
+    guess,
+    // Each once and in one order, however they came.
+    hints: HINT_KINDS.filter((kind) => hints.includes(kind)),
+  };
 }
 
 function error(
@@ -154,7 +170,11 @@ export async function handleGuess(
     );
 
   const answer = computeAnswer(question);
-  const scored = scoreGuess({ answer, guess: request.guess });
+  const scored = scoreGuess({
+    answer,
+    guess: request.guess,
+    hints: request.hints,
+  });
   const stored: StoredGuess = {
     playerId,
     launch: request.launch,
@@ -165,7 +185,10 @@ export async function handleGuess(
     exact: scored.exact,
     points: scored.points,
     logError: logError(request.guess, answer),
+    hints: request.hints,
   };
+  // A guess made with a hint isn't ranked against the players who had none.
+  const rankedLogError = request.hints.length === 0 ? stored.logError : null;
 
   const outcome = await dependencies.store.insertGuess(stored);
   if (outcome === "duplicate") {
@@ -189,7 +212,7 @@ export async function handleGuess(
           request.launch,
           request.stage,
           // The reveal shows it about the guess just made, not the one recorded.
-          stored.logError,
+          rankedLogError,
         ),
       },
     };
@@ -204,7 +227,7 @@ export async function handleGuess(
       crowd: await dependencies.store.crowdStats(
         request.launch,
         request.stage,
-        stored.logError,
+        rankedLogError,
       ),
     },
   };
@@ -228,12 +251,9 @@ export async function handleCrowd(
   if (!set) return error(404, "not-found", `launch ${launch} has no set`);
   const stages = await Promise.all(
     set.questions.map(async (_, index) => {
-      const { players, closeShare } = await dependencies.store.crowdStats(
-        launch,
-        index + 1,
-        null,
-      );
-      return { stage: index + 1, players, closeShare };
+      const { players, unhintedPlayers, closeShare } =
+        await dependencies.store.crowdStats(launch, index + 1, null);
+      return { stage: index + 1, players, unhintedPlayers, closeShare };
     }),
   );
   return { status: 200, body: { launch, stages } };

@@ -13,6 +13,7 @@ const resultsOf = (factors: number[]) =>
   LOADED_SET.questions.map(({ answer }, index) => ({
     ...scoreGuess({ answer, guess: answer * factors[index] }),
     notes: "",
+    hints: [],
   }));
 const onShared = vi.fn();
 const onRestart = vi.fn();
@@ -59,6 +60,16 @@ describe("LaunchReport", () => {
     expect(document.querySelector(".share")?.textContent).toContain(
       "🎯🟢🟡🟠🔴",
     );
+  });
+
+  it("marks a stage flown with a hint, and explains the mark", () => {
+    const [first, ...rest] = resultsOf([1, 1.05, 1.4, 2.5, 9]);
+    render(report({ stageResults: [{ ...first, hints: ["term"] }, ...rest] }));
+    expect(document.querySelector(".share")?.textContent).toContain(
+      "🎯💡🟢🟡🟠🔴",
+    );
+    expect(screen.getAllByRole("img", { name: "With hints:" })).toHaveLength(1);
+    expect(screen.getByText(/💡 with a hint/)).toBeTruthy();
   });
 
   it.each([

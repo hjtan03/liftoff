@@ -19,10 +19,14 @@ function Stage(props: Partial<ComponentProps<typeof AskStage>>) {
       guessText={text}
       isCalculatorOpen={false}
       isScratchPadOpen={false}
+      hasHints
+      hintsTaken={[]}
+      isHintPanelOpen={false}
       onGuessTextChange={setText}
       onFire={onFire}
       onToggleCalculator={() => {}}
       onToggleScratchPad={() => {}}
+      onToggleHints={() => {}}
       {...props}
     />
   );
@@ -78,5 +82,11 @@ describe("AskStage", () => {
       screen.getByRole("button", { name }).getAttribute("aria-expanded");
     expect(expanded("Calculator")).toBe("true");
     expect(expanded("Scratch pad")).toBe("false");
+    expect(expanded("Hint")).toBe("false");
+  });
+
+  it("has no Hint button for a question without hints", () => {
+    render(<Stage hasHints={false} />);
+    expect(screen.queryByRole("button", { name: "Hint" })).toBeNull();
   });
 });

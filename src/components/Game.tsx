@@ -20,7 +20,7 @@ import {
 } from "../game/progress";
 import { routePosition } from "../game/journey";
 import { formatNumber } from "../game/numbers";
-import { maxTotalPoints } from "../game/scoring";
+import { emojiGrid, maxTotalPoints } from "../game/scoring";
 import { gameReducer, shownStageResults } from "../game/state";
 import type { LoadedQuestionSet } from "../questions/source";
 import { ANSWER_INPUT_ID } from "./AskStage";
@@ -116,7 +116,7 @@ export function Game({ questionSet, isToday }: Props) {
     if (!isToday || game.phase !== "done") return null;
     return {
       points: game.stageResults.reduce((sum, result) => sum + result.points, 0),
-      grid: game.stageResults.map((result) => result.emoji).join(""),
+      grid: emojiGrid(game.stageResults),
     };
   }, [isToday, game.phase, game.stageResults]);
 
@@ -152,6 +152,7 @@ export function Game({ questionSet, isToday }: Props) {
       launch: Number(game.launchNumber),
       stage: stageIndex + 1,
       guess,
+      hints: game.hints,
     }).then((crowd) =>
       setCrowdByStage((crowds) => ({
         ...crowds,
