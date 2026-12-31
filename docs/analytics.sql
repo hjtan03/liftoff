@@ -3,15 +3,15 @@
 -- is in the Vercel dashboard under Analytics; these cover what players do.
 --
 -- Sources: guesses (one row per player per stage of today's launch; replays
--- are not recorded), client_errors (query 8), and events (one row per player per launch per event,
--- since 2026-11-03). Launch N plays on 2026-10-24 + (N - 1) days, Eastern.
+-- are not recorded), client_errors (query 8), and events (one row per player per launch per event).
+-- Launch N plays on 2027-01-01 + (N - 1) days, Eastern. The numbering started
+-- over that day: docs/reset-2027.md clears the rows from before, which would
+-- otherwise be counted under the wrong dates here.
 -- Rows with a band were scored the old way (a confidence band, 0 for a
 -- miss), so fuel is only compared on rows where band is null.
 
 
 -- 1. The daily funnel: opened → played a stage → finished → shared.
---    "opened" starts on 2026-11-03, when events began; before that only
---    played and finished are known.
 with
   opened as (
     select launch, count(*) as n from public.events
@@ -37,7 +37,7 @@ with
   )
 select
   l.launch,
-  date '2026-10-24' + (l.launch - 1) as day,
+  date '2027-01-01' + (l.launch - 1) as day,
   coalesce(o.n, 0) as opened,
   coalesce(p.n, 0) as played,
   coalesce(f.n, 0) as finished,
@@ -64,7 +64,7 @@ with
   )
 select
   d.launch,
-  date '2026-10-24' + (d.launch - 1) as day,
+  date '2027-01-01' + (d.launch - 1) as day,
   count(*) as players,
   count(*) filter (where d.launch = f.first_launch) as new_players,
   count(*) filter (where d.launch > f.first_launch) as returning_players
@@ -86,7 +86,7 @@ with
   )
 select
   f.first_launch,
-  date '2026-10-24' + (f.first_launch - 1) as day,
+  date '2027-01-01' + (f.first_launch - 1) as day,
   count(*) as cohort,
   round(100.0 * count(*) filter (where exists (
     select 1 from daily d
@@ -126,7 +126,7 @@ limit 25;
 -- 5. Average score per launch under the current scoring, out of 6,250.
 select
   launch,
-  date '2026-10-24' + (launch - 1) as day,
+  date '2027-01-01' + (launch - 1) as day,
   count(*) as finished_runs,
   round(avg(total)) as avg_fuel,
   percentile_cont(0.5) within group (order by total) as median_fuel,
@@ -147,7 +147,7 @@ order by launch desc;
 --    that launch were opened and finished from the archive.
 select
   launch,
-  date '2026-10-24' + (launch - 1) as day,
+  date '2027-01-01' + (launch - 1) as day,
   count(distinct player_id) filter (where name = 'launch_opened') as opened,
   round(100.0 * count(*) filter (where name = 'calculator_used')
     / nullif(count(*) filter (where name = 'launch_opened'), 0), 1)
