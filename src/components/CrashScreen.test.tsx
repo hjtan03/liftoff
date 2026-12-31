@@ -50,15 +50,15 @@ describe("CrashScreen", () => {
 
   it("reloads with everything kept, or starts over with only runs forgotten", () => {
     const kept = {
-      "liftoff.history": "{}",
+      "liftoff.2027.history": "{}",
       "liftoff.sound": "off",
       "liftoff.playerId": "an id",
       "someone.elses": "x",
     };
     const runs = {
-      "liftoff.run": "{}",
-      "liftoff.archive.001": "{}",
-      "liftoff.archive.002": "{}",
+      "liftoff.2027.run": "{}",
+      "liftoff.2027.archive.001": "{}",
+      "liftoff.2027.archive.002": "{}",
     };
     for (const [key, value] of Object.entries({ ...runs, ...kept }))
       localStorage.setItem(key, value);

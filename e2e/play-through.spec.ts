@@ -411,16 +411,16 @@ test("flying today's launch again keeps the first result, and what another tab f
   await page.goto("./");
   const history = () =>
     page.evaluate(() =>
-      JSON.parse(localStorage.getItem("liftoff.history") ?? "{}"),
+      JSON.parse(localStorage.getItem("liftoff.2027.history") ?? "{}"),
     );
   await flyWholeLaunch(page, "400");
   await expect(page.locator(".report")).toBeVisible();
   const first = (await history())["001"];
 
   await page.evaluate(() => {
-    const saved = JSON.parse(localStorage.getItem("liftoff.history")!);
+    const saved = JSON.parse(localStorage.getItem("liftoff.2027.history")!);
     saved["002"] = { points: 10, grid: "🔴" };
-    localStorage.setItem("liftoff.history", JSON.stringify(saved));
+    localStorage.setItem("liftoff.2027.history", JSON.stringify(saved));
   });
   await page.getByRole("button", { name: "Fly it again" }).click();
   await flyWholeLaunch(page, "1000");
@@ -429,6 +429,45 @@ test("flying today's launch again keeps the first result, and what another tab f
     "001": first,
     "002": { points: 10, grid: "🔴" },
   });
+});
+
+test("saves from before the launch numbers started over are cleared and change nothing", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await flyWholeLaunch(page, "400");
+  await expect(page.locator(".report")).toBeVisible();
+  // The same finished launch, as the old version of the game kept it.
+  const kept = await page.evaluate(() => {
+    const run = localStorage.getItem("liftoff.2027.run")!;
+    const history = localStorage.getItem("liftoff.2027.history")!;
+    const playerId = localStorage.getItem("liftoff.playerId");
+    localStorage.clear();
+    localStorage.setItem("liftoff.run", run);
+    localStorage.setItem("liftoff.history", history);
+    localStorage.setItem("liftoff.archive.001", run);
+    localStorage.setItem("liftoff.archive.002", run);
+    localStorage.setItem("liftoff.sound", "off");
+    localStorage.setItem("liftoff.playerId", playerId!);
+    return { "liftoff.playerId": playerId, "liftoff.sound": "off" };
+  });
+  expect(kept["liftoff.playerId"]).toBeTruthy();
+
+  await page.reload();
+  await expect(page.getByText("Stage 1", { exact: true })).toBeVisible();
+  await expect(page.locator(".hud-number")).toHaveText("0");
+  expect(
+    await page.evaluate(() =>
+      Object.fromEntries(
+        Object.entries(localStorage).filter(
+          ([key]) => !key.startsWith("liftoff.2027."),
+        ),
+      ),
+    ),
+  ).toEqual(kept);
+  await flyWholeLaunch(page, "1000");
+  await expect(page.locator(".streak")).toContainText("Launches flown 1");
 });
 
 test("coming back to a page left open overnight brings up the new day's launch", async ({
@@ -622,6 +661,6 @@ test("a past launch replays to its own report, outside the streak", async ({
     "Not flown yet",
   );
   expect(
-    await page.evaluate(() => localStorage.getItem("liftoff.history")),
+    await page.evaluate(() => localStorage.getItem("liftoff.2027.history")),
   ).toBeNull();
 });

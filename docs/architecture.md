@@ -22,6 +22,8 @@ How a day's launch gets from a question file to a player's flight report. The ga
 | localStorage | the run in progress, replays, finished launches, the sound switch, an anonymous player id                      |
 | Supabase     | `players`, `guesses`, `events` (what players do) and `client_errors` (what broke), all written only by the API |
 
+The run, the replays and the finished launches are saved by launch number, under keys that start with `liftoff.2027.` since the numbering started over. `src/main.tsx` deletes the ones from before as the page loads.
+
 ## Shared by the game and the server
 
 `src/api/contract.ts`, `src/game/scoring.ts`, and the question code in `src/questions/` and `src/expression/` run in both places, so the two can't disagree about a score. The functions run as plain Node modules, so these files import each other by their `.js` names; `api/tsconfig.json` makes the build fail otherwise.

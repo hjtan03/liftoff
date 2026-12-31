@@ -159,15 +159,20 @@ migration too. `docs/analytics.sql` holds the queries that read them.
 The run in progress and the history of finished launches live in
 localStorage (`src/game/progress.ts`, read and written through
 `src/browserStorage.ts`, which never throws). A refresh resumes today's run;
-a saved run from another launch or in an unknown shape is ignored. Streaks
+a saved run from another launch or in an unknown shape is ignored. Every
+save's key starts with `liftoff.2027.`, because saves go by launch number and
+the numbering started over on January 1, 2027; if it ever does again, change
+the prefix. Saves from before are deleted as the page loads. The sound switch
+(`liftoff.sound`) and the player id (`liftoff.playerId`) don't depend on the
+numbering and keep their keys. Streaks
 count consecutive finished launches and survive until a whole launch is
 missed.
 
 The address picks the screen (`src/route.ts`): no query plays today's
 launch; `?archive` lists past launches, opening on day 2; `?launch=N` replays
-a past launch. A replay keeps its own run under `liftoff.archive.NNN`, never
-touches today's run or the history, never posts guesses, and shows the
-crowd from its launch day. Future launches stay shut unless the address adds
+a past launch. A replay keeps its own run under
+`liftoff.2027.archive.NNN`, never touches today's run or the history, never
+posts guesses, and shows the crowd from its launch day. Future launches stay shut unless the address adds
 `&test` (or the first launch hasn't happened yet), for checking a set on a
 preview.
 
