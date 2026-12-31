@@ -1,30 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
-import { pageStorage } from "../browserStorage";
+import { removeStorage } from "../browserStorage";
 import { reportError } from "../errorReporting";
-import { RUN_STORAGE_KEY } from "../game/progress";
-
-/** Archive replays are kept under keys starting with this; see archiveRunKey. */
-const ARCHIVE_RUN_KEY_PREFIX = "liftoff.archive.";
-
-/**
- * Forgets the runs in progress, today's and any replays, so a run saved in
- * a shape the game can't draw stops crashing it. Finished launches, streaks
- * and the sound setting are kept.
- */
-function forgetRunsInProgress() {
-  const storage = pageStorage();
-  if (!storage) return;
-  try {
-    const keys = Array.from({ length: storage.length }, (_, index) =>
-      storage.key(index),
-    );
-    for (const key of keys)
-      if (key === RUN_STORAGE_KEY || key?.startsWith(ARCHIVE_RUN_KEY_PREFIX))
-        storage.removeItem(key);
-  } catch {
-    // Storage unavailable: there is nothing saved to forget.
-  }
-}
+import { isRunKey } from "../game/progress";
 
 type State = { hasCrashed: boolean };
 
@@ -67,7 +44,10 @@ export class CrashScreen extends Component<{ children: ReactNode }, State> {
               className="ghost"
               type="button"
               onClick={() => {
-                forgetRunsInProgress();
+                // Today's run and any replays, so one saved in a shape the
+                // game can't draw stops crashing it. Finished launches,
+                // streaks and the sound setting are kept.
+                removeStorage(isRunKey);
                 window.location.reload();
               }}
             >

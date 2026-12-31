@@ -3,6 +3,9 @@ import { describe, expect, it } from "vitest";
 import type { LoadedQuestionSet } from "../questions/source";
 import {
   archiveRunKey,
+  HISTORY_STORAGE_KEY,
+  isOldSaveKey,
+  isRunKey,
   computeStreak,
   parseHistory,
   recordFinishedLaunch,
@@ -155,8 +158,17 @@ describe("computeStreak", () => {
 
 describe("archive runs", () => {
   it("are kept under their own key, apart from today's run", () => {
-    expect(archiveRunKey("007")).toBe("liftoff.archive.007");
+    expect(archiveRunKey("007")).toBe("liftoff.2027.archive.007");
     expect(archiveRunKey("007")).not.toBe(RUN_STORAGE_KEY);
+  });
+
+  it("are told apart from the history, and today's saves from the old ones", () => {
+    const runs = [RUN_STORAGE_KEY, archiveRunKey("007")];
+    const others = ["liftoff.sound", "liftoff.playerId", "liftoff.reloadedAt"];
+    const old = ["liftoff.run", "liftoff.history", "liftoff.archive.007"];
+    const all = [...runs, HISTORY_STORAGE_KEY, ...others, ...old];
+    expect(all.filter(isRunKey)).toEqual(runs);
+    expect(all.filter(isOldSaveKey)).toEqual(old);
   });
 
   it("summarize how far a saved run got, for the archive list", () => {

@@ -9,13 +9,36 @@ import { initialGameState, type GameState, type StageResult } from "./state";
  * Everything here is pure; the component reads and writes storage.
  */
 
-export const RUN_STORAGE_KEY = "liftoff.run";
-export const HISTORY_STORAGE_KEY = "liftoff.history";
+/**
+ * What every save's key starts with. Saves go by launch number, so when the
+ * numbering starts over, as it did on January 1, 2027, this changes too and
+ * the old saves can't be taken for the new launches'.
+ */
+const SAVE_KEY_PREFIX = "liftoff.2027.";
+export const RUN_STORAGE_KEY = `${SAVE_KEY_PREFIX}run`;
+export const HISTORY_STORAGE_KEY = `${SAVE_KEY_PREFIX}history`;
+/** Archive replays are kept under keys starting with this. */
+const ARCHIVE_RUN_KEY_PREFIX = `${SAVE_KEY_PREFIX}archive.`;
 
 /** Where an archive replay of a launch is kept, apart from today's run and the history. */
 export function archiveRunKey(launchNumber: string): string {
-  return `liftoff.archive.${launchNumber}`;
+  return `${ARCHIVE_RUN_KEY_PREFIX}${launchNumber}`;
 }
+
+/** Whether a key holds a run, today's or a replay's, rather than the history. */
+export function isRunKey(key: string): boolean {
+  return key === RUN_STORAGE_KEY || key.startsWith(ARCHIVE_RUN_KEY_PREFIX);
+}
+
+/** Whether a key holds a save from before January 1, 2027, numbered the old way. */
+export function isOldSaveKey(key: string): boolean {
+  return (
+    key === "liftoff.run" ||
+    key === "liftoff.history" ||
+    key.startsWith("liftoff.archive.")
+  );
+}
+
 /** Version 2 dropped the confidence band and the assumptions step; a version 1 run in progress starts over. */
 const RUN_FORMAT_VERSION = 2;
 

@@ -202,7 +202,45 @@ describe("a launch with the server down", () => {
     expect(screen.getByText("Docked.")).toBeTruthy();
     expect(requestsTo("/api/guess")).toEqual([]);
     expect(localStorage.getItem(RUN_STORAGE_KEY)).toBeNull();
-    expect(localStorage.getItem("liftoff.archive.001")).toContain("docked");
+    expect(localStorage.getItem("liftoff.2027.archive.001")).toContain(
+      "docked",
+    );
+  });
+
+  it("takes nothing from a launch 1 finished under the old numbering", async () => {
+    let page = await open();
+    for (let stage = 1; stage <= 5; stage += 1) {
+      await flyStage(stage, "400");
+      await click(/Next stage|Flight report/);
+    }
+    const oldRun = localStorage.getItem(RUN_STORAGE_KEY)!;
+    expect(oldRun).toContain('"phase":"done"');
+    page.unmount();
+    localStorage.clear();
+    localStorage.setItem("liftoff.run", oldRun);
+    localStorage.setItem("liftoff.archive.001", oldRun);
+    localStorage.setItem(
+      "liftoff.history",
+      JSON.stringify({
+        "001": { points: 10, grid: "🔴" },
+        "002": { points: 10, grid: "🔴" },
+      }),
+    );
+
+    page = await open();
+    expect(screen.getByText(PUBLISHED_SET.questions[0].prompt)).toBeTruthy();
+    for (const [index, exact] of EXACT_ANSWERS.entries()) {
+      await flyStage(index + 1, exact);
+      await click(index === 4 ? "Flight report" : "Next stage");
+    }
+    expect(JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY)!)).toEqual({
+      "001": { points: 6250, grid: "🎯🎯🎯🎯🎯" },
+    });
+    page.unmount();
+    await open();
+    expect(document.querySelector(".streak")?.textContent).toMatch(
+      /Streak 1.*Launches flown 1/,
+    );
   });
 
   it("starts over from a saved run it can't read", async () => {

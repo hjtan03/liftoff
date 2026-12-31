@@ -37,3 +37,21 @@ export function writeStorage(
     // Storage unavailable: the game still plays, it just won't remember.
   }
 }
+
+/** Removes everything saved under a key that matches, if the browser allows it. */
+export function removeStorage(
+  isMatch: (key: string) => boolean,
+  storage: Storage | null = pageStorage(),
+): void {
+  try {
+    if (!storage) return;
+    // Listed first, because removing a key moves the ones after it.
+    const keys = Array.from({ length: storage.length }, (_, index) =>
+      storage.key(index),
+    );
+    for (const key of keys)
+      if (key !== null && isMatch(key)) storage.removeItem(key);
+  } catch {
+    // Storage unavailable: there is nothing saved to remove.
+  }
+}
